@@ -26,7 +26,7 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 ###Certificate for Manual Site SAN (I)
 
-```letsencrypt.exe --san```
+```letsencrypt.exe --san --manualhost www.domain.com,www2.domain.com,www3.domain.com --webroot C:\some\path```
 
 ###Certificate for Single IIS Binding with Centralized SSL Support (I)
 
