@@ -1,9 +1,9 @@
-# How to Generate a SAN Certificate for Exchange 2016
+# How to Generate a SAN Certificate for Exchange 2016 & 2013
 
 ##Limitations
 Before I go any further, I should mention some limitations of Let’s Encrypt. The big one is that they don’t support wildcard certificates. They absolutely will not issue a cert for *.domain.com. However, they do support SAN certificates, which is the suggested type of cert for Exchange anyway.
 
-In Exchange 2016, the suggested namespaces you’ll need to worry about for a basic cert for OWA and Outlook would be:
+In Exchange 2016 & 2013, the suggested namespaces you’ll need to worry about for a basic cert for OWA and Outlook would be:
 autodiscover.domain.com  
 mail.domain.com  
 
@@ -33,19 +33,19 @@ By default, this directory won’t be visible to the outside world. You need to 
 6. IIS doesn’t allow files without an extension to be retrieved from a server by default. There isn’t a MIME type created for files without an extension, so IIS will refuse those requests with a 404 Not Found. Check the acme-challenge directory and create or replace the `web.config` file with the content of the `Web_Config.xml` file in the client's root folder (`c:\letsencrypt` in the example below).
 
 ##Running the Client
-Assuming you’ve installed the client on one of your Exchange 2016 servers, now you’ll need to run it. I ran it in PowerShell. Run PowerShell with administrative privileges. Then change your directory to be wherever you’ve installed the letsencrypt.exe client. Mine was installed in c:\letsencrypt
+Assuming you’ve installed the client on one of your Exchange 2016/2013 servers, now you’ll need to run it. I ran it in PowerShell. Run PowerShell with administrative privileges. Then change your directory to be wherever you’ve installed the letsencrypt.exe client. Mine was installed in c:\letsencrypt
 ````
-letsencrypt.exe --san
+letsencrypt.exe --san --centralsslstore C:\Central_SSL\
 ````
 Choose M for Manual
 ````
 M
 ````
-This is the name of the primary host:
+This is the name of the primary host (this is also the filename of the generated certificate):
 ````
 webmail.domain.com
 ````
-This is the list of SANs on the certificate:
+This is the list of SANs on the certificate (the first domain is the name of the certificate when imported into windows):
 ````
 webmail.domain.com,autodiscover.domain.com
 ````
@@ -63,8 +63,19 @@ N
 ````
 If you select No above, the renewal will only run when you are logged on, if you want it to run when you are not logged on, select ```Y ``` and enter your credentials.
 
-Updating Website Bindings to Use the New Certificate
+###Updating Website Bindings to Use the New Certificate (exchange 2016)
 At this point, the cert will be installed and registered in IIS, but the Default Web Site won’t switch to using it automatically. You’ll need to right-click "Default Web Site". Choose "Edit Bindings...". Click on https, port 43, *. Click "Edit...". Change the SSL certificate to the one named "webmail.domain.com" which will be followed by the date you created the certificate using Let’s Encrypt. Click Ok. Try to access https://webmail.domain.com/owa to verify it works.
+
+###Updating Website Bindings to Use the New Certificate (exchange 2013)
+At this point, the cert should be installed and registered in IIS, but mine wasn't, so I needed to install it, you can doubleclick on the file in C:\Central_SSL\ and install to local machine > personal or run the following in EMS: ```
+Import-ExchangeCertificate -Server <exchange2013> -FileName"C:\Central_SSL\webmail.domain.com.pfx"
+```
+To list the certificates installed, use:```Get-ExchangeCertificate``` from the EMS.
+To assign a certificate to all exchange services:
+```
+Enable-ExchangeCertificate -Thumbprint 434AC224C8459924B26521298CE8834C514856AB -Services POP,IMAP,IIS,SMTP
+```
+
 ##Final Steps
 Now that you’ve installed this cert on one of your Exchange servers, you’ll need to install this cert on the other servers in your lab.
 
@@ -89,3 +100,7 @@ If you are using IIS 8.0 or greater you can take advantage of Centralized Certif
 
 ##Verification
 To make sure all is working properly, I’d encourage you to use the [connectivity testing tools](https://testconnectivity.microsoft.com/). The Microsoft Autodiscover and ActiveSync Autodiscover tests are really useful for testing this out. With Outlook 2016 requiring the use of [Autodiscover to connect to Exchange]( http://blogs.technet.com/b/exchange/archive/2015/11/19/outlook-2016-what-exchange-admins-need-to-know.aspx ), verifying that this works properly is an important step is making sure your environment is setup correctly.
+
+##References
+Assign Certificates to exchange services: https://technet.microsoft.com/en-us/library/dd351257%28v=exchg.160%29.aspx
+Import Certificates into exchange: https://technet.microsoft.com/en-us/library/bb124424(v=exchg.160).aspx
