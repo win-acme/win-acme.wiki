@@ -67,14 +67,15 @@ If you select No above, the renewal will only run when you are logged on, if you
 At this point, the cert will be installed and registered in IIS, but the Default Web Site won’t switch to using it automatically. You’ll need to right-click "Default Web Site". Choose "Edit Bindings...". Click on https, port 43, *. Click "Edit...". Change the SSL certificate to the one named "webmail.domain.com" which will be followed by the date you created the certificate using Let’s Encrypt. Click Ok. Try to access https://webmail.domain.com/owa to verify it works.
 
 ###Updating Website Bindings to Use the New Certificate (exchange 2013)
-At this point, the cert should be installed and registered in IIS, but mine wasn't, so I needed to install it, you can doubleclick on the file in C:\Central_SSL\ and install to local machine > personal or run the following in EMS: ```
+At this point, the cert should be installed and registered in IIS, but mine wasn't, so I needed to install it, you can doubleclick on the file in C:\Central_SSL\ and install to local machine > personal or run the following in EMS:
+````
 Import-ExchangeCertificate -Server <exchange2013> -FileName"C:\Central_SSL\webmail.domain.com.pfx"
-```
+````
 To list the certificates installed, use:```Get-ExchangeCertificate``` from the EMS.
 To assign a certificate to all exchange services:
-```
+````
 Enable-ExchangeCertificate -Thumbprint 434AC224C8459924B26521298CE8834C514856AB -Services POP,IMAP,IIS,SMTP
-```
+````
 
 ##Final Steps
 Now that you’ve installed this cert on one of your Exchange servers, you’ll need to install this cert on the other servers in your lab.
@@ -83,6 +84,7 @@ The private/public keys will be stored here:
 ````
 $env:userprofile\AppData\Roaming\letsencrypt-win-simple\httpsacme-v01.api.letsencrypt.org
 ````
+
 Mine was called webmail.domain.com-all.pfx
 
 Copy that to your other machine, import it. I imported it into the System context, rather than local user.
