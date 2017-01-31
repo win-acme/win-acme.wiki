@@ -43,5 +43,4 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
   --version             Display version information.
 
-  --warmup              Load the site URI(s) before authorization
 ```
