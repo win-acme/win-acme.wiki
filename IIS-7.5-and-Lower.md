@@ -9,3 +9,6 @@ If you want to have SSL for multiple sites with multiple domains with IIS 7.5 & 
 2 Upgrade to IIS 8 +
 
 3 Another option is a wildcard SSL certificate, but that only works for subdomains and Let's Encrypt has said they will not support wildcard certs.
+
+###.NET Requirements
+.NET version 4.5 is minimum system requirement.
