@@ -10,19 +10,19 @@ Default: `yyyy/M/d/ h:m:s tt` ex. `2016/1/21 2:58:12 PM`
 
 See https://msdn.microsoft.com/en-us/library/8kb3ddd4(v=vs.110).aspx to create your own custom date format.
 
-### PFXPassword
+### `PFXPassword`
 
 The password to sign all PFX files with. Default is empty.
 
-### RSAKeyBits
+### `RSAKeyBits`
 
 The key size to sign the certificate with. Default is 2048, Minimum is 1024.
 
-### HostsPerPage
+### `HostsPerPage`
 
 The number of hosts to display per page. Default is 50.
 
-### CertificatePath
+### `CertificatePath`
 
 The path where certificates and request files are stored. 
 
@@ -32,7 +32,7 @@ All directories and subdirectories in the specified path are created unless they
 
 The default path is used when the specified path is invalid.
 
-### RenewalDays
+### `RenewalDays`
 
 The number of days to renew a certificate after.
 
@@ -40,10 +40,10 @@ The default is 60. Let's Encrypt certificates are currently for a max of 90 days
 
 If you increase the days, please note that you will have less than 30 days to fix any issues if the certificate doesn't renew correctly.
 
-### CertificateStore
+### `CertificateStore`
 
 The certificate store to save the certificates in.
 
-### CleanupFolders
+### `CleanupFolders`
 
 If set to True, it will cleanup the folder structure and files it creates under the site for authorization.
