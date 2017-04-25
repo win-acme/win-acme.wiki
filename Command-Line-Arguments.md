@@ -1,4 +1,4 @@
-##Overview
+## Overview
 Here are all of the command line arguments the program accepts.
 
 To see some use cases, head to [How to Run](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/How-to-Run)
@@ -7,7 +7,7 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 NOTE: Arguments are saved for each site so the same arguments apply when renewed. If you don't want an argument to apply to multiple sites, then run the program multiple times.
 
-##Arguments
+## Arguments
 ```
   --baseuri             (Default: https://acme-v01.api.letsencrypt.org/) The
                         address of the ACME server to use.
