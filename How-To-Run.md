@@ -1,4 +1,4 @@
-##Overview
+## Overview
 
 Here are some ways to run the app. This page is currently a work in progress.
 
@@ -8,27 +8,27 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 (U) Means it is unattended and shouldn't require any further info from the user
 
-###Certificate for Single IIS Binding (I)
+### Certificate for Single IIS Binding (I)
 
 ```letsencrypt.exe ```
 
-###Certificate for Single IIS Site (I)
+### Certificate for Single IIS Site (I)
 
 ```letsencrypt.exe --san```
 
-###Certificate for Manual Site (I)
+### Certificate for Manual Site (I)
 
 ```letsencrypt.exe ```
 
-###Certificate for Manual Site (U)
+### Certificate for Manual Site (U)
 
 ```letsencrypt.exe --accepttos --manualhost www.domain.com --webroot C:\sites\wwwroot```
 
-###Certificate for Manual Site SAN (I)
+### Certificate for Manual Site SAN (I)
 
 ```letsencrypt.exe --san```
 
-###Certificate for Single IIS Binding with Centralized SSL Support (I)
+### Certificate for Single IIS Binding with Centralized SSL Support (I)
 
 ```letsencrypt.exe --centralsslstore C:\Central_SSL\```
 
@@ -36,7 +36,7 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 ```letsencrypt.exe --san --centralsslstore C:\Central_SSL\```
 
-###Hide any Existing HTTP Bindings that already have HTTPS Bindings (I)
+### Hide any Existing HTTP Bindings that already have HTTPS Bindings (I)
 
 ```letsencrypt.exe --hidehttps```
 
@@ -44,7 +44,7 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 ```letsencrypt.exe --renew --baseuri https://acme-v01.api.letsencrypt.org/```
 
-###Run Against the Test BaseUri (I)
+### Run Against the Test BaseUri (I)
 
 ```letsencrypt.exe --test```
 
@@ -52,10 +52,10 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 ```letsencrypt.exe --baseuri https://acme-v01.api.letsencrypt.org/```
 
-###Warmup site URI before authorization (I)
+### Warmup site URI before authorization (I)
 
 ```letsencrypt.exe --warmup```
 
-###Certificate for Site SAN, warming up all sites before authorization (I)
+### Certificate for Site SAN, warming up all sites before authorization (I)
 
 ```letsencrypt.exe --san --warmup```
