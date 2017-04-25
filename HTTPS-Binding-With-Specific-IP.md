@@ -1,11 +1,11 @@
-###Overview
+### Overview
 
 There are potential issues with the application if it creates a new HTTPS binding with a specific IP address instead of with any unassigned IP address if Server Name Indication (SNI) is used. SNI is supported on IIS 8 and up, and is used by default in the application if you have IIS 8 or greater.
 
-###Issue
+### Issue
 The issue is that any other sites using HTTPS on that same IP address will always use the most recent certificate you install through the application. This may cause other sites to return the incorrect SSL certificate. This is only an issue on IIS 8 and up when Server Name Indication is used and the HTTP binding is listening on a specific IP address.
 
-###Resolution
+### Resolution
 If you are seeing the incorrect SSL certificate being returned for domain names after you entered ```Y ``` at the prompt, you should be able to follow these steps to mitigate the issue and potentially resolve it.
 
 1. Open the IIS Manager and go to one of the sites returning the incorrect SSL certificate.
@@ -27,12 +27,12 @@ If it doesn't work right away, you may have to wait for the Application Pool's I
 
 If that doesn't fix any additional HTTPS bindings, you may need to perform the same steps on all bindings serving the incorrect SSL certificate.
 
-###Avoidance
+### Avoidance
 You can avoid the issue by manually creating the HTTPS binding through the IIS Manager first. The application will then update the certificate used by that existing binding instead of creating a new one.
 
 You can also avoid it by setting your HTTP bindings to listen on all unassigned IP addresses instead of specific IPs.
 
-###Application Prompt
+### Application Prompt
 If you have a specified IP address for the HTTP binding you are having the application create a HTTPS binding for, it will give you the following prompt.
 ```
 Warning creating HTTPS Binding for {host}.
