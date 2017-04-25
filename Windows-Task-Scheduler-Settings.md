@@ -1,8 +1,8 @@
-###Overview
+### Overview
 
 There can be a potential issue with the task scheduler options, that the Task is initially configured to "run only when user is logged on", and so will fail to run every day unless you're logged in, generating errors as a result.
 
-###Workaround
+### Workaround
 
 However, for now as a workaround, It's an easy enough fix:
 
