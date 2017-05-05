@@ -32,7 +32,7 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 ```letsencrypt.exe --centralsslstore C:\Central_SSL\```
 
-###Certificate for Single IIS Site with Centralized SSL Support (I)
+### Certificate for Single IIS Site with Centralized SSL Support (I)
 
 ```letsencrypt.exe --san --centralsslstore C:\Central_SSL\```
 
@@ -40,7 +40,7 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 ```letsencrypt.exe --hidehttps```
 
-###Renew Certificates for BaseUri (U)
+### Renew Certificates for BaseUri (U)
 
 ```letsencrypt.exe --renew --baseuri https://acme-v01.api.letsencrypt.org/```
 
@@ -48,7 +48,7 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 ```letsencrypt.exe --test```
 
-###Specify a BaseUri (I)
+### Specify a BaseUri (I)
 
 ```letsencrypt.exe --baseuri https://acme-v01.api.letsencrypt.org/```
 
