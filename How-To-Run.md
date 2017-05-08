@@ -22,7 +22,7 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 ### Certificate for Manual Site (U)
 
-```letsencrypt.exe --accepttos --manualhost www.domain.com --webroot C:\sites\wwwroot```
+```letsencrypt.exe --emailaddress myaddress@example.com --usedefaulttaskuser --accepttos --manualhost www.domain.com --webroot C:\sites\wwwroot```
 
 ### Certificate for Manual Site SAN (I)
 
