@@ -8,7 +8,7 @@
 * [Task Scheduler Settings](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Windows-Task-Scheduler-Settings)
 * [IIS 7.5 and Lower](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-7.5-and-Lower)
 * [How To Compile](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/How-to-Compile-From-Source-Code)
-* [How to Create a SAN Certificate for Microsoft Exchange 2016, 2013 & 2010](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Create-a-SAN-certificate-for-Microsoft-Exchange-2016,-2013-&-2010)
+* [How to Create a SAN Certificate](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Create-a-SAN-certificate)
 * [Install Script](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Install-Script)
 * [HTTPS Binding With Specific IP](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/HTTPS-Binding-With-Specific-IP)
 * [A specified logon session does not exist](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/A-specified-logon-session-does-not-exist)
