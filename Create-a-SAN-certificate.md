@@ -1,6 +1,6 @@
 ### Overview
 
-See this page for detailed instructions how to [Create a SAN certificate for Microsoft Exchange 2016, 2013 & 2016](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Create-a-SAN-certificate-for-Microsoft-Exchange-2016,-2013-&-2010).
+See this page for detailed instructions how to [Create a SAN certificate for Microsoft Exchange 2016, 2013 & 2010](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Create-a-SAN-certificate-for-Microsoft-Exchange-2016,-2013-&-2010).
 
 A SAN certificate is an option for IIS 7.5 and lower if you only have one IP address, it will create one certificate for multiple domains.
 
