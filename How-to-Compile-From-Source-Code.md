@@ -31,7 +31,7 @@ Right click on the solutions and select Build Solution.
 ![Build](http://i68.tinypic.com/29wvozt.png)
 
 If it doesn't come up with any errors, you built the solution.
-You can file the files at letsencrypt-win-simple\bin\Debug.
+You can find the files at letsencrypt-win-simple\bin\Debug.
 Now if you want to build a release version of it instead of a debug version. Just change the build type to Release in the solution configuration drop down and then build the solution. The code will be at the Release not the Debug folder.
 
 ![Solution Configuration](http://i66.tinypic.com/2cgy0k2.png)
