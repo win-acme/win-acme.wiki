@@ -2,7 +2,7 @@
 
 The application uses [Serilog](http://serilog.net/) for logging. 
 
-### Currently Logging Levels
+### Log levels
 
 ```Error``` - Logs any errors thrown or encountered.
 
@@ -12,14 +12,14 @@ The application uses [Serilog](http://serilog.net/) for logging.
 
 ```Debug``` - Logs additional information that can be useful for troubleshooting issues, including the full ACME response.
 
-### Changing the logging levels
+### Changing the logging level
 
 letsencrypt-win-simple outputs to two locations by default (Serilog calls them sinks):
 
-- Console (defaults to Information level and higher)
-- Event log (Warning level and higher)
+- Console (defaults to ```Information``` level and higher)
+- Event log (only ```Warning``` level and higher - this cannot be changed via the config)
 
-You can change the log level by modifying the ```letsencrypt.exe.config``` file. Level values (from above) are: ```Error```, ```Warning```, ```Information```, ```Debug```
+You can change the Console log level by modifying the ```letsencrypt.exe.config``` file. Level values (from above) are: ```Error```, ```Warning```, ```Information```, ```Debug```
 
 ```
 <appSettings>
@@ -27,4 +27,4 @@ You can change the log level by modifying the ```letsencrypt.exe.config``` file.
 </appSettings>
 ```
 
-It should be possible to change the level filtering for each sink via the config file, but it's [not currently working](https://github.com/serilog/serilog/issues/975). More details on configuring sinks available at <https://github.com/serilog/serilog/wiki/AppSettings#adding-a-sink>
+More details on configuring sinks available at <https://github.com/serilog/serilog/wiki/AppSettings#adding-a-sink>
