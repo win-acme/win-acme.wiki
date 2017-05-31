@@ -26,3 +26,7 @@ If you want to change the location of the executable, or the command-line parame
 
 
 Thanks to [Landale](https://github.com/Landale) for the [workaround](https://github.com/Lone-Coder/letsencrypt-win-simple/issues/42)
+
+### Compile in Release Mode
+
+If you make any changes to the code, make sure you compile in Release mode (not Debug mode). Debug mode always ends with "Press enter to continue." and this will cause your scheduled task to never complete. Release mode doesn't do this and the task will finish as expected.
