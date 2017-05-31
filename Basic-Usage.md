@@ -9,6 +9,20 @@
 
 The program also adds a Windows Task Scheduler task to automatically renew the certificate. You should open it and change the `run whether user is logged on or not` setting (see this page for more details: [Windows task scheduler settings](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Windows-Task-Scheduler-Settings))
 
+## How it works
+
+1. It scans IIS for bindings with host names so you may need to add one for this client to work.
+2. The client will write out an answer file to the web server directory that needs to be visible to the ACME server to verify domain ownership. See [modifying the web.config](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config) for more information on how this works
+3. Certificate .pfx files are written to disk as well as imported into the windows certificate store. 
+4. The client can also create or update an https binding in IIS for you.
+5. **Automatic renewals should be fully working.** It will create a task in [Windows task scheduler](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Windows-Task-Scheduler-Settings) that will run each morning and update the certs automatically every 60 days. For renewals your web site must still be able to pass authorization via the answer file.
+
+## Support
+**Currently only IIS is supported.** There's no support for AWS or Azure sites yet. Pull requests for them are welcome. For more complicated scenarios try the [PowerShell Client](https://github.com/ebekker/letsencrypt-win/wiki/Example-Usage).
+
+IIS 7.5 and lower don't support SNI. Read the [IIS 7.5 and Lower](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-7.5-and-Lower) Wiki page for more details.
+IIS 8+ fully support SNI and allow for multiple SSL certificates on the same IP address.
+
 ## More information
 
 - [Command line examples](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/How-to-Run)
