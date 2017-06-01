@@ -29,6 +29,7 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 ```letsencrypt.exe --san```
 
 ### Certificate for Single IIS Binding with Centralized SSL Support (I)
+More details on this Microsoft article: [Centralized SSL](https://docs.microsoft.com/en-us/iis/get-started/whats-new-in-iis-8/iis-80-centralized-ssl-certificate-support-ssl-scalability-and-manageability)
 
 ```letsencrypt.exe --centralsslstore C:\Central_SSL\```
 
