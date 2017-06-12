@@ -11,6 +11,7 @@
     * [Install Script](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Install-Script)
 * [Issues and workarounds](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Issues-and-workarounds)
     * [Enhancement Voting](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Enhancement-Voting)
+    * [IIS answer file issues](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-answer-file-issues)
     * [HTTPS Binding With Specific IP](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/HTTPS-Binding-With-Specific-IP)
     * [A specified logon session does not exist](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/A-specified-logon-session-does-not-exist)
     * [Missing Certificate Chain](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Missing-Certificate-Chain)
