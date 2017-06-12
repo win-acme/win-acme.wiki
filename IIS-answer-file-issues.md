@@ -3,7 +3,9 @@ letsencrypt-win-simple creates a temporary file in your website that contains a 
 
 ### Error messages
 
-`The ACME server was probably unable to reach {your domain}/.well-known/acme-challenge/{token}`
+```
+The ACME server was probably unable to reach {your domain}/.well-known/acme-challenge/{token}
+```
 
 ```
 Check in a browser to see if the answer file is being served correctly.
@@ -17,9 +19,14 @@ Screenshot from above: http://i.stack.imgur.com/nkvrL.png:
 
 ![Move StaticFile mapping](http://i.stack.imgur.com/nkvrL.png)
 
-``` The requested content appears to be script and will not be served by the static file handler. ```
+``` 
+The requested content appears to be script and will not be served by the static file handler. 
+```
 
-``` The page you are requesting cannot be served because of the extension configuration. If the page is a script, add a handler. If the file should be downloaded, add a MIME map. ```
+``` 
+The page you are requesting cannot be served because of the extension configuration. 
+If the page is a script, add a handler. If the file should be downloaded, add a MIME map. 
+```
 
 ### Testing
 
