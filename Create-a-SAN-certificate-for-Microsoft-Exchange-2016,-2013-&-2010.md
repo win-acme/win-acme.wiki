@@ -33,7 +33,7 @@ By default, this directory won’t be visible to the outside world. You need to 
 3. Open the SSL settings for that folder.
 4. Uncheck "Require SSL". Click Apply on the right side.
 5. Verify that the Authentication settings allow "Anonymous Authentication".
-6. IIS doesn’t allow files without an extension to be retrieved from a server by default. There isn’t a MIME type created for files without an extension, so IIS will refuse those requests with a "404/Not Found" error message. Check the acme-challenge directory and create or replace the `web.config` file with the content of the `Web_Config.xml` file in the client's root folder (`c:\letsencrypt` in the example below) or navigate to acme-challenge folder and create a MIME wildcard mapping via IIS Manager (`Extension: *`,`MIME Type: application/octet-stream`)
+6. IIS doesn’t allow files without an extension to be retrieved from a server by default. There isn’t a MIME type created for files without an extension, so IIS will refuse those requests with a "404/Not Found" error message. Check the acme-challenge directory and create or replace the `web.config` file with the content of the `Web_Config.xml` file in the client's root folder (`c:\letsencrypt` in the example below) or navigate to acme-challenge folder and create a MIME wildcard mapping via IIS Manager (`Extension: .`,`MIME Type: application/octet-stream`)
 
 ## Running the Client
 
