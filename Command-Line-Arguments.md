@@ -9,47 +9,56 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
 ## Arguments for basic operation
 ```
-  --configpath                Path for saving configuration data. By default this will be the AppData folder.
+  --configpath                Path for saving configuration data. By default 
+                              this will be the AppData folder.
 
-  --san                       Enables mode for creating certificates with more than one DNS identifier.
+  --san                       Enables mode for creating certificates with more 
+                              than one DNS identifier.
 
-  --warmup                    Warm up websites before attemting HTTP authorization
+  --warmup                    Warm up websites before attempting HTTP authorization
 
-  --baseuri                   (Default: https://acme-v01.api.letsencrypt.org/) The address of the ACME server to use.
+  --baseuri                   The address of the ACME server to use. 
+                              (Default: https://acme-v01.api.letsencrypt.org/) 
 
   --proxy                     A web proxy address to use.
 
-  --centralsslstore           Path to a centralized certificate store Ex. \\storage\central_ssl\. When using this
-                              setting, certificates
+  --centralsslstore           When using this setting, certificate files 
+                              are stored there instead of in the --configpath.
 
-  --certoutpath               Path for certificate files to be output. Ex. C:\Sites\MyWeb.com\certs
-
-  --test                      Overrides --baseuri setting to https://acme-staging.api.letsencrypt.org/ and enabled
-                              other testing behaviours in the program which may help with troubleshooting.
+  --test                      Overrides --baseuri setting to 
+                              https://acme-staging.api.letsencrypt.org/ and enable
+                              other testing behaviours in the program which may help 
+                              with troubleshooting.
 
   --help                      Display help screen.
 
   --version                   Display version information.
 
 ```
+
 ## Arguments for plugins
 ```
   --script                    A script for installation of non-IIS plugins.
 
-  --scriptparameters          Parameters for the script for installation of non-IIS plugin.
+  --scriptparameters          Parameters for the script for installation of 
+                              non-IIS plugin.
 ```
+
 ### Arguments for Manual plugin
 ```
-  --manualhost                A host name to manually get a certificate for. This may be a comma separated list if the
+  --manualhost                A host name to manually get a certificate for. 
+                              This may be a comma separated list if the
                               --san option is also specified.
 
-  --webroot                   (Default: %SystemDrive%\inetpub\wwwroot) A web root for the manual host name for
-                              authentication.
+  --webroot                   (Default: %SystemDrive%\inetpub\wwwroot) A web 
+                              root for the manual host name for authentication.
 ```
+
 ### Arguments for IIS plugin
 ```
   --hidehttps                 Hide sites that have existing HTTPS bindings
 ```
+
 ### Arguments for DNS plugin
 ```
   --azuretenantid             Tenant ID to login into Microsoft Azure.
@@ -60,20 +69,24 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
   --azuresubscriptionid       Subscription ID to login into Microsoft Azure DNS.
 
-  --azureresourcegroupname    The name of the resource group within Microsoft Azure DNS.
+  --azureresourcegroupname    The name of the resource group within Microsoft 
+                              Azure DNS.
 ```
+
 ## Arguments for unattended use
 ```
   --plugin                    Specify which plugin to run, bypassing the main menu.
 
-  --closeonfinish             Close the application when complete, avoiding the `Press any key to continue` and 
-                              `Would you like to start again` messages.
+  --closeonfinish             Close the application when complete, avoiding the 
+                              `Press any key to continue` and `Would you like to 
+                              start again` messages.
 
   --notaskscheduler           Do not create (or offer to update) the scheduled task.
 
-  --usedefaulttaskuser        Avoid the question about specifying the task scheduler user, as such defaulting to the
-                              current principal.
+  --usedefaulttaskuser        Avoid the question about specifying the task scheduler 
+                              user, as such defaulting to the current principal.
 ```
+
 ### Arguments for unattended ACME registration
 ```
   --accepttos                 Accept the ACME terms of service.
