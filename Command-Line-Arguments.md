@@ -7,40 +7,76 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 NOTE: Arguments are saved for each site so the same arguments apply when renewed. If you don't want an argument to apply to multiple sites, then run the program multiple times.
 
-## Arguments
+## Arguments for basic operation
 ```
-  --baseuri             (Default: https://acme-v01.api.letsencrypt.org/) The
-                        address of the ACME server to use.
+  --configpath                Path for saving configuration data. By default this will be the AppData folder.
 
-  --accepttos           Accept the terms of service.
+  --san                       Enables mode for creating certificates with more than one DNS identifier.
 
-  --renew               Check for renewals.
+  --warmup                    Warm up websites before attemting HTTP authorization
 
-  --test                Overrides BaseUri setting to
-                        https://acme-staging.api.letsencrypt.org/
+  --baseuri                   (Default: https://acme-v01.api.letsencrypt.org/) The address of the ACME server to use.
 
-  --manualhost          A host name to manually get a certificate for.
-                        --webroot must also be set.
+  --proxy                     A web proxy address to use.
 
-  --webroot             (Default: %SystemDrive%\inetpub\wwwroot) A web root for
-                        the manual host name for authentication.
+  --centralsslstore           Path to a centralized certificate store Ex. \\storage\central_ssl\. When using this
+                              setting, certificates
 
-  --script              A script for installation of non IIS Plugin. (Not Yet Released)
+  --certoutpath               Path for certificate files to be output. Ex. C:\Sites\MyWeb.com\certs
 
-  --scriptparameters    Parameters for the script for installation of non IIS
-                        Plugin. (Not Yet Released)
+  --test                      Overrides --baseuri setting to https://acme-staging.api.letsencrypt.org/ and enabled
+                              other testing behaviours in the program which may help with troubleshooting.
 
-  --centralsslstore     Path for Centralized Certificate Store (This enables
-                        Centralized SSL). Ex. \\storage\central_ssl\
+  --help                      Display help screen.
 
-  --hidehttps           Hide sites that have existing HTTPS bindings
+  --version                   Display version information.
 
-  --san                 Certificates per site instead of per host
+```
+## Arguments for plugins
+```
+  --script                    A script for installation of non-IIS plugins.
 
-  --keepexisting        Keep existing HTTPS bindings, and certificates
+  --scriptparameters          Parameters for the script for installation of non-IIS plugin.
+```
+### Arguments for Manual plugin
+```
+  --manualhost                A host name to manually get a certificate for. This may be a comma separated list if the
+                              --san option is also specified.
 
-  --help                Display this help screen.
+  --webroot                   (Default: %SystemDrive%\inetpub\wwwroot) A web root for the manual host name for
+                              authentication.
+```
+### Arguments for IIS plugin
+```
+  --hidehttps                 Hide sites that have existing HTTPS bindings
+```
+### Arguments for DNS plugin
+```
+  --azuretenantid             Tenant ID to login into Microsoft Azure.
 
-  --version             Display version information.
+  --azureclientid             Client ID to login into Microsoft Azure.
 
+  --azuresecret               Secret to login into Microsoft Azure.
+
+  --azuresubscriptionid       Subscription ID to login into Microsoft Azure DNS.
+
+  --azureresourcegroupname    The name of the resource group within Microsoft Azure DNS.
+```
+## Arguments for unattended use
+```
+  --plugin                    Specify which plugin to run, bypassing the main menu.
+
+  --closeonfinish             Close the application when complete, avoiding the `Press any key to continue` and 
+                              `Would you like to start again` messages.
+
+  --notaskscheduler           Do not create (or offer to update) the scheduled task.
+
+  --usedefaulttaskuser        Avoid the question about specifying the task scheduler user, as such defaulting to the
+                              current principal.
+```
+### Arguments for unattended ACME registration
+```
+  --accepttos                 Accept the ACME terms of service.
+
+  --emailaddress              Email address to use by ACME for renewal fail notices.
 ```
