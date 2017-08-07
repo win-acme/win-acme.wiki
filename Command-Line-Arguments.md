@@ -9,9 +9,6 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
 ## Arguments for basic operation
 ```
-  --configpath                Path for saving configuration data. By default 
-                              this will be the AppData folder.
-
   --san                       Enables mode for creating certificates with more 
                               than one DNS identifier.
 
@@ -19,8 +16,6 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
   --baseuri                   The address of the ACME server to use. 
                               (Default: https://acme-v01.api.letsencrypt.org/) 
-
-  --proxy                     A web proxy address to use.
 
   --centralsslstore           When using this setting, certificate files 
                               are stored there instead of in the --configpath.
