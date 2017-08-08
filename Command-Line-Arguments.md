@@ -25,6 +25,9 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
                               other testing behaviours in the program which may help 
                               with troubleshooting.
 
+  --verbose                   Print additional log messages to console for 
+                              troubleshooting.
+
   --help                      Display help screen.
 
   --version                   Display version information.
