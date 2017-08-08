@@ -53,6 +53,6 @@ Default: `True`
 If set to `True`, it will be possible to export the generated certificates from the certificate store, for example to move them to another server.
 
 ### `Proxy`
-Default: `` (empty)
+Default: `''` (empty)
 
 Configures a proxy server to use for communication with the ACME server.
