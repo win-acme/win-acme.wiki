@@ -2,48 +2,57 @@
 
 Some of the applications' settings can be updated in the app's settings or configuration file. the file is in the application root and is called `letsencrypt.exe.config`.
 
-### `FileDateFormat`
+### `FileDateFormat` 
+Default: `'yyyy/M/d h:m:s tt'`
 
-The `FileDateFormat` is a string that is used to format the date of the pfx file's friendly name.
-
-Default: `yyyy/M/d/ h:m:s tt` ex. `2016/1/21 2:58:12 PM`
-
-See https://msdn.microsoft.com/en-us/library/8kb3ddd4(v=vs.110).aspx to create your own custom date format.
+A string that is used to format the date of the pfx file friendly name. [Documentation](https://msdn.microsoft.com/en-us/library/8kb3ddd4(v=vs.110).aspx) for possibilities is available from Microsoft.
 
 ### `PFXPassword`
+Default: `''` (empty)
 
-The password to sign all PFX files with. Default is empty.
+The password to sign all PFX files with.
 
 ### `RSAKeyBits`
+Default: `2048`
 
-The key size to sign the certificate with. Default is 2048, Minimum is 1024.
+The key size to sign the certificate with. Minimum is 1024.
 
 ### `HostsPerPage`
+Default: `50`
 
-The number of hosts to display per page. Default is 50.
+The number of hosts to display per page.
+
+### `ConfigurationPath`
+Default: `` (empty)
+
+Change the location where the program stores its (temporary) files. If not specified this resolves to `%appdata%\letsencrypt-win-simple\[BaseUri]`
 
 ### `CertificatePath`
+Default: `''` (empty)
 
-The path where certificates and request files are stored. 
-
-Default is empty which resolves to `%appdata%\letsencrypt-win-simple\[BaseUri]`. 
-
-All directories and subdirectories in the specified path are created unless they already exist.
-
-The default path is used when the specified path is invalid.
+The path where certificates and request files are stored. If not specified this defaults to the `ConfigurationPath`. All directories and subdirectories in the specified path are created unless they already exist. The default path is used when the specified path is invalid.
 
 ### `RenewalDays`
+Default: `60`
 
-The number of days to renew a certificate after.
-
-The default is 60. Let's Encrypt certificates are currently for a max of 90 days so it is advised to not increase the days much.
-
-If you increase the days, please note that you will have less than 30 days to fix any issues if the certificate doesn't renew correctly.
+The number of days to renew a certificate after. Let's Encrypt certificates are currently for a max of 90 days so it is advised to not increase the days much. If you increase the days, please note that you will have less than 30 days to fix any issues if the certificate doesn't renew correctly.
 
 ### `CertificateStore`
+Default: `WebHosting`
 
 The certificate store to save the certificates in.
 
 ### `CleanupFolders`
+Default: `True`
 
-If set to True, it will cleanup the folder structure and files it creates under the site for authorization.
+If set to `True`, it will cleanup the folder structure and files it creates under the site for authorization.
+
+### `PrivateKeyExportable`
+Default: `True`
+
+If set to `True`, it will be possible to export the generated certificates from the certificate store, for example to move them to another server.
+
+### `Proxy`
+Default: `` (empty)
+
+Configures a proxy server to use for communication with the ACME server.
