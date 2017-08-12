@@ -15,7 +15,7 @@ You choose which sites you want and letsencrypt-win-simple will get the certific
 
 ## Advanced Usage
 
-If it doesn't work straight out of the box, or you need to run some extra options.
+If it doesn't work straight out of the box, you need to run some extra options.
 
 [more >](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Advanced-Usage)
 
