@@ -17,9 +17,6 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
   --baseuri                   The address of the ACME server to use. 
                               (Default: https://acme-v01.api.letsencrypt.org/) 
 
-  --centralsslstore           When using this setting, certificate files 
-                              are stored there instead of in the --configpath.
-
   --test                      Overrides --baseuri setting to 
                               https://acme-staging.api.letsencrypt.org/ and enable
                               other testing behaviours in the program which may help 
@@ -55,6 +52,9 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 ### Arguments for IIS plugin
 ```
   --hidehttps                 Hide sites that have existing HTTPS bindings
+
+  --centralsslstore           When using this setting, certificate files 
+                              are stored there instead of in the --configpath.
 ```
 
 ## Arguments for unattended use
