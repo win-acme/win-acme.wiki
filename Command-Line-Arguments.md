@@ -57,20 +57,6 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
   --hidehttps                 Hide sites that have existing HTTPS bindings
 ```
 
-### Arguments for DNS plugin
-```
-  --azuretenantid             Tenant ID to login into Microsoft Azure.
-
-  --azureclientid             Client ID to login into Microsoft Azure.
-
-  --azuresecret               Secret to login into Microsoft Azure.
-
-  --azuresubscriptionid       Subscription ID to login into Microsoft Azure DNS.
-
-  --azureresourcegroupname    The name of the resource group within Microsoft 
-                              Azure DNS.
-```
-
 ## Arguments for unattended use
 ```
   --plugin                    Specify which plugin to run, bypassing the main menu.
