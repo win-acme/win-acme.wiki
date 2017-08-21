@@ -31,6 +31,16 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
 ```
 
+## Arguments for renewal
+```
+  --renew                     Check for scheduled renewals.
+
+  --forcerenewal              Force renewal on all scheduled certificates.
+
+  --keepexisting              While renewing, do not remove the old certificates.
+
+```
+
 ## Arguments for plugins
 ```
   --script                    A script for installation of non-IIS plugins.
@@ -69,6 +79,7 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
   --usedefaulttaskuser        Avoid the question about specifying the task scheduler 
                               user, as such defaulting to the current principal.
+
 ```
 
 ### Arguments for unattended ACME registration
