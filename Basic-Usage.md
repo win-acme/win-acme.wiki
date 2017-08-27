@@ -3,7 +3,7 @@
 1. Download latest build from https://github.com/Lone-Coder/letsencrypt-win-simple/releases
 2. Unzip files to a permanent location (so that it can run for renewals)
 3. Run letsencrypt.exe with administrator privileges.
-4. You will be given options to choose, the most simple is ```A: Get certificates for all hosts```
+4. You will see a list of all the bindings by number (choose the number of the one you want) or some advanced options at the end (W, F, M and Q for Quit)
 5. The program will get the certificate from letsencrypt, install it and set the binding in IIS.
 6. Test the https version of a site with your browser and you should see that it's working!
 
