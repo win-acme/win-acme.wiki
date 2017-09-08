@@ -22,7 +22,7 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 ### Certificate for Manual Site (U)
 
-```letsencrypt.exe --emailaddress myaddress@example.com --usedefaulttaskuser --accepttos --manualhost www.domain.com --webroot C:\sites\wwwroot```
+```letsencrypt.exe --plugin manual --emailaddress myaddress@example.com --usedefaulttaskuser --accepttos --manualhost www.domain.com --webroot C:\sites\wwwroot```
 
 ### Certificate for Manual Site SAN (I)
 
@@ -41,9 +41,13 @@ More details on this Microsoft article: [Centralized SSL](https://docs.microsoft
 
 ```letsencrypt.exe --hidehttps```
 
-### Renew Certificates for BaseUri (U)
+### Run scheduled renewals for BaseUri (U)
 
 ```letsencrypt.exe --renew --baseuri https://acme-v01.api.letsencrypt.org/```
+
+### Force renewal of all certificates for BaseUri (U)
+
+```letsencrypt.exe --forcerenewal --baseuri https://acme-v01.api.letsencrypt.org/```
 
 ### Run Against the Test BaseUri (I)
 
