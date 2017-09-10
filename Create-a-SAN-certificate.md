@@ -21,10 +21,3 @@ You will be shown a list of all sites in IIS. (If any are missing, you might nee
 Choose `S` to generate a single SAN certificate for multiple sites.
 
 You can then either choose `S` again for all sites, or list the site IDs you want with comma separation. Remember the first ID will be the domain in the **Issued to** field, so pick that one first, then list the others.
-
-The tool will then create and install the certificate.
-
-You may be prompted to replace the renewal task if there's one in place already. This isn't really necessary, the action of the task doesn't change, and it runs daily at 9am anyway. It will undo your **Run whether user is logged on or not** setting, so generally choose `N` for this.
-
-You can then also specify the user the task will run as, as per normal.
-
