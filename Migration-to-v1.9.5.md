@@ -10,7 +10,7 @@ Version 1.9.5 stores information in system-wide folders and registry locations b
 - Replace `HKEY_CURRENT_USER` for`HKEY_LOCAL_MACHINE` and save it
 - Import the .reg file
 
-# Filesystem
+# File system
 
 Move the folder `%APPDATA%\letsencrypt-win-simple` to `%PROGRAMDATA%\letsencrypt-win-simple` (make sure the original is deleted).
 
