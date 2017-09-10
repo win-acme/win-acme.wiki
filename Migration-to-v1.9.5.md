@@ -6,7 +6,8 @@ Version 1.9.5 stores information in system-wide folders and registry locations b
 
 - Export the key `HKEY_CURRENT_USER\Software\letsencrypt-win-simple`
 - Delete the key 
-- Replace `HKEY_CURRENT_USER` for`HKEY_LOCAL_MACHINE` with your favorite text editor
+- Open the .reg file with your favorite text editor
+- Replace `HKEY_CURRENT_USER` for`HKEY_LOCAL_MACHINE` and save it
 - Import the .reg file
 
 # Filesystem
