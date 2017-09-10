@@ -10,14 +10,16 @@ The application uses [Serilog](http://serilog.net/) for logging.
 
 ```Information``` - Anywhere the application prints to the console (besides asking for input)
 
-```Debug``` - Logs additional information that can be useful for troubleshooting issues, including the full ACME response.
+```Debug``` - Logs additional information that can be useful for troubleshooting issues.
+
+```Verbose``` - Full logging requested for submitting bug reports.
 
 ### Changing the logging level
 
 letsencrypt-win-simple outputs to two locations by default (Serilog calls them sinks):
 
 - Console (defaults to ```Information``` level and higher)
-- Event log (only ```Warning``` level and higher - this cannot be changed via the config)
+- Event log (```Warning``` level and higher plus some important ```Information``` messages)
 
 You can change the Console log level by modifying the ```letsencrypt.exe.config``` file. Level values (from above) are: ```Error```, ```Warning```, ```Information```, ```Debug```
 
