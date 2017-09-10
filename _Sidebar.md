@@ -19,5 +19,5 @@
     * [Application Logging](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Application-Logging)
     * [How To Compile](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/How-to-Compile-From-Source-Code)
     * [Server Plugins](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Server-Plugins)
-* [Migration]
+* Migration
     * [v1.9.5](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Migration-to-v1.9.5)
