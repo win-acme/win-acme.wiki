@@ -19,7 +19,7 @@ The application uses [Serilog](http://serilog.net/) for logging.
 letsencrypt-win-simple outputs to two locations by default (Serilog calls them sinks):
 
 - Console (defaults to ```Information``` level and higher)
-- Event log (```Warning``` level and higher plus some important ```Information``` messages)
+- Event log (```Warning``` level and higher plus some key ```Information``` messages to help monitor the scheduled task)
 
 You can change the Console log level by modifying the ```letsencrypt.exe.config``` file. Level values (from above) are: ```Error```, ```Warning```, ```Information```, ```Debug```
 
