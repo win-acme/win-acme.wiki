@@ -18,7 +18,7 @@ There are always situations where things don't just work out of the box, so this
    - **Binding** : details of sites included
    - Other parameters : as specified when certificate was created
 
-(Older versions used HKEY_CURRENT_USER instead. HKEY_CURRENT_USER keys take precedence, if present.)
+    (Older versions used HKEY_CURRENT_USER instead. HKEY_CURRENT_USER keys take precedence, if present.)
 
 ### Web.config file
 Web.config file modification to get IIS to serve the answer files correctly, [more details here](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config).
