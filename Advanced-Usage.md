@@ -13,10 +13,12 @@ There are always situations where things don't just work out of the box, so this
 6. IIS bindings are updated to add the certificate to the correct domain.
 7. The renewal is set up (default is 60 days) by adding a daily scheduled task that calls ```letsencrypt-win-simple --renew```. This checks for a registry key at this location:
 
-   `HKEY_CURRENT_USER\Software\letsencrypt-win-simple\https://acme-v01.api.letsencrypt.org/\Renewals`
+   `HKEY_LOCAL_MACHINE\Software\letsencrypt-win-simple\https://acme-v01.api.letsencrypt.org/\Renewals`
    - **Date** : renewal date after which the daily task will renew this certificate
    - **Binding** : details of sites included
    - Other parameters : as specified when certificate was created
+
+(Older versions used HKEY_CURRENT_USER instead. HKEY_CURRENT_USER keys take precedence, if present.)
 
 ### Web.config file
 Web.config file modification to get IIS to serve the answer files correctly, [more details here](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config).
