@@ -1,67 +1,27 @@
 ## Overview
 
-Here are some ways to run the app. This page is currently a work in progress.
+There are three main use cases, interactive, unattended and scheduled.
 
-To see how to use a custom install script with the Manual, FTP, or WebDav plugin see [here](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Install-Script).
+## Interactive 
+Interactive mode can be launched by just starting the .exe and following the instructions on the screen. There are some [Command Line Arguments](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Command-Line-Arguments) which might be helpful for your purposes, such as `--centralsslstore`, `--hidehttps` and `--warmup`.
 
-(I) Means it is interactive and requires info from the user
+## Unattended
+The other main way is to use unattended mode, which is triggered by the `--plugin` switch. Plugin refers to the target generator, of which the most common ones are as follows.
 
-(U) Means it is unattended and shouldn't require any further info from the user
+- `--plugin manual` - input host names manually, optionally launch script to install it
+- `--plugin iissite` - create certificate for a specific IIS site and create/update bindings
 
-### Certificate for Single IIS Binding (I)
+Each plugin has their own inputs which it needs to generate the certificate, for example:
 
-```letsencrypt.exe ```
+```letsencrypt.exe --plugin manual --manualhost www.domain.com --webroot C:\sites\wwwroot```
 
-### Certificate for Single IIS Site (I)
+```letsencrypt.exe --plugin iissite --siteid 1 --excludebindings exclude.me```
 
-```letsencrypt.exe --san```
+There are some other parameters needed for first-time unattended use (e.g. on a clean server) to create the Let's Encrypt registration automatically (```--emailaddress myaddress@example.com --accepttos```).
 
-### Certificate for Manual Site (I)
+One more parameters is needed for a first run to either prevent the creation of a scheduled task (`--notaskscheduler`), or to accept that it will be created under the default SYSTEM credential (`--usedefaulttaskuser`). So a full command line to create a certificate for IIS site 1 on a clean server (except for the 'exclude.me' binding) would look like this:
 
-```letsencrypt.exe ```
+```letsencrypt.exe --plugin iissite --siteid 1 --excludebindings exclude.me --emailaddress myaddress@example.com --accepttos --usedefaulttaskuser```
 
-### Certificate for Manual Site (U)
-
-```letsencrypt.exe --plugin manual --emailaddress myaddress@example.com --usedefaulttaskuser --accepttos --manualhost www.domain.com --webroot C:\sites\wwwroot```
-
-### Certificate for Manual Site SAN (I)
-
-```letsencrypt.exe --san```
-
-### Certificate for Single IIS Binding with Centralized SSL Support (I)
-More details on this Microsoft article: [Centralized SSL](https://docs.microsoft.com/en-us/iis/get-started/whats-new-in-iis-8/iis-80-centralized-ssl-certificate-support-ssl-scalability-and-manageability)
-
-```letsencrypt.exe --centralsslstore C:\Central_SSL\```
-
-### Certificate for Single IIS Site with Centralized SSL Support (I)
-
-```letsencrypt.exe --san --centralsslstore C:\Central_SSL\```
-
-### Hide any Existing HTTP Bindings that already have HTTPS Bindings (I)
-
-```letsencrypt.exe --hidehttps```
-
-### Run scheduled renewals for BaseUri (U)
-
-```letsencrypt.exe --renew --baseuri https://acme-v01.api.letsencrypt.org/```
-
-### Force renewal of all certificates for BaseUri (U)
-
-```letsencrypt.exe --forcerenewal --baseuri https://acme-v01.api.letsencrypt.org/```
-
-### Run Against the Test BaseUri (I)
-
-```letsencrypt.exe --test```
-
-### Specify a BaseUri (I)
-
-```letsencrypt.exe --baseuri https://acme-v01.api.letsencrypt.org/```
-
-### Warmup site URI before authorization (I)
-This makes a call to the answer URI first to make sure it's running
-
-```letsencrypt.exe --warmup```
-
-### Certificate for Site SAN, warming up all sites before authorization (I)
-
-```letsencrypt.exe --san --warmup```
+## Renew
+While renewal is possible from interactive mode, most users would run it as a scheduled task, which the program offers to create for you in interactive mode. The `--renew` parameter renews all certificates which are due (60 days after creation by default), whereas `--forcerenewal` simply attempts to renew every certificate which has been created so far.
