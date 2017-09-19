@@ -40,10 +40,11 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
 ## Arguments for plugins
 ```
-  --script                    A script for installation of non-IIS plugins.
+  --script                    [--plugin manual] Path to script to run after 
+                              retrieving the certificate.
 
-  --scriptparameters          Parameters for the script for installation of 
-                              non-IIS plugin.
+  --scriptparameters          [--plugin manual] Parameters for the script to 
+                              run after retrieving the certificate.
 ```
 
 ### Arguments for IIS plugin
