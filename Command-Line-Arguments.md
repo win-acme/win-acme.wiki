@@ -66,9 +66,9 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
   --webroot                   [--plugin manual] (Default: %SystemDrive%\inetpub\wwwroot) 
                               A web root for the manual host name for authentication.
 
-  --siteid                    [--plugin iissite|iissites] Specify identifier for which site 
-                              a plugin should run. For the iissites plugin this may be a
-                              comma separated list.
+  --siteid                    [--plugin iissite|iissites] Specify identifier for which 
+                              site a plugin should run. For the iissites plugin this 
+                              may be a comma separated list.
 
   --excludebindings           [--plugin iissite|iissites] Exclude some bindings from being 
                               included in the certificate (comma separated).
