@@ -70,8 +70,8 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
                               site a plugin should run. For the iissites plugin this 
                               may be a comma separated list.
 
-  --excludebindings           [--plugin iissite|iissites] Exclude some bindings from being 
-                              included in the certificate (comma separated).
+  --excludebindings           [--plugin iissite|iissites] Exclude some bindings from 
+                              being included in the certificate (comma separated).
 
   --closeonfinish             Close the application when complete, avoiding the 
                               `Press any key to continue` and `Would you like to 
