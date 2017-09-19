@@ -60,8 +60,8 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
                               and triggering unattended mode. Main plugins are 'iissite'
                               and 'manual'.
 
-  --manualhost                [--plugin manual] A host name to manually get a certificate 
-                              for. This may be a comma separated list.
+  --manualhost                [--plugin manual] A host name to manually get a 
+                              certificate for. This may be a comma separated list.
 
   --webroot                   [--plugin manual] (Default: %SystemDrive%\inetpub\wwwroot) 
                               A web root for the manual host name for authentication.
