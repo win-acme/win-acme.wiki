@@ -9,9 +9,6 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
 ## Arguments for basic operation
 ```
-  --san                       Enables mode for creating certificates with more 
-                              than one DNS identifier.
-
   --warmup                    Warm up websites before attempting HTTP authorization
 
   --baseuri                   The address of the ACME server to use. 
@@ -49,16 +46,6 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
                               non-IIS plugin.
 ```
 
-### Arguments for Manual plugin
-```
-  --manualhost                A host name to manually get a certificate for. 
-                              This may be a comma separated list if the
-                              --san option is also specified.
-
-  --webroot                   (Default: %SystemDrive%\inetpub\wwwroot) A web 
-                              root for the manual host name for authentication.
-```
-
 ### Arguments for IIS plugin
 ```
   --hidehttps                 Hide sites that have existing HTTPS bindings
@@ -70,6 +57,21 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 ## Arguments for unattended use
 ```
   --plugin                    Specify which plugin to run, bypassing the main menu.
+                              and triggering unattended mode. Main plugins are 'iissite'
+                              and 'manual'.
+
+  --manualhost                [--plugin manual] A host name to manually get a certificate 
+                              for. This may be a comma separated list.
+
+  --webroot                   [--plugin manual] (Default: %SystemDrive%\inetpub\wwwroot) 
+                              A web root for the manual host name for authentication.
+
+  --siteid                    [--plugin iissite|iissites] Specify identifier for which site 
+                              a plugin should run. For the iissites plugin this may be a
+                              comma separated list.
+
+  --excludebindings           [--plugin iissite|iissites] Exclude some bindings from being 
+                              included in the certificate (comma separated).
 
   --closeonfinish             Close the application when complete, avoiding the 
                               `Press any key to continue` and `Would you like to 
