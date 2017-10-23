@@ -5,6 +5,7 @@
     * [Task Scheduler Settings](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Windows-Task-Scheduler-Settings)
     * [IIS 7.5 and Lower](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-7.5-and-Lower)
     * [How to Create a SAN Certificate](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Create-a-SAN-certificate)
+    * [Azure DNS Validation](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Azure-DNS-validation)
 * [Advanced Usage](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Advanced-Usage)
     * [Client Config & Settings](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Application-Settings)
     * [web.config](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)
