@@ -1,6 +1,6 @@
 # These steps are _optional_
 
-Version 1.9.5 stores information in system-wide folders and registry locations by default, but still supports reading user-specific configuration data. As such it is backwards compatible with 1.9.4 and earlier.
+Version 1.9.5 and later store information in system-wide folders and registry locations by default, but still support reading user-specific configuration data. As such it is backwards compatible with 1.9.4 and earlier.
 
 # Registry
 
@@ -16,4 +16,4 @@ Move the folder `%APPDATA%\letsencrypt-win-simple` to `%PROGRAMDATA%\letsencrypt
 
 # Scheduled task
 
-Can run as any administrator account now, including `SYSTEM` 
+Should be changed to run as `SYSTEM`. Running under a specific user does not seem to work if the task is running without a password specified.
