@@ -25,7 +25,7 @@ The number of hosts to display per page.
 ### `ConfigurationPath`
 Default: `''` (empty)
 
-Change the location where the program stores its (temporary) files. If not specified this resolves to `%appdata%\letsencrypt-win-simple\[BaseUri]`
+Change the location where the program stores its (temporary) files. If not specified this resolves to `%programdata%\letsencrypt-win-simple\[BaseUri]`
 
 ### `CertificatePath`
 Default: `''` (empty)
