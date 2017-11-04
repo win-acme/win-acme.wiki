@@ -3,7 +3,7 @@
     * [Command line arguments](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Command-Line-Arguments)
     * [Command line examples](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/How-to-Run)
     * [IIS 7.5 and Lower](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-7.5-and-Lower)
-* Plugins
+* [Plugins](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Plugins)
     * [Target](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins)
         * [About SAN certificates](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Create-a-SAN-certificate)
     * [Validate](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Validation-Plugins)
