@@ -18,6 +18,7 @@
     * [Enhancement voting](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Enhancement-Voting)
     * [IIS answer file issues](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-answer-file-issues)
     * [HTTPS binding with specific IP](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/HTTPS-Binding-With-Specific-IP)
+    * [Microsoft Exchange caveats](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Create-a-SAN-certificate-for-Microsoft-Exchange-2016,-2013-&-2010)
 * [Development](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Development)
     * [Application logging](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Application-Logging)
     * [How to compile](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/How-to-Compile-From-Source-Code)
