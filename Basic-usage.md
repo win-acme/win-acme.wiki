@@ -20,7 +20,7 @@
 2. Choose 'N' in the main menu to create a new certificate
 3. Choose a [target plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins) to determine which domain(s) the certificate should be issued for.
 4. Choose a [validation plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Validation-Plugins) to prove ownership of the domain(s) to the ACME server.
-5. The program talks to Let's Encrypt and saves the issued certificate to the Certificate Store or the IIS [CCS](https://blogs.msdn.microsoft.com/kaushal/2012/10/11/central-certificate-store-ccs-with-iis-8-windows-server-2012/).
+5. The program talks to Let's Encrypt and saves the certificate to the Certificate Store or the [CCS](https://blogs.msdn.microsoft.com/kaushal/2012/10/11/central-certificate-store-ccs-with-iis-8-windows-server-2012/).
 6. The program either creates/updates IIS bindings or runs a script to finish installing.
 
 ### Unattended
