@@ -2,7 +2,6 @@
 * [Basic usage](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Basic-Usage)
     * [Command line arguments](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Command-Line-Arguments)
     * [Command line examples](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/How-to-Run)
-    * [Task Scheduler Settings](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Windows-Task-Scheduler-Settings)
     * [IIS 7.5 and Lower](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-7.5-and-Lower)
 * Plugins
     * [Target](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins)
