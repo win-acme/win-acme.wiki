@@ -95,20 +95,13 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 ```
 ## Arguments for unattended use
 ```
-  --plugin                    Specify which plugin to run, bypassing the main menu.
-                              and triggering unattended mode. Main plugins are 'iissite'
-                              and 'manual'.
+  --plugin                    Specify which target plugin to run, bypassing the main menu
+                              and triggering unattended mode.
 
+  --validation                Specify which validation plugin to run. If none is specified,
+                              filesystem validation will be chosen as the default.
 
-
-
-
-  --siteid                    [--plugin iissite|iissites] Specify identifier for which 
-                              site a plugin should run. For the iissites plugin this 
-                              may be a comma separated list.
-
-  --excludebindings           [--plugin iissite|iissites] Exclude some bindings from 
-                              being included in the certificate (comma separated).
+  --validationmode            Specify which validation mode to run. Defaults to http-01.
 
   --closeonfinish             Close the application when complete, avoiding the 
                               `Press any key to continue` and `Would you like to 
