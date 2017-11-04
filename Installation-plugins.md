@@ -4,7 +4,7 @@ Installation plugins are formally coming to v1.9.8, but already exist conceptual
 Create or update bindings in IIS 
 - Existing https bindings in *any* site that are linked to the previous certificate are updated to use the new certificate.
 - All existing https bindings in *target* site whose hostnames match with the new certificate are updated to use the new certificate. This happens even if they are using certificates issued by other authorities. If you want to prevent that from happening use the `--excludebindings` switch.
-- If no existing https binding can be found anywhere, a new binding is created in the target website.
+- If no existing https binding can be found, a new binding is created in the target website.
 - New bindings are created on port 443 or the port specified by `--sslport`.
 
 ## Manual
