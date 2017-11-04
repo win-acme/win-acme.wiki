@@ -4,7 +4,7 @@
     * [Command line examples](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/How-to-Run)
     * [Task Scheduler Settings](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Windows-Task-Scheduler-Settings)
     * [IIS 7.5 and Lower](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-7.5-and-Lower)
-* [Plugins]
+* Plugins
     * [Target](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins)
         * [How to Create a SAN Certificate](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Create-a-SAN-certificate)
     * [Validate](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Validation-Plugins)
