@@ -29,4 +29,4 @@ Developer-level information for working on this project.
 
 ## Support
 
-If you run into trouble please open an issue on [GitHub](https://github.com/Lone-Coder/letsencrypt-win-simple/issues)
+If you run into trouble please open an issue on [GitHub](https://github.com/Lone-Coder/letsencrypt-win-simple/issues).
