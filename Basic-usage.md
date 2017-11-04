@@ -1,3 +1,9 @@
+## Support
+
+- Windows 2008+
+- .NET Framework 4.5+
+- IIS is not required, but if you are using it, note that LEWS works best with IIS 8+. See [IIS 7.5 and lower](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-7.5-and-Lower) for more details.
+
 ## Installation
 
 1. Download latest build from https://github.com/Lone-Coder/letsencrypt-win-simple/releases
@@ -24,7 +30,3 @@ Everything that can be done interactively, can also be done unattended by settin
 ### Renewal
 
 A single scheduled task is responsible for renewing *all* certificates created by the program. The task runs every day, but individual certificates are renewed only every 60 days. The renewal process can be monitored from the Windows Event Viewer.
-
-## Support
-
-LEWS works best with IIS version 8 or higher, because older version do not support [SNI](https://en.wikipedia.org/wiki/Server_Name_Indication). Read the [IIS 7.5 and lower](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-7.5-and-Lower) Wiki page for more details. Non-IIS deployment scenarios are possible by running a [script](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Install-Script) after creating the certificate.
