@@ -5,7 +5,7 @@
     * [IIS 7.5 and Lower](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-7.5-and-Lower)
 * Plugins
     * [Target](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins)
-        * [How to Create a SAN Certificate](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Create-a-SAN-certificate)
+        * [About SAN certificates](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Create-a-SAN-certificate)
     * [Validate](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Validation-Plugins)
         * [Azure DNS Validation](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Azure-DNS-validation)
     * [Store](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Store-Plugins)
