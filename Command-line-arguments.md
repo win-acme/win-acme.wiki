@@ -63,20 +63,20 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
   --password                   Password for FTP(S)/WebDav server.
 
-  --AzureTenantId              Tenant ID to login into Microsoft Azure.
+  --azuretenantid              Tenant ID to login into Microsoft Azure.
 
-  --AzureClientId              Client ID to login into Microsoft Azure.
+  --azureclientid              Client ID to login into Microsoft Azure.
 
-  --AzureSecret                Secret to login into Microsoft Azure.
+  --azuresecret                Secret to login into Microsoft Azure.
 
-  --AzureSubscriptionId        Subscription ID to login into Microsoft Azure DNS.
+  --azuresubscriptionid        Subscription ID to login into Microsoft Azure DNS.
 
-  --AzureResourceGroupName     The name of the resource group within Microsoft Azure DNS.
+  --azureresourcegroupname     The name of the resource group within Microsoft Azure DNS.
 
-  --DnsCreateScript            Path to script to create TXT record. Parameters passed 
+  --dnscreatescript            Path to script to create TXT record. Parameters passed 
                                are the host name, record name and desired content.
 
-  --DnsDeleteScript            Path to script to remove TXT record. Parameters passed 
+  --dnsdeletescript            Path to script to remove TXT record. Parameters passed 
                                are the host name and record name.
 ```
 ### Installation
@@ -95,11 +95,12 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 ```
 ## Arguments for unattended use
 ```
-  --plugin                    Specify which target plugin to run, bypassing the main menu
-                              and triggering unattended mode.
+  --plugin                    Specify which target plugin to choose, bypassing the main 
+                              menu and triggering unattended mode.
 
-  --validation                Specify which validation plugin to run. If none is specified,
-                              filesystem validation will be chosen as the default.
+  --validation                Specify which validation plugin to run. If none is 
+                              specified, FileSystem validation will be chosen as the 
+                              default.
 
   --validationmode            Specify which validation mode to run. Defaults to http-01.
 
