@@ -1,13 +1,16 @@
+Validation is an important aspect of the ACME and Let's Encrypt. There are many subtle ways that it can fail. This page is meant for people who run into problems to help figure out what the issue might be.
+
 ## General issues 
 ### DNSSEC
 Let's Encrypt will validate your DNSSEC configuration. If there is anything suspicious about it browsers might not complain, but you will not be able to get a certificate. You can test it yourself [here](https://unboundtest.com/).
 
 ### CAA records
-Let's Encrypt will check for the existence and validity of a [CAA record](https://support.dnsimple.com/articles/caa-record/) for your domain.
+Let's Encrypt will check for the existence and validity of a [CAA record](https://support.dnsimple.com/articles/caa-record/) for your domain. 
 
-## HTTP-01 validation
-The following issue apply to any HTTP-01 validation plugin.
+## Testing
+Run letsencrypt.exe with the `--test` and `--verbose` parameters to watch your validation unfold in 'slow motion'. This will run against the Let's Encrypt staging server so you don't risk running into any rate limits.
 
+## HTTP-01 validation issues
 ### IPv6 configuration 
 Let's Encrypt will check IPv6 access to your site, if AAAA records are configured. Many browsers and networks don't use IPv6 yet, or automatically fallback to IPv4 when an error occurs, so it might not be immediately obvious that your site is unreachable. You can test if your site is reachable through IPv6 [here](http://ipv6-test.com/validate.php).
 
@@ -40,6 +43,3 @@ Your website might use IP Address and Domain Restrictions to provide extra secur
 
 #### URL Rewrite 
 If you are using [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) the validation request might get caught up in that, so you have to make exceptions for the /.well-known/ path.
-
-## Testing
-Run letsencrypt.exe with the `--test` and `--verbose` parameters to watch your validation unfold in 'slow motion'. This will run against the Let's Encrypt staging server so you don't risk running into any rate limits.
