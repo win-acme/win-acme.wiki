@@ -111,7 +111,7 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
   --notaskscheduler           Do not create (or offer to update) the scheduled task.
 
   --usedefaulttaskuser        Avoid the question about specifying the task scheduler 
-                              user, as such defaulting to the current principal.
+                              user, as such defaulting to the SYSTEM account.
 
 ```
 
