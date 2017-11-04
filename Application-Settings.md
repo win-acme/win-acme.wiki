@@ -38,7 +38,7 @@ Default: `60`
 The number of days to renew a certificate after. Let's Encrypt certificates are currently for a max of 90 days so it is advised to not increase the days much. If you increase the days, please note that you will have less than 30 days to fix any issues if the certificate doesn't renew correctly.
 
 ### `CertificateStore`
-Default: `` (empty)
+Default: `''` (empty)
 
 The certificate store to save the certificates in. If left empty, certificates will be installed either in the WebHosting store, or if that is not available, the My store (also known as 'Personal').
 
