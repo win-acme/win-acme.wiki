@@ -1,5 +1,8 @@
 Validation is an important aspect of the ACME and Let's Encrypt. There are many subtle ways that it can fail. This page is meant for people who run into problems to help figure out what the issue might be.
 
+## Testing 
+Run letsencrypt.exe with the `--test` and `--verbose` parameters to watch your validation unfold in 'slow motion'. This will run against the Let's Encrypt staging server so you don't risk running into any rate limits.
+
 ## General issues 
 ### DNSSEC
 Let's Encrypt will validate your DNSSEC configuration. If there is anything suspicious about it browsers might not complain, but you will not be able to get a certificate. You can test it yourself [here](https://unboundtest.com/).
@@ -7,15 +10,12 @@ Let's Encrypt will validate your DNSSEC configuration. If there is anything susp
 ### CAA records
 Let's Encrypt will check for the existence and validity of a [CAA record](https://support.dnsimple.com/articles/caa-record/) for your domain. 
 
-## Testing
-Run letsencrypt.exe with the `--test` and `--verbose` parameters to watch your validation unfold in 'slow motion'. This will run against the Let's Encrypt staging server so you don't risk running into any rate limits.
-
 ## HTTP-01 validation issues
 ### IPv6 configuration 
 Let's Encrypt will check IPv6 access to your site, if AAAA records are configured. Many browsers and networks don't use IPv6 yet, or automatically fallback to IPv4 when an error occurs, so it might not be immediately obvious that your site is unreachable. You can test if your site is reachable through IPv6 [here](http://ipv6-test.com/validate.php).
 
 ### FileSystem plugin issues
-The default [target plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins) for unattended runs is `FileSystem`, which can fail because of many different reasons. Because that it can be a hassle to get validation to work, so it's recommended to either use the `SelfHosting` or `IIS` validation plugin for HTTP-01 validation. If you want to use `FileSystem` anyway, take the following issues into account.
+For backwards compatibility reasons, the default [target plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins) for unattended runs is `FileSystem`, which can fail because of many different reasons if used in combination with IIS. It's therefore recommended to either use the `SelfHosting` or `IIS` validation plugin for HTTP-01 validation, or DNS/TLS-validation if possible. If you want to use `FileSystem` anyway, take the following issues into account.
 
 #### CMS modules
 Your CMS might intercept the request and redirect the user to an (error) page. The solution is to configure your CMS to allow unlimited access to the /.well-known/ path.
