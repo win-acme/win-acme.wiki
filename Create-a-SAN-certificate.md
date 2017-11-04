@@ -8,16 +8,6 @@ See this page for detailed instructions how to [Create a SAN certificate for Mic
 
 ### Caveats!
 
-It should be noted that only one domain will be used in the certificate's **Issued to** field (specified as the first Site ID you choose in the steps below). So if you create a SAN for www.example.com and mysite.org, people visiting and checking the certificate on mysite.org will see it was issued to www.example.com.
+It should be noted that only one domain will be used in the certificate's **Issued to** field. So if you create a SAN for www.example.com and mysite.org, people visiting and checking the certificate on mysite.org will see it was issued to www.example.com.
 
 _**All**_ domains will be visible in the certificate's **Subject Alternative Name** field. So anyone viewing the certificate will be able to see all the sites included.
-
-### Steps to create a SAN certificate
-
-Run `letsencrypt.exe --san`
-
-You will be shown a list of all sites in IIS. (If any are missing, you might need to check their existing bindings. Sites with just a https binding won't show until you add a normal http one).
-
-Choose `S` to generate a single SAN certificate for multiple sites.
-
-You can then either choose `S` again for all sites, or list the site IDs you want with comma separation. Remember the first ID will be the domain in the **Issued to** field, so pick that one first, then list the others.
