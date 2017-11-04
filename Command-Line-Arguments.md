@@ -35,37 +35,73 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
   --forcerenewal              Force renewal on all scheduled certificates.
 
   --keepexisting              While renewing, do not remove the old certificates.
-
 ```
-
 ## Arguments for plugins
+### Target
 ```
+  --siteid                    [--plugin iissite|iissites] Specify identifier for 
+                              which site a plugin should run. For the iissites 
+                              plugin this may be a comma separated list.
+
+  --excludebindings           [--plugin iissite|iissites] Exclude some bindings 
+                              from being included in the certificate (comma separated).
+
+  --hidehttps                 Hide sites that have existing HTTPS bindings.
+
+  --manualhost                [--plugin manual] A host name to manually get a 
+                              certificate for. This may be a comma separated list.
+
+  --manualtargetisiis         [--plugin manual] Is the target of the manual host an 
+                              IIS website?
+
+  --webroot                   [--plugin manual] A web root for the manual host name 
+                              for authentication.
+```
+### Validation
+```
+  --username                   Username for FTP(S)/WebDav server.
+
+  --password                   Password for FTP(S)/WebDav server.
+
+  --AzureTenantId              Tenant ID to login into Microsoft Azure.
+
+  --AzureClientId              Client ID to login into Microsoft Azure.
+
+  --AzureSecret                Secret to login into Microsoft Azure.
+
+  --AzureSubscriptionId        Subscription ID to login into Microsoft Azure DNS.
+
+  --AzureResourceGroupName     The name of the resource group within Microsoft Azure DNS.
+
+  --DnsCreateScript            Path to script to create TXT record. Parameters passed 
+                               are the host name, record name and desired content.
+
+  --DnsDeleteScript            Path to script to remove TXT record. Parameters passed 
+                               are the host name and record name.
+```
+### Installation
+```
+  --centralsslstore           When using this setting, certificate files 
+                              are stored to the CCS and IIS bindings are 
+                              configured to reflect that.
+
   --script                    [--plugin manual] Path to script to run after 
                               retrieving the certificate.
 
   --scriptparameters          [--plugin manual] Parameters for the script to 
                               run after retrieving the certificate.
-```
 
-### Arguments for IIS plugin
+  --sslport                   Port to use for creating new HTTPS bindings.
 ```
-  --hidehttps                 Hide sites that have existing HTTPS bindings
-
-  --centralsslstore           When using this setting, certificate files 
-                              are stored there instead of in the --configpath.
-```
-
 ## Arguments for unattended use
 ```
   --plugin                    Specify which plugin to run, bypassing the main menu.
                               and triggering unattended mode. Main plugins are 'iissite'
                               and 'manual'.
 
-  --manualhost                [--plugin manual] A host name to manually get a 
-                              certificate for. This may be a comma separated list.
 
-  --webroot                   [--plugin manual] (Default: %SystemDrive%\inetpub\wwwroot) 
-                              A web root for the manual host name for authentication.
+
+
 
   --siteid                    [--plugin iissite|iissites] Specify identifier for which 
                               site a plugin should run. For the iissites plugin this 
@@ -85,7 +121,7 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
 ```
 
-### Arguments for unattended ACME registration
+### ACME registration
 ```
   --accepttos                 Accept the ACME terms of service.
 
