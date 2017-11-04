@@ -16,7 +16,7 @@
     * [Install script](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Install-Script)
 * [Issues and workarounds](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Issues-and-workarounds)
     * [Enhancement voting](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Enhancement-Voting)
-    * [IIS answer file issues](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-answer-file-issues)
+    * [Validation issues](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-answer-file-issues)
     * [IP-specific bindings](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/HTTPS-Binding-With-Specific-IP)
     * [Microsoft Exchange](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Create-a-SAN-certificate-for-Microsoft-Exchange-2016,-2013-&-2010)
 * [Development](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Development)
