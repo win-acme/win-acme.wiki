@@ -8,5 +8,4 @@ Create or update bindings in IIS
 - New bindings are created on port 443 or the port specified by `--sslport`.
 
 ## Manual
-Run external script
-- Described [here](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Install-Script)
+Run external script, as described [here](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Install-Script).
