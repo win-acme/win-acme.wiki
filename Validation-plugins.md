@@ -15,17 +15,17 @@ Serve an answer file with specific content on a specific http url (port 80 only)
 
 ### File system
 - Save file on local (network) path
-- Optionally add web.config that fixes some common configuration issues
+- Optionally add web.config that fixes some common configuration issues ([details](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)).
 - Unattended `--validation filesystem [--webroot c:\httpdocs\]`
 
 ### FTP(S)
 - Upload file to a (secure) FTP server
-- Optionally add web.config to the same path that fixes common configuration issues
+- Optionally add web.config to the same path that fixes common configuration issues ([details](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)).
 - Unattended `--validation ftp --webroot ftps://ftp.example.com/ --username user --password secret`
 
 ### WebDav
 - Upload verification file to WebDav path
-- Optionally add web.config to the same path that fixes common configuration issues
+- Optionally add web.config to the same path that fixes common configuration issues ([details](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)).
 - Unattended `--validation webdav --webroot [WebDav path] --username user --password secret`
 
 ## DNS-01 validation
