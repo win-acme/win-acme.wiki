@@ -1,0 +1,12 @@
+Installation plugins are formally coming to v1.9.8, but already exist conceptually in current versions. They are responsible for making the necessary changes to your application(s) after creating or renewing a certificate. Currently there are two of these plugins.
+
+## IIS
+Create or update bindings in IIS 
+- Existing https bindings in *any* site using the previous certificate are updated to use the new certificate
+- All existing https bindings in *target* site are updated to use the new certificate
+- If no existing https binding can be found, a new binding is created in the target website 
+- New bindings are created on port 443 by default, but that may be changed with the `--sslport` switch
+
+## Manual
+Run external script
+- Described [here](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Install-Script)
