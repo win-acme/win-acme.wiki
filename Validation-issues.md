@@ -1,0 +1,45 @@
+## General issues 
+### DNSSEC
+Let's Encrypt will validate your DNSSEC configuration. If there is anything suspicious about it browsers might not complain, but you will not be able to get a certificate. You can test it yourself [here](https://unboundtest.com/).
+
+### CAA records
+Let's Encrypt will check for the existence and validity of a [CAA record](https://support.dnsimple.com/articles/caa-record/) for your domain.
+
+## HTTP-01 validation
+The following issue apply to any HTTP-01 validation plugin.
+
+### IPv6 configuration 
+Let's Encrypt will check IPv6 access to your site, if AAAA records are configured. Many browsers and networks don't use IPv6 yet, or automatically fallback to IPv4 when an error occurs, so it might not be immediately obvious that your site is unreachable. You can test if your site is reachable through IPv6 [here](http://ipv6-test.com/validate.php).
+
+### FileSystem plugin issues
+The default [target plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins) for unattended runs is `FileSystem`, which can fail because of many different reasons. Because that it can be a hassle to get validation to work, so it's recommended to either use the `SelfHosting` or `IIS` validation plugin for HTTP-01 validation. If you want to use `FileSystem` anyway, take the following issues into account.
+
+#### CMS modules
+Your CMS might intercept the request and redirect the user to an (error) page. The solution is to configure your CMS to allow unlimited access to the /.well-known/ path.
+
+#### Problems with httpHanders
+IIS might not be configured to serve static extensionless files. 
+
+1. In IIS manager go to the `/.well-known/` folder of the site (you may have to create it)
+- **Don't** do this at the root of the server or the website, because it might break your application(s)
+2. Choose Handler Mappings -> View Ordered List
+3. Move the StaticFile mapping above the ExtensionlessUrlHandler mappings. 
+
+Screenshot from above: http://i.stack.imgur.com/nkvrL.png:
+
+![Move StaticFile mapping](http://i.stack.imgur.com/nkvrL.png)
+
+#### Anonymous authentication
+Your website might require Windows authentication, client certificates or other authentication methods. Enable anonymous authentication to allow access from the ACME server.
+
+#### Require SSL
+Your website might be configured to exclusively accept SSL traffic, while the validation request comes in on port 80. Disable the "Require SSL" setting for the /.well-known/ path to fix that.
+
+#### IP Address and Domain Restrictions
+Your website might use IP Address and Domain Restrictions to provide extra security. The ACME server will have to bypass though. Let's Encrypt does not publicize a list of IP addresses that they can use for validation, so this features needs to be disabled for the /.well-known/ folder.
+
+#### URL Rewrite 
+If you are using [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) the validation request might get caught up in that, so you have to make exceptions for the /.well-known/ path.
+
+## Testing
+Run letsencrypt.exe with the `--test` and `--verbose` parameters to watch your validation unfold in 'slow motion'. This will run against the Let's Encrypt staging server so you don't risk running into any rate limits.
