@@ -1,9 +1,7 @@
-# letsencrypt-win-simple
-> A Simple ACME Client for Windows
+# letsencrypt-win-simple (LEWS)
+> A simple ACME Client for Windows
 
-This is an ACME Windows CLI client built in native .NET that aims to be as simple as possible to use. It is built on top of the [.NET ACME protocol library](https://github.com/ebekker/letsencrypt-win/).
-
-Currently only IIS is supported.
+This is a CLI client for [ACME](https://en.wikipedia.org/wiki/Automated_Certificate_Management_Environment) protocol servers built in native .NET that aims to be as simple as possible to use. It is built on top of the [ACMESharp library](https://github.com/ebekker/letsencrypt-win/) and supports different ways to discover potential targets, validate your ownership of the domain(s) and install the resulting certificate.
 
 ## Basic Usage
 
@@ -15,7 +13,7 @@ You choose which sites you want and letsencrypt-win-simple will get the certific
 
 ## Advanced Usage
 
-If it doesn't work straight out of the box, you need to run some extra options.
+If it doesn't work straight out of the box, you might need to run some extra options.
 
 [more >](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Advanced-Usage)
 
