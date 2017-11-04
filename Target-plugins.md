@@ -1,0 +1,1 @@
+A target plugin is responsible for providing information about a (potential) certificate to the rest of the program. It determines mainly which hostnames should be included, but can also provide extra information such as a filesystem path or SiteId.
