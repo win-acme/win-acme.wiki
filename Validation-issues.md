@@ -11,6 +11,9 @@ Let's Encrypt will validate your DNSSEC configuration. If there is anything susp
 Let's Encrypt will check for the existence and validity of a [CAA record](https://support.dnsimple.com/articles/caa-record/) for your domain. 
 
 ## HTTP-01 validation issues
+### Firewall
+HTTP validation happens on port 80, so it will have to open on your firewall(s). Let's Encrypt doesn't disclose IP address range(s) for their validation servers, meaning port 80 will have to be accessible from *any* origin, at least for the duration of the validation.
+
 ### IPv6 configuration 
 Let's Encrypt will check IPv6 access to your site, if AAAA records are configured. Many browsers and networks don't use IPv6 yet, or automatically fallback to IPv4 when an error occurs, so it might not be immediately obvious that your site is unreachable. You can test if your site is reachable through IPv6 [here](http://ipv6-test.com/validate.php).
 
