@@ -15,7 +15,7 @@ Let's Encrypt will check for the existence and validity of a [CAA record](https:
 HTTP validation happens on port 80, so it will have to open on your firewall(s). Let's Encrypt doesn't disclose IP address range(s) for their validation servers, meaning port 80 will have to be accessible from *any* origin, at least for the duration of the validation.
 
 ### IPv6 configuration 
-Let's Encrypt will check IPv6 access to your site, if AAAA records are configured. Many browsers and networks don't use IPv6 yet, or automatically fallback to IPv4 when an error occurs, so it might not be immediately obvious that your site is unreachable. You can test if your site is reachable through IPv6 [here](http://ipv6-test.com/validate.php).
+Let's Encrypt will check IPv6 access to your site if AAAA records are configured. Many browsers and networks don't use IPv6 yet or automatically fallback to IPv4 when an error occurs, so it might not be immediately obvious that your site is unreachable on IPv6. You can test it [here](http://ipv6-test.com/validate.php).
 
 ### FileSystem plugin issues
 For backwards compatibility reasons, the default [target plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins) for unattended runs is `FileSystem`, which can fail because of many different reasons if used in combination with IIS. It's therefore recommended to either use the `SelfHosting` or `IIS` validation plugin for HTTP-01 validation, or DNS/TLS-validation if possible. If you want to use `FileSystem` anyway, take the following issues into account.
