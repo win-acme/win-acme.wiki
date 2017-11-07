@@ -11,13 +11,13 @@ The following target plugins are currently available.
 - SAN certificate for all bindings of an IIS site
 - Automatically updates webroot path
 - Automatically adds/removes host names based on bindings
-- Unattended `--plugin iissite --siteid 1 [--excludebinding example.com]`
+- Unattended `--plugin iissite --siteid 1 [--excludebindings example.com]`
 
 ## IIS sites
 - SAN certificate for all bindings of multiple IIS sites
 - Automatically updates webroot paths
 - Automatically adds/removes host names based on bindings
-- Unattended `--plugin iissites --siteid 1,2,3 [--excludebinding example.com]`
+- Unattended `--plugin iissites --siteid 1,2,3 [--excludebindings example.com]`
 
 ## Manual
 - Manually input host name(s)
