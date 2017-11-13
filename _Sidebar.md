@@ -14,6 +14,7 @@
     * [letsencrypt.exe.config](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Application-Settings)
     * [web.config](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)
     * [Install script](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Install-Script)
+    * [Example Scripts](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Example-Scripts)
 * [Issues and workarounds](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Issues-and-workarounds)
     * [Enhancement voting](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Enhancement-Voting)
     * [Validation issues](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Validation-issues)
