@@ -45,7 +45,7 @@ Add a specified TXT record to the hosts' DNS.
 - One delete script should be provided that accepts two parameters.
      1. Hostname that's being validated
      2. Name of the TXT record to delete
-- Unattended `--validation script --validationmode dns-01 --dnscreatescript C:\create-dns.ps1 --dnsdeletescript C:\delete-dns.ps1`
+- Unattended `--validation script --validationmode dns-01 --dnscreatescript C:\create-dns.bat --dnsdeletescript C:\delete-dns.bat`
 
 ## TLS-SNI-01 validation
 Add a specific self-signed certificate binding (port 443 only). This requires Windows 2012 or higher.
