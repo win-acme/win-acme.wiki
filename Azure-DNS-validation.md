@@ -16,7 +16,7 @@ You then need to give this Service Principal access to change DNS entries. In th
 * go to DNS Zones -> your.dns.zone.net -> Access Control (IAM)
 * Click _Add_
 * For Role, choose _DNS Zone Contributor_
-* Assign access to _Azure AD user, group, or application
+* Assign access to _Azure AD user, group, or application_
 * Select _LetsEncrypt_ (or whatever you called your Service Principal above)
 * Click _Save_
 
