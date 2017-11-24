@@ -21,12 +21,12 @@ Serve an answer file with specific content on a specific http url (port 80 only)
 ### FTP(S)
 - Upload file to a (secure) FTP server
 - Optionally add web.config to the same path that fixes common configuration issues ([details](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)).
-- Unattended `[--validationmode http-01] --validation ftp --webroot ftps://ftp.example.com/ --username user --password secret`
+- Unattended `[--validationmode http-01] --validation ftp --webroot ftps://ftp.example.com/ --username admin --password ******`
 
 ### WebDav
 - Upload verification file to WebDav path
 - Optionally add web.config to the same path that fixes common configuration issues ([details](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)).
-- Unattended `[--validationmode http-01] --validation webdav --webroot [WebDav path] --username user --password secret`
+- Unattended `[--validationmode http-01] --validation webdav --webroot [WebDav path] --username user --password ******`
 
 ## DNS-01 validation
 Add a specified TXT record to the hosts' DNS.
@@ -34,7 +34,7 @@ Add a specified TXT record to the hosts' DNS.
 ### Azure
 - Create the record in Azure.
 - Documented seperately [here](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Azure-DNS-validation).
-- Unattended `--validation azure --validationmode dns-01 --azuretenantid xxx --azureclientid xxx --azuresecret xxx --azuresubscriptionid xxx --azureresourcegroupname xxx`
+- Unattended `--validation azure --validationmode dns-01 --azuretenantid xxx --azureclientid xxx --azuresecret ****** --azuresubscriptionid xxx --azureresourcegroupname xxx`
 
 ### Script
 - Run external program/script to create and update records.
