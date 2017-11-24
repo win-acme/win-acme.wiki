@@ -6,27 +6,27 @@ Serve an answer file with specific content on a specific http url (port 80 only)
 ### Self-hosting
 - Self-host verification files
 - Downside: port 80 will be unavailable for a short time during validation
-- Unattended `--validation selfhosting`
+- Unattended `[--validationmode http-01] --validation selfhosting`
 
 ### IIS (recommended)
 - Create temporary application in IIS
 - Avoids all common configuration issues
-- Unattended `--validation iis`
+- Unattended `[--validationmode http-01] --validation iis`
 
 ### File system
 - Save file on local (network) path
 - Optionally add web.config that fixes some common configuration issues ([details](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)).
-- Unattended `--validation filesystem [--webroot c:\httpdocs\]`
+- Unattended `[--validationmode http-01] [--validation filesystem] [--webroot c:\httpdocs\]`
 
 ### FTP(S)
 - Upload file to a (secure) FTP server
 - Optionally add web.config to the same path that fixes common configuration issues ([details](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)).
-- Unattended `--validation ftp --webroot ftps://ftp.example.com/ --username user --password secret`
+- Unattended `[--validationmode http-01] --validation ftp --webroot ftps://ftp.example.com/ --username user --password secret`
 
 ### WebDav
 - Upload verification file to WebDav path
 - Optionally add web.config to the same path that fixes common configuration issues ([details](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)).
-- Unattended `--validation webdav --webroot [WebDav path] --username user --password secret`
+- Unattended `[--validationmode http-01] --validation webdav --webroot [WebDav path] --username user --password secret`
 
 ## DNS-01 validation
 Add a specified TXT record to the hosts' DNS.
@@ -45,7 +45,7 @@ Add a specified TXT record to the hosts' DNS.
 - One delete script should be provided that accepts two parameters.
      1. Hostname that's being validated
      2. Name of the TXT record to delete
-- Unattended `--validation script --validationmode dns-01 --dnscreatescript C:\create-dns.bat --dnsdeletescript C:\delete-dns.bat`
+- Unattended `--validationmode dns-01 --dnscreatescript C:\create-dns.bat --dnsdeletescript C:\delete-dns.bat --validation script`
 
 ## TLS-SNI-01 validation
 Add a specific self-signed certificate binding (port 443 only). This requires Windows 2012 or higher.
