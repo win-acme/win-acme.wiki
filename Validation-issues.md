@@ -21,7 +21,7 @@ Let's Encrypt will check IPv6 access to your site if AAAA records are configured
 For backwards compatibility reasons, the default [target plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins) for unattended runs is `FileSystem`, which can fail because of many different reasons if used in combination with IIS. It's therefore recommended to either use the `SelfHosting` or `IIS` validation plugin for HTTP-01 validation, or DNS/TLS-validation if possible. If you want to use `FileSystem` anyway, take the following issues into account.
 
 #### CMS modules
-Your CMS might intercept the request and redirect the user to an (error) page. The solution is to configure your CMS to allow unlimited access to the /.well-known/ path.
+Your CMS might intercept the request and redirect the user to an (error) page. The solution is to configure your CMS to allow unlimited access to the `/.well-known/acme-challenge/` path.
 
 #### Problems with httpHanders
 IIS might not be configured to serve static extensionless files. 
@@ -36,7 +36,7 @@ Screenshot from above: http://i.stack.imgur.com/nkvrL.png:
 ![Move StaticFile mapping](http://i.stack.imgur.com/nkvrL.png)
 
 #### Anonymous authentication
-Your website might require Windows authentication, client certificates or other authentication methods. Enable anonymous authentication to allow access from the ACME server.
+Your website might require Windows authentication, client certificates or other authentication methods. Enable anonymous authentication to the `/.well-known/acme-challenge/` path to allow access from the ACME server.
 
 #### Require SSL
 Your website might be configured to exclusively accept SSL traffic, while the validation request comes in on port 80. Disable the "Require SSL" setting for the `/.well-known/acme-challenge/` path to fix that.
