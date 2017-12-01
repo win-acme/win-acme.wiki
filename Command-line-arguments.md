@@ -45,8 +45,8 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
                               separated list.
 
   --excludebindings           [--plugin iissite|iissites] 
-                              Exclude bindings from being included in the certificate. This
-                              may be a comma separated  list.
+                              Exclude bindings from being included in the certificate. 
+                              This may be a comma separated  list.
 
   --hidehttps                 Hide sites that have existing HTTPS bindings.
 
