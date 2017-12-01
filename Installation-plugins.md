@@ -3,8 +3,16 @@ Installation plugins are formally coming to v1.9.8, but already exist conceptual
 ## IIS
 Create or update bindings in IIS 
 - Existing https bindings in *any* site that are linked to the previous certificate are updated to use the new certificate.
-- All existing https bindings in *target* site whose hostnames match with the new certificate are updated to use the new certificate. This happens even if they are using certificates issued by other authorities. If you want to prevent that from happening use the `--excludebindings` switch.
-- If no existing https binding can be found, a new binding is created in the target website. It will use port 443 unless a different one is specified with the `--sslport` switch.
+- Hosts names which are determined to not yet have been covered by any existing binding, will be processed further.
+  - All existing https bindings in *target* site whose hostnames match with the new certificate are updated to use the new certificate. This happens even if they are using certificates issued by other authorities. (Note that if you want to prevent this from happening, you can use the `--excludebindings` switch).
+  - If no existing https binding can be found, a new binding is created in the target website. It will use port 443 unless a different one is specified with the `--sslport` switch.
+  - New bindings will be created or updated for matching host headers with the most specific match. E.g. if you generate a certificate for `a.b.c.com`, the order of preference for the binding creating/change will be:
+      - a.b.c.com  
+      - *.b.c.com
+      - *.c.com
+      - *.com
+      - Default (emtpy) binding
+  - The first one will be created from scratch if none of the later options are available.
 
 ## Manual
 Run external script, as described [here](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Install-Script).
