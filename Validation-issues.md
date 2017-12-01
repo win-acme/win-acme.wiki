@@ -26,7 +26,7 @@ Your CMS might intercept the request and redirect the user to an (error) page. T
 #### Problems with httpHanders
 IIS might not be configured to serve static extensionless files. 
 
-1. In IIS manager go to the `/.well-known/` folder of the site (you may have to create it)
+1. In IIS manager go to the `/.well-known/acme-challenge/` folder of the site (you may have to create it)
 - **Don't** do this at the root of the server or the website, because it might break your application(s)
 2. Choose Handler Mappings -> View Ordered List
 3. Move the StaticFile mapping above the ExtensionlessUrlHandler mappings. 
@@ -39,10 +39,10 @@ Screenshot from above: http://i.stack.imgur.com/nkvrL.png:
 Your website might require Windows authentication, client certificates or other authentication methods. Enable anonymous authentication to allow access from the ACME server.
 
 #### Require SSL
-Your website might be configured to exclusively accept SSL traffic, while the validation request comes in on port 80. Disable the "Require SSL" setting for the /.well-known/ path to fix that.
+Your website might be configured to exclusively accept SSL traffic, while the validation request comes in on port 80. Disable the "Require SSL" setting for the `/.well-known/acme-challenge/` path to fix that.
 
 #### IP Address and Domain Restrictions
-Your website might use IP Address and Domain Restrictions to provide extra security. The ACME server will have to bypass though. Let's Encrypt does not publicize a list of IP addresses that they can use for validation, so this features needs to be disabled for the /.well-known/ folder.
+Your website might use IP Address and Domain Restrictions to provide extra security. The ACME server will have to bypass though. Let's Encrypt does not publicize a list of IP addresses that they can use for validation, so this features needs to be disabled for the `/.well-known/acme-challenge/` folder.
 
 #### URL Rewrite 
 If you are using [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) the validation request might get caught up in that, so you have to make exceptions for the /.well-known/ path.
