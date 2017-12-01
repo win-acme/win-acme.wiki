@@ -42,7 +42,7 @@ Your website might require Windows authentication, client certificates or other 
 Your website might be configured to exclusively accept SSL traffic, while the validation request comes in on port 80. Disable the "Require SSL" setting for the `/.well-known/acme-challenge/` path to fix that.
 
 #### IP Address and Domain Restrictions
-Your website might use IP Address and Domain Restrictions to provide extra security. The ACME server will have to bypass though. Let's Encrypt does not publicize a list of IP addresses that they can use for validation, so this features needs to be disabled for the `/.well-known/acme-challenge/` folder.
+Your website might use IP Address and Domain Restrictions to provide extra security. The ACME server will have to bypass though. Let's Encrypt does not publicize a list of IP addresses that they can use for validation, so this features needs to be disabled for the `/.well-known/acme-challenge/` path.
 
 #### URL Rewrite 
-If you are using [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) the validation request might get caught up in that, so you have to make exceptions for the /.well-known/ path.
+If you are using [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) the validation request might get caught up in that, so you have to make exceptions for the `/.well-known/acme-challenge/` path.
