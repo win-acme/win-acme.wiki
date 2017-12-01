@@ -40,9 +40,9 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
                               menu and triggering unattended mode.
 
   --siteid                    [--plugin iissite|iissites|iisbinding] 
-                              Specify identifier of the site that the plugin should create 
-                              the target from. For the iissites plugin this may be a comma 
-                              separated list.
+                              Specify identifier of the site that the plugin should 
+                              create  the target from. For the iissites plugin this 
+                              may be a comma separated list.
 
   --excludebindings           [--plugin iissite|iissites] 
                               Exclude bindings from being included in the certificate. 
@@ -51,8 +51,8 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
   --hidehttps                 Hide sites that have existing HTTPS bindings.
 
   --manualhost                [--plugin manual|iisbinding] 
-                              A host name to manually get a certificate for. For the manual 
-                              plugin this may be a comma separated list.
+                              A host name to manually get a certificate for. For the 
+                              manual plugin this may be a comma separated list.
 
   --manualtargetisiis         [--plugin manual] 
                               Is the target of the manual host an IIS website?
@@ -87,7 +87,7 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
   --azureclientid             [--validationmode dns-01 --validation azure] 
                               Client ID to login into Microsoft Azure.
 
-  --azuresecret               [--validationmode dns-01 --validation azure]                
+  --azuresecret               [--validationmode dns-01 --validation azure]
                               Secret to login into Microsoft Azure.
 
   --azuresubscriptionid       [--validationmode dns-01 --validation azure]     
