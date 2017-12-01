@@ -9,8 +9,6 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
 ## Arguments for basic operation
 ```
-  --warmup                    Warm up websites before attempting HTTP authorization
-
   --baseuri                   The address of the ACME server to use. 
                               (Default: https://acme-v01.api.letsencrypt.org/) 
 
@@ -34,79 +32,114 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
   --forcerenewal              Force renewal on all scheduled certificates.
 
-  --keepexisting              While renewing, do not remove the old certificates.
-```
-## Arguments for plugins
-### Target
-```
-  --siteid                    [--plugin iissite|iissites] Specify identifier for 
-                              which site a plugin should run. For the iissites 
-                              plugin this may be a comma separated list.
-
-  --excludebindings           [--plugin iissite|iissites] Exclude some bindings 
-                              from being included in the certificate (comma separated).
-
-  --hidehttps                 Hide sites that have existing HTTPS bindings.
-
-  --manualhost                [--plugin manual] A host name to manually get a 
-                              certificate for. This may be a comma separated list.
-
-  --manualtargetisiis         [--plugin manual] Is the target of the manual host an 
-                              IIS website?
-
-  --webroot                   [--plugin manual] A web root for the manual host name 
-                              for authentication.
-```
-### Validation
-```
-  --username                   Username for FTP(S)/WebDav server.
-
-  --password                   Password for FTP(S)/WebDav server.
-
-  --azuretenantid              Tenant ID to login into Microsoft Azure.
-
-  --azureclientid              Client ID to login into Microsoft Azure.
-
-  --azuresecret                Secret to login into Microsoft Azure.
-
-  --azuresubscriptionid        Subscription ID to login into Microsoft Azure DNS.
-
-  --azureresourcegroupname     The name of the resource group within Microsoft Azure DNS.
-
-  --dnscreatescript            Path to script to create TXT record. Parameters passed 
-                               are the host name, record name and desired content.
-
-  --dnsdeletescript            Path to script to remove TXT record. Parameters passed 
-                               are the host name and record name.
-```
-### Installation
-```
-  --centralsslstore           When using this setting, certificate files 
-                              are stored to the CCS and IIS bindings are 
-                              configured to reflect that.
-
-  --script                    [--plugin manual] Path to script to run after 
-                              retrieving the certificate.
-
-  --scriptparameters          [--plugin manual] Parameters for the script to 
-                              run after retrieving the certificate.
-
-  --sslport                   Port to use for creating new HTTPS bindings.
 ```
 ## Arguments for unattended use
+### Target
 ```
   --plugin                    Specify which target plugin to choose, bypassing the main 
                               menu and triggering unattended mode.
 
+  --siteid                    [--plugin iissite|iissites|iisbinding] 
+                              Specify identifier of the site that the plugin should create 
+                              the target from. For the iissites plugin this may be a comma 
+                              separated list.
+
+  --excludebindings           [--plugin iissite|iissites] 
+                              Exclude bindings from being included in the certificate. This
+                              may be a comma separated  list.
+
+  --hidehttps                 Hide sites that have existing HTTPS bindings.
+
+  --manualhost                [--plugin manual|iisbinding] 
+                              A host name to manually get a certificate for. For the manual 
+                              plugin this may be a comma separated list.
+
+  --manualtargetisiis         [--plugin manual] 
+                              Is the target of the manual host an IIS website?
+```
+### Validation
+```
   --validation                Specify which validation plugin to run. If none is 
                               specified, FileSystem validation will be chosen as the 
                               default.
 
   --validationmode            Specify which validation mode to run. Defaults to http-01.
 
-  --closeonfinish             Close the application when complete, avoiding the 
-                              `Press any key to continue` and `Would you like to 
-                              start again` messages.
+  --webroot                   [--validationmode http-01 --validation filesystem] 
+                              A web root for the manual host name for validation.
+
+  --validationsiteid          [--validationmode http-01 --validation filesystem|iis] 
+                              Specify site to use for handling validation requests. 
+                              Defaults to --siteid.
+
+  --warmup                    [--validationmode http-01] 
+                              Warm up websites before attempting HTTP authorization.
+
+  --username                  [--validationmode http-01 --validation ftp|webdav] 
+                              Username for FTP(S)/WebDav server.
+
+  --password                  [--validationmode http-01 --validation ftp|webdav] 
+                              Password for FTP(S)/WebDav server.
+
+  --azuretenantid             [--validationmode dns-01 --validation azure] 
+                              Tenant ID to login into Microsoft Azure.
+
+  --azureclientid             [--validationmode dns-01 --validation azure] 
+                              Client ID to login into Microsoft Azure.
+
+  --azuresecret               [--validationmode dns-01 --validation azure]                
+                              Secret to login into Microsoft Azure.
+
+  --azuresubscriptionid       [--validationmode dns-01 --validation azure]     
+                              Subscription ID to login into Microsoft Azure DNS.
+
+  --azureresourcegroupname    [--validationmode dns-01 --validation azure]     
+                              The name of the resource group within Microsoft Azure DNS.
+
+  --dnscreatescript           [--validationmode dns-01 --validation dnsscript] 
+                              Path to script to create TXT record. Parameters passed 
+                              are the host name, record name and desired content.
+
+  --dnsdeletescript           [--validationmode dns-01 --validation dnsscript] 
+                              Path to script to remove TXT record. Parameters passed 
+                              are the host name and record name.
+```
+### Store
+```
+  --keepexisting              While renewing, do not remove the previous certificate.
+
+  --centralsslstore           When using this setting, certificate files are stored 
+                              to the CCS and IIS bindings are configured to reflect that.
+
+  --certificatestore          This setting can be used to target a specific Certificate 
+                              Store for a renewal.
+
+```
+### Installation
+```
+  --installation              Specify which installation plugins to use. This may be a 
+                              comma separated list.
+
+  --installationsiteid        [--installation iis] 
+                              Specify site to install new bindings to. 
+                              Defaults to --siteid.
+
+  --sslport                   [--installation iis] 
+                              Port to use for creating new HTTPS bindings.
+
+  --script                    [--installation manual] 
+                              Path to script to run after retrieving the certificate.
+
+  --scriptparameters          [--installation manual] 
+                              Parameters for the script to run after retrieving the 
+                              certificate.
+
+```
+### Other
+```
+
+  --closeonfinish             Close the application when complete. Overrules behaviour 
+                              of --test, otherwise not needed.
 
   --notaskscheduler           Do not create (or offer to update) the scheduled task.
 
@@ -115,7 +148,7 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
 ```
 
-### ACME registration
+### First time runs
 ```
   --accepttos                 Accept the ACME terms of service.
 
