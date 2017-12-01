@@ -11,22 +11,22 @@ Serve an answer file with specific content on a specific http url (port 80 only)
 ### IIS (recommended)
 - Create temporary application in IIS
 - Avoids all common configuration issues
-- Unattended `[--validationmode http-01] --validation iis`
+- Unattended `[--validationmode http-01] --validation iis [--validationsiteid x]`
 
 ### File system
 - Save file on local (network) path
 - Optionally add web.config that fixes some common configuration issues ([details](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)).
-- Unattended `[--validationmode http-01] [--validation filesystem] [--webroot c:\httpdocs\]`
+- Unattended `[--validationmode http-01] [--validation filesystem] [--validationsiteid x] [--webroot c:\httpdocs\]`
 
 ### FTP(S)
 - Upload file to a (secure) FTP server
 - Optionally add web.config to the same path that fixes common configuration issues ([details](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)).
-- Unattended `[--validationmode http-01] --validation ftp --webroot ftps://ftp.example.com/ --username admin --password ******`
+- Unattended `[--validationmode http-01] --validation ftp --webroot ftps://x/ --username admin --password ******`
 
 ### WebDav
 - Upload verification file to WebDav path
 - Optionally add web.config to the same path that fixes common configuration issues ([details](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/web.config)).
-- Unattended `[--validationmode http-01] --validation webdav --webroot [WebDav path] --username user --password ******`
+- Unattended `[--validationmode http-01] --validation webdav --webroot \\x --username user --password ******`
 
 ## DNS-01 validation
 Add a specified TXT record to the hosts' DNS.
@@ -34,7 +34,7 @@ Add a specified TXT record to the hosts' DNS.
 ### Azure
 - Create the record in Azure.
 - Documented seperately [here](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Azure-DNS-validation).
-- Unattended `--validation azure --validationmode dns-01 --azuretenantid xxx --azureclientid xxx --azuresecret ****** --azuresubscriptionid xxx --azureresourcegroupname xxx`
+- Unattended `--validation azure --validationmode dns-01 --azuretenantid x --azureclientid x --azuresecret ****** --azuresubscriptionid x --azureresourcegroupname x`
 
 ### Script
 - Run external program/script to create and update records.
@@ -52,7 +52,7 @@ Add a specific self-signed certificate binding (port 443 only). This requires Wi
 
 ### IIS
 - Use IIS as endpoint
-- Unattended `--validation iis --validationmode tls-sni-01`
+- Unattended `--validation iis --validationmode tls-sni-01 [--validationsiteid x]`
 
 ## PROOFOFPOSSESSION-01 validation
 Provide direct cryptographic evidence that you have access to a previously signed private key. Unsupported as of yet.
