@@ -17,10 +17,8 @@ Create or update bindings in IIS
 
 ## Manual
 Run external script, as described [here](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Install-Script).
-
 - Unattended `--installation manual --script C:\script.bat --scriptparameters x`
 
 ## Multiple
 More than one plugin can run by choosing them in order of execution.
-
-- Unattended `--installation iis,manual`
+- Unattended `--installation iis,manual` or `--installation manual,iis`
