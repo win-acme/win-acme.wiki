@@ -6,7 +6,7 @@ Create or update bindings in IIS
 - Hosts names which are determined to not yet have been covered by any existing binding, will be processed further.
   - All existing https bindings in *target* site whose hostnames match with the new certificate are updated to use the new certificate. This happens even if they are using certificates issued by other authorities. (Note that if you want to prevent this from happening, you can use the `--excludebindings` switch).
   - If no existing https binding can be found, a new binding is created in the target website. It will use port 443 unless a different one is specified with the `--sslport` switch.
-  - New bindings will be created or updated for matching host headers with the most specific match. E.g. if you generate a certificate for `a.b.c.com`, the order of preference for the binding creating/change will be:
+  - New bindings will be created or updated for matching host headers with the most specific match. E.g. if you generate a certificate for `a.b.c.com`, the order of preference for the binding creation/change will be:
       - a.b.c.com  
       - *.b.c.com
       - *.c.com
