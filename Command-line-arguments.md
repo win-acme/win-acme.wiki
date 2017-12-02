@@ -137,6 +137,8 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 ```
 ### Other
 ```
+  --cancel                    Cancels existing scheduled renewal as specified by the 
+                              target parameters.
 
   --closeonfinish             Close the application when complete. Overrules behaviour 
                               of --test, otherwise not needed.
