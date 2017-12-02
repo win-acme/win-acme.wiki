@@ -3,12 +3,11 @@ A validation plugin is responsible for providing the ACME server with proof that
 ## HTTP-01 validation
 Serve an answer file with specific content on a specific http url (port 80 only). Plugins that implement this are listed in order of reliability.
 
-### Self-hosting
+### Self-hosting (recommended)
 - Self-host verification files
-- Downside: port 80 will be unavailable for a short time during validation
 - Unattended `[--validationmode http-01] --validation selfhosting`
 
-### IIS (recommended)
+### IIS
 - Create temporary application in IIS
 - Avoids all common configuration issues
 - Unattended `[--validationmode http-01] --validation iis [--validationsiteid x]`
