@@ -26,9 +26,8 @@ Your CMS might intercept the request and redirect the user to an (error) page. T
 #### Problems with httpHanders
 IIS might not be configured to serve static extensionless files. 
 
-1. In IIS manager go to the `/.well-known/acme-challenge/` folder of the site (you may have to create it)
-- **Don't** do this at the root of the server or the website, because it might break your application(s)
-2. Choose Handler Mappings -> View Ordered List
+1. In IIS manager go to the `/.well-known/acme-challenge/` folder of the site (you may have to create it). **Don't** do this at the root of the server or the website, because it might break your application(s).
+2. Choose Handler Mappings -> View Ordered List.
 3. Move the StaticFile mapping above the ExtensionlessUrlHandler mappings. 
 
 Screenshot from above: http://i.stack.imgur.com/nkvrL.png:
