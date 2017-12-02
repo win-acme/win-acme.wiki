@@ -5,7 +5,7 @@ Run letsencrypt.exe with the `--test` and `--verbose` parameters to watch your v
 
 ## General issues 
 ### DNSSEC
-Let's Encrypt will validate your DNSSEC configuration. If there is anything suspicious about it browsers might not complain, but you will not be able to get a certificate. You can test it yourself [here](https://unboundtest.com/).
+Let's Encrypt will validate your DNSSEC configuration. If there is anything suspicious about it browsers might not complain, but you will not be able to get a certificate. A useful tool to check your (provider's) DNSSEC configuration from an strict external observer is the [Unbound DNS checker](https://unboundtest.com/).
 
 ### CAA records
 Let's Encrypt will check for the existence and validity of a [CAA record](https://support.dnsimple.com/articles/caa-record/) for your domain. 
