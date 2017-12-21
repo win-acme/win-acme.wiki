@@ -33,9 +33,9 @@ Default: `''` (empty)
 The path where certificates and request files are stored. If not specified this defaults to the `ConfigurationPath`. All directories and subdirectories in the specified path are created unless they already exist. The default path is used when the specified path is invalid.
 
 ### `RenewalDays`
-Default: `60`
+Default: `55`
 
-The number of days to renew a certificate after. Let's Encrypt certificates are currently for a max of 90 days so it is advised to not increase the days much. If you increase the days, please note that you will have less than 30 days to fix any issues if the certificate doesn't renew correctly.
+The number of days to renew a certificate after. Let's Encrypt certificates are currently for a max of 90 days so it is advised to not increase the days much. If you increase the days, please note that you will have less time to fix any issues if the certificate doesn't renew correctly.
 
 ### `CertificateStore`
 Default: `''` (empty)
