@@ -24,4 +24,4 @@ One more parameters is needed for a first run to either prevent the creation of 
 ```letsencrypt.exe --plugin iissite --siteid 1 --excludebindings exclude.me --emailaddress myaddress@example.com --accepttos --usedefaulttaskuser```
 
 ## Renew
-While renewal is possible from interactive mode, most users would run it as a scheduled task, which the program offers to create for you in interactive mode. The `--renew` parameter renews all certificates which are due (60 days after creation by default), whereas `--forcerenewal` simply attempts to renew every certificate which has been created so far.
+While renewal is possible from interactive mode, most users would run it as a scheduled task, which the program offers to create for you in interactive mode. The `--renew` parameter renews all certificates which are due (55 days after creation by default), whereas `--forcerenewal` simply attempts to renew every certificate which has been created so far.
