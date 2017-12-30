@@ -33,7 +33,7 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
   --forcerenewal              Force renewal on all scheduled certificates.
 
 ```
-## Arguments for unattended use
+## Arguments for unattended creation of new certificates
 ### Target
 ```
   --plugin                    Specify which target plugin to choose, bypassing the main 
