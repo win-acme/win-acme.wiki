@@ -15,10 +15,14 @@ Create or update bindings in IIS
   - The first one will be created from scratch if none of the later options are available.
 - Unattended `--installation iis [--installationsiteid x] [-sslport x]`
 
-## Manual
+## Manual (Script)
 Run external script, as described [here](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Install-Script).
 - Unattended `--installation manual --script C:\script.bat --scriptparameters x`
 
 ## Multiple
 More than one plugin can run by choosing them in order of execution.
 - Unattended `--installation iis,manual` or `--installation manual,iis`
+
+## None
+Do not run any installation steps
+- Unattended `--installation none`
