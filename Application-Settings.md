@@ -56,3 +56,18 @@ If set to `True`, it will be possible to export the generated certificates from 
 Default: `''` (empty)
 
 Configures a proxy server to use for communication with the ACME server.
+
+### `ScheduledTaskStartBoundary`
+Default: `09:00:00` (9:00 am)
+
+Configures start time for the scheduled task.
+
+### `ScheduledTaskExecutionTimeLimit`
+Default: `02:00:00` (2 hours)
+
+Configures time after which the scheduled task will be terminated if it hangs for whatever reason.
+
+### `ScheduledTaskRandomDelay`
+Default: `00:00:00` (none)
+
+Configures random time to wait for starting the scheduled task.
