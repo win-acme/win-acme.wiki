@@ -1,26 +1,26 @@
 ### Overview
 
-You can run an install script directly from the client after the certificate is generated via the Manual, FTP, or WebDav plugins.
+You can run an install script directly from the client after the certificate is generated.
 
 ### How to Use
 
-You just need to append 1 or 2 arguments to the client when you run it.
+You just need to append 1 or 2 arguments to the client when you run it in unattended mode.
 
 ```
-  --script              A script for installation of non IIS Plugin.
+  --installation manual   Trigger script installer plugin 
 
-  --scriptparameters    Parameters for the script for installation of non IIS
-                        Plugin.
+  --script                Full path to the script for installation
+
+  --scriptparameters      Command line parameters provided to the script
 ```
 
-`--script ` is needed to use a script. You just need to put in the location of the script you want to run.
+`--script` is needed to use a script. You just need to put in the location of the script you want to run.
 
 ```
---script C:\Scripts\SuperCertificateInstalLScript.bat
+--script C:\Scripts\Install_LetsEncrypt.bat
 ```
 
-`--scriptparameters ` accepts a string to format the available parameters. If you don't specify it, no parameters are sent to your script.  
-The string would look like this `"{0} {2}"` if you wanted the first parameter and the third (it's zero based).
+`--scriptparameters ` accepts a string to format the available parameters. If you don't specify it, no parameters are sent to your script. The string would look like this `"{0} {2}"` if you wanted the first parameter and the third (it's zero based).
 
 Let's put it all together now
 
@@ -43,20 +43,13 @@ If you want to add in your own parameters into it you can
 ```
 
 ### Available Script Parameters
-#### Regular (Non-Central SSL)
 
 ```
-{0} - target.Host - The host name, or primary host name for a SAN cert
-{1} - Properties.Settings.Default.PFXPassword - The pfx password as specified in the app.config file
-{2} - pfxFilename - The filename and location of the PFX file
-{3} - store.Name - The certificate store name the cert was installed to
-{4} - certificate.FriendlyName - The friendly name of the cert in the certificate store
-{5} - certificate.Thumbprint - The certificate's thumbprint
-```
-#### Central SSL
-
-```
-{0} - target.Host - The host name, or primary host name for a SAN cert
-{1} - Properties.Settings.Default.PFXPassword - The pfx password as specified in the app.config file
-{3} - Program.Options.CentralSslStore- The location of the Central SSL Store
+{0} - Name of the renewal
+{1} - The .pfx password as specified in the app.config file
+{2} - Full path of the .pfx file
+{3} - Certificate Store name (specified in app.config or command line during creation)
+{4} - FriendlyName of the generated certificate
+{5} - Thumbprint of the generated certificate
+{6} - Central SSL Store path (specified on command line during creation)
 ```
