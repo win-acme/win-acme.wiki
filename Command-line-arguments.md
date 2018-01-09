@@ -7,6 +7,8 @@ To see how to use a custom install script with the Manual, FTP, or WebDav plugin
 
 NOTE: Arguments are saved for each site so the same arguments apply when renewed. If you don't want an argument to apply to multiple sites, then run the program multiple times.
 
+NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is only applicable when `--bar` is set to `baz` or `qux`.
+
 ## Arguments for basic operation
 ```
   --baseuri                   The address of the ACME server to use. 
@@ -30,7 +32,10 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 ```
   --renew                     Check for scheduled renewals.
 
-  --forcerenewal              Force renewal on all scheduled certificates.
+  --forcerenewal              Force renewal on all scheduled certificates
+                              when used together with --renew. Otherwise just
+                              bypasses the certificate cache on new certificate
+                              requests.
 
 ```
 ## Arguments for unattended creation of new certificates
