@@ -47,7 +47,7 @@ Add a specified TXT record to the hosts' DNS.
 - Unattended `--validationmode dns-01 --dnscreatescript C:\create-dns.bat --dnsdeletescript C:\delete-dns.bat --validation script`
 
 ## TLS-SNI-01 validation
-Add a specific self-signed certificate binding (port 443 only). This requires Windows 2012 or higher.
+**TLS-SNI-01 is deprecated due to security concerns and cannot be used anymore for new registrations and certificates.** It added a specific self-signed certificate binding (port 443 only). This required Windows 2012 or higher. 
 
 ### IIS
 - Use IIS as endpoint
