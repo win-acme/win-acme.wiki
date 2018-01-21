@@ -47,6 +47,9 @@ Your website might use IP Address and Domain Restrictions to provide extra secur
 If you are using [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) the validation request might get caught up in that, so you have to make exceptions for the `/.well-known/acme-challenge/` path.
 
 ## TLS-SNI-01 validation issues
+### Deprecated
+TLS-SNI-01 is deprecated due to security concerns and cannot be used anymore for new registrations and certificates.
+
 ### Firewall
 TLS-SNI-01 validation happens on port 443, so it will have to open on your firewall(s). Let's Encrypt doesn't disclose IP address range(s) for their validation servers, meaning port 443 will have to be accessible from *any* origin, at least for the duration of the validation.
 
