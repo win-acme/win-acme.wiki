@@ -1,7 +1,7 @@
 ## Support
 
-- Windows 2008+
-- .NET Framework 4.5+
+- Windows 2008 R2+
+- .NET Framework 4.6+
 - IIS is not required, but if you are using it, note that LEWS works best with IIS 8+. See [IIS 7.5 and lower](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/IIS-7.5-and-Lower) for more details.
 
 ## Installation
@@ -14,14 +14,23 @@
 
 ## How it works 
 
-### Interactive
+### Interactive (simple)
 
-1. A registration with Let's Encrypt is created
-2. Choose 'N' in the main menu to create a new certificate
-3. Choose a [target plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins) to determine which domain(s) the certificate should be issued for.
-4. Choose a [validation plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Validation-Plugins) to prove ownership of the domain(s) to the ACME server.
-5. The program talks to Let's Encrypt and saves the certificate to the Certificate Store or the [CCS](https://blogs.msdn.microsoft.com/kaushal/2012/10/11/central-certificate-store-ccs-with-iis-8-windows-server-2012/).
-6. The program either creates/updates IIS bindings or runs a script to finish installing.
+1. Choose 'N' in the main menu to create a new certificate
+2. Choose a [target plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins) that will be used to determine for which domain(s) the certificate should be issued.
+3. A registration with the ACME server is created, if it doesn't already exist.
+4. The program talks the ACME server to request, validate and issue the certificate, saving it to the Certificate Store or the [CCS](https://blogs.msdn.microsoft.com/kaushal/2012/10/11/central-certificate-store-ccs-with-iis-8-windows-server-2012/).
+5. The program tries to update or create bindings in IIS using the new certificate.
+
+### Interactive (advanced)
+
+1. Choose 'M' in the main menu to create a new certificate in advanced mode
+2. Choose a [target plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins) that will be used to determine for which domain(s) the certificate should be issued.
+3. Choose a [validation plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Validation-Plugins) that will be used to prove ownership of the domain(s) to the ACME server.
+4. Choose one or more [installation plugins](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Installation-Plugins) that will be after the certificate has been requested.
+5. A registration with the ACME server is created, if it doesn't already exist.
+6. The program talks the ACME server to request, validate and issue the certificate, saving it to the Certificate Store or the [CCS](https://blogs.msdn.microsoft.com/kaushal/2012/10/11/central-certificate-store-ccs-with-iis-8-windows-server-2012/).
+7. The program runs the requested installation steps.
 
 ### Unattended
 
@@ -29,4 +38,4 @@ Everything that can be done interactively, can also be done unattended by settin
 
 ### Renewal
 
-A single scheduled task is responsible for renewing *all* certificates created by the program. The task runs every day, but individual certificates are renewed only every 60 days. The renewal process can be monitored from the Windows Event Viewer.
+A single scheduled task is responsible for renewing *all* certificates created by the program. The task runs every day, but individual certificates are renewed only every 55 days. The renewal process can be monitored from the Windows Event Viewer.
