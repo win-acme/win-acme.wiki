@@ -12,7 +12,7 @@ Define SITEROOT "C:/web/www"
     SSLCertificateKeyFile "${CERTROOT}/domain.com-key.pem"
 </VirtualHost>
 ```
-If you want to use your own folder to store certificates, you can use this cmd script is for copying (for example, with name installcert.cmd):
+If you want to use your own folder to store certificates, you can use this cmd script is for copying (for example, with name `installcert.cmd`):
 ```
 @echo off
 if "%~1" == "" exit
@@ -33,6 +33,6 @@ For example:
 letsencrypt.exe --baseuri https://acme-v01.api.letsencrypt.org --plugin manual --manualhost domain.com --webroot "C:\web\www\domain.com" --validationmode http-01 --validation filesystem --script "installcert.cmd" --scriptparameters "httpsacme-v01.api.letsencrypt.org C:\web\cert domain.com"
 ```
 
-Also you must specify a new path to the folder with certificates in `httpd-vhosts.conf` file.
+Also you must specify a new path to the folder with certificates in your `httpd-vhosts.conf`.
 
-If you use this guide, **check that the all paths are correct** for your case.
+**NOTE:** Do not forget to uncomment `LoadModule ssl_module modules/mod_ssl.so` in `Apache24\conf\httpd.conf` file. You also need to add `Listen 443` or `Listen 80 443`. If you use this guide, **check that the all paths are correct** for your case.
