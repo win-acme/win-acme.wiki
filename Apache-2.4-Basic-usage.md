@@ -17,7 +17,7 @@ If you want to use your own folder to store certificates, you can use this cmd s
 @echo off
 if "%~1" == "" exit
 if not exist "%2" md "%2" >nul
-set certlist=ca-%3-crt.der,ca-%3-crt.pem,%3-all.pfx,%3-crt.der,%3-chain.pem,%3-crt.pem,%3-csr.pem,%3-key.pem
+set certlist=%3-chain.pem,%3-key.pem
 echo Script running...
 for %%a in (%certlist%) do copy /y "%AppData%\letsencrypt-win-simple\%1\%%a" "%2\" >nul && echo. [INFO] Install %%a to Certificate Store in %2... OK || echo. [WARN] Install certificate %%a fieled!
 echo. [INFO] Restarting service...
