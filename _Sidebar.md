@@ -24,5 +24,5 @@
 * [Development](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Development)
     * [Application logging](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Application-Logging)
     * [How to compile](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/How-to-Compile-From-Source-Code)
-* Migration
+* [Upgrades](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Upgrades)
     * [v1.9.5](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Migration-to-v1.9.5)
