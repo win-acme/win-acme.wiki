@@ -20,7 +20,7 @@
     * [[Enhancement voting|Enhancement-Voting]]
     * [[Validation issues|Validation-issues]]
     * [[IP-specific bindings|HTTPS-Binding-With-Specific-IP]]
-    * [[Microsoft Exchange|Create-a-SAN-certificate-for-Microsoft-Exchange-2016,-2013-&-2010]]
+    * [[Microsoft Exchange|Microsoft-Exchange]]
 * [[Development|Development]]
     * [[Application logging|Application-Logging]]
     * [[How to compile|How-to-Compile-From-Source-Code]]
