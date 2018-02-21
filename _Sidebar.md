@@ -1,28 +1,28 @@
 [Wiki Home](https://github.com/PKISharp/win-acme/wiki)
 * [[Basic usage|Basic-Usage]]
-    * [Command line arguments](https://github.com/PKISharp/win-acme/wiki/Command-Line-Arguments)
-    * [Command line examples](https://github.com/PKISharp/win-acme/wiki/How-to-Run)
-    * [IIS 7.5 and Lower](https://github.com/PKISharp/win-acme/wiki/IIS-7.5-and-Lower)
-    * [Apache 2.4](https://github.com/PKISharp/win-acme/wiki/Apache-2.4-Basic-usage)
-* [Plugins](https://github.com/PKISharp/win-acme/wiki/Plugins)
-    * [Target](https://github.com/PKISharp/win-acme/wiki/Target-Plugins)
-        * [About SAN certificates](https://github.com/PKISharp/win-acme/wiki/Create-a-SAN-certificate)
-    * [Validate](https://github.com/PKISharp/win-acme/wiki/Validation-Plugins)
-        * [Azure DNS Validation](https://github.com/PKISharp/win-acme/wiki/Azure-DNS-validation)
-    * [Store](https://github.com/PKISharp/win-acme/wiki/Store-Plugins)
-    * [Install](https://github.com/PKISharp/win-acme/wiki/Installation-Plugins)
-* [Advanced usage](https://github.com/PKISharp/win-acme/wiki/Advanced-Usage)
-    * [letsencrypt.exe.config](https://github.com/PKISharp/win-acme/wiki/Application-Settings)
-    * [web.config](https://github.com/PKISharp/win-acme/wiki/web.config)
-    * [Install script](https://github.com/PKISharp/win-acme/wiki/Install-Script)
-    * [Example Scripts](https://github.com/PKISharp/win-acme/wiki/Example-Scripts)
-* [Issues and workarounds](https://github.com/PKISharp/win-acme/wiki/Issues-and-workarounds)
-    * [Enhancement voting](https://github.com/PKISharp/win-acme/wiki/Enhancement-Voting)
-    * [Validation issues](https://github.com/PKISharp/win-acme/wiki/Validation-issues)
-    * [IP-specific bindings](https://github.com/PKISharp/win-acme/wiki/HTTPS-Binding-With-Specific-IP)
-    * [Microsoft Exchange](https://github.com/PKISharp/win-acme/wiki/Create-a-SAN-certificate-for-Microsoft-Exchange-2016,-2013-&-2010)
-* [Development](https://github.com/PKISharp/win-acme/wiki/Development)
-    * [Application logging](https://github.com/PKISharp/win-acme/wiki/Application-Logging)
-    * [How to compile](https://github.com/PKISharp/win-acme/wiki/How-to-Compile-From-Source-Code)
-* [Upgrades](https://github.com/PKISharp/win-acme/wiki/Upgrades)
-    * [v1.9.5](https://github.com/PKISharp/win-acme/wiki/Migration-to-v1.9.5)
+    * [[Command line arguments|Command-Line-Arguments]]
+    * [[Command line examples|How-to-Run]]
+    * [[IIS 7.5 and Lower|IIS-7.5-and-Lower]]
+    * [[Apache 2.4|Apache-2.4-Basic-usage]]
+* [[Plugins|Plugins]]
+    * [[Target|Target-Plugins]]
+        * [[About SAN certificates|Create-a-SAN-certificate]]
+    * [[Validate|Validation-Plugins]]
+        * [[Azure DNS Validation|Azure-DNS-validation]]
+    * [[Store|Store-Plugins]]
+    * [[Install|Installation-Plugins]]
+* [[Advanced usage|Advanced-Usage]]
+    * [[letsencrypt.exe.config|Application-Settings]]
+    * [[web.config|web.config]]
+    * [[Install script|Install-Script]]
+    * [[Example Scripts|Example-Scripts]]
+* [[Issues and workarounds|Issues-and-workarounds]]
+    * [[Enhancement voting|Enhancement-Voting]]
+    * [[Validation issues|Validation-issues]]
+    * [[IP-specific bindings|HTTPS-Binding-With-Specific-IP]]
+    * [[Microsoft Exchange|Create-a-SAN-certificate-for-Microsoft-Exchange-2016,-2013-&-2010]]
+* [[Development|Development]]
+    * [[Application logging|Application-Logging]]
+    * [[How to compile|How-to-Compile-From-Source-Code]]
+* [[Upgrades|Upgrades]]
+    * [[v1.9.5|Migration-to-v1.9.5]]
