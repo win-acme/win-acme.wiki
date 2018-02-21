@@ -53,7 +53,7 @@ Define SITEROOT "C:/htdocs/www"
     SSLCertificateKeyFile "${CERTROOT}/www.domainname.com-key.pem"
 </VirtualHost>
 ```
-Obviously replace `domain.com` with your actual domain name or IP address if that's what you signed up with and your siteroot to where your hosting your files at and certroot, just copy whatever is spat out from the cmd prompt when you created the certificate file, in my case it was under the programdata folder in C:\.
+Obviously replace `www.domainname.com` with your actual domain name or IP address if that's what you signed up with and your siteroot to where your hosting your files at and certroot, just copy whatever is spat out from the cmd prompt when you created the certificate file, in my case it was under the programdata folder in C:\.
 
 **Note:** For XAMPP users, you don't need the `/mywebsiteroot` at the end after `"${SITEROOT}"` so it should just read as: `DocumentRoot "${SITEROOT}"` for that one line or else (at least according to my case), would result in an object not found 404 error when you visit your domain page. 
 
