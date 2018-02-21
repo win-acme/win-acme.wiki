@@ -4,9 +4,9 @@ Whether you just need to make some modifications for your own environment, or if
 
 ## Pages
 
-* [Application logging](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Application-Logging)
-* [How to compile from source code](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/How-to-Compile-From-Source-Code)
-* [Server plugins](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Server-Plugins)
+* [[Application logging|Application-Logging]]
+* [[How to compile from source code|How-to-Compile-From-Source-Code]]
+* [[Server plugins|Server-Plugins]]
 * [TODO] Running locally and testing against letsencrypt
 
 
