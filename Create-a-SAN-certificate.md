@@ -4,7 +4,7 @@ A SAN certificate is one certificate that covers multiple domains, i.e. www.exam
 
 ### Microsoft Exchange
 
-See this page for detailed instructions how to [Create a SAN certificate for Microsoft Exchange 2016, 2013 & 2010](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Create-a-SAN-certificate-for-Microsoft-Exchange-2016,-2013-&-2010).
+See this page for detailed instructions how to [[Create a SAN certificate for Microsoft Exchange 2016, 2013 & 2010|Microsoft-Exchange]].
 
 ### Caveats!
 
