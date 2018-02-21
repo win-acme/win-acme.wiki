@@ -30,7 +30,7 @@ Change the location where the program stores its (temporary) files. If not speci
 ### `CertificatePath`
 Default: `''` (empty)
 
-The path where certificates and request files are stored. If not specified or invalid, this defaults to the `ConfigurationPath`. All directories and subdirectories in the specified path are created unless they already exist. If you are using a [Central SSL Store](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Store-Plugins#centralssl), this can **not** be set to the same path.
+The path where certificates and request files are stored. If not specified or invalid, this defaults to the `ConfigurationPath`. All directories and subdirectories in the specified path are created unless they already exist. If you are using a [[Central SSL Store|Store-Plugins#centralssl]], this can **not** be set to the same path.
 
 ### `RenewalDays`
 Default: `55`
@@ -40,7 +40,7 @@ The number of days to renew a certificate after. Let's Encrypt certificates are 
 ### `CertificateStore`
 Default: `''` (empty)
 
-The certificate store to save the certificates in. If left empty, certificates will be installed either in the WebHosting store, or if that is not available, the My store (also known as 'Personal').
+The certificate store to save the certificates in. If left empty, certificates will be installed either in the `WebHosting` store, or if that is not available, the `My` store (better known as `Personal`).
 
 ### `CleanupFolders`
 Default: `True`
