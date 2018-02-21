@@ -18,7 +18,7 @@ HTTP validation happens on port 80, so it will have to open on your firewall(s).
 Let's Encrypt will check IPv6 access to your site if AAAA records are configured. Many browsers and networks don't use IPv6 yet or automatically fallback to IPv4 when an error occurs, so it might not be immediately obvious that your site is unreachable on IPv6. You can test it [here](http://ipv6-test.com/validate.php).
 
 ### FileSystem plugin issues
-For backwards compatibility reasons, the default [target plugin](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins) for unattended runs is `FileSystem`, which can fail because of many different reasons if used in combination with IIS. It's therefore recommended to either use the `SelfHosting` or `IIS` validation plugin for HTTP-01 validation, or DNS/TLS-validation if possible. If you want to use `FileSystem` anyway, take the following issues into account.
+For backwards compatibility reasons, the default [[target plugin|Target-Plugins]] for unattended runs is `FileSystem`, which can fail because of many different reasons if used in combination with IIS. It's therefore recommended to either use the `SelfHosting` or `IIS` validation plugin for HTTP-01 validation, or DNS/TLS-validation if possible. If you want to use `FileSystem` anyway, take the following issues into account.
 
 #### CMS modules
 Your CMS might intercept the request and redirect the user to an (error) page. The solution is to configure your CMS to allow unlimited access to the `/.well-known/acme-challenge/` path.
