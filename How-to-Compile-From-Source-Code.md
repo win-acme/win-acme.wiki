@@ -4,8 +4,7 @@ Sometimes you want to use the latest version of the code before it has been rele
 
 ### 1. Download the code
 
-If you don't plan on making any changes, the easiest way to get the code is to click the download zip button on https://github.com/Lone-Coder/letsencrypt-win-simple.
-If you plan on making some changes and want them merged back into the main source code, you should branch the code into your own repository. Then download the code via Git Desktop, Git, or however else you manage your files.
+If you don't plan on making any changes, the easiest way to get the code is to click the download zip button on https://github.com/PKISharp/win-acme. If you plan on making some changes and want them merged back into the main source code, you should branch the code into your own repository. Then download the code via Git Desktop, Git, or however else you manage your files.
 
 ### 2. Open the Solution
 
