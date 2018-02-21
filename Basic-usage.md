@@ -31,7 +31,7 @@
 4. Choose one or more [[installation plugins|Installation-Plugins]] that will be after the certificate has been requested.
 5. A registration with the ACME server is created, if it doesn't already exist.
 6. The program talks the ACME server to validate your ownership of the domain(s) that you which to issue for.
-7. Upon validating the domains, the certificate is requested and saved to a (Central) Certificate Store using a [[store plugin||Store-Plugins]].
+7. Upon validating the domains, the certificate is requested and saved to a (Central) Certificate Store using a [[store plugin|Store-Plugins]].
 8. The program runs the requested installation steps.
 
 ### Unattended
