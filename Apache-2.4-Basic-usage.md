@@ -1,17 +1,17 @@
-# To create a certificate using letsencrypt-win-simple for Apache servers, follow these steps:
+# To create a certificate using win-acme for Apache servers, follow these steps:
 
 ### 1. Run administrator prompt (start, search cmd, right click > run as administrator)
-### 2. Browse to your lets encrypt directory and type the following:
+### 2. Browse to your win-acme directory and type the following:
 
-`C:\letsencrypt> letsencrypt.exe --baseuri https://acme-v01.api.letsencrypt.org --plugin manual --manualhost www.domainname.com --webroot "C:\htdocs\www\mywebsiteroot"`
+`letsencrypt.exe --plugin manual --manualhost www.domainname.com --webroot "C:\htdocs\www\mywebsiteroot"`
      
 ### 3. Then you get a lot of thingies that are running(see sample output below)
 ```
- [INFO] Let's Encrypt Windows Simple (LEWS)
+ [INFO] Windows Acme Simple (WACS)
  [INFO] Software version 198.4.6605.15190 (RELEASE)
  [INFO] IIS not detected
  [INFO] ACME Server https://acme-v01.api.letsencrypt.org
- [INFO] Please report issues at https://github.com/Lone-Coder/letsencrypt-win-simple
+ [INFO] Please report issues at https://github.com/PKISharp/win-acme
 
  [INFO] Running in Unattended mode
  [INFO] Plugin Manual generated target [Manual] [1 binding - www.domainname.com]
@@ -85,4 +85,4 @@ Also you must specify a new path to the folder with certificates in your `httpd-
 
 **NOTE:** Do not forget to uncomment `LoadModule ssl_module modules/mod_ssl.so` in `Apache24\conf\httpd.conf` file if it's not already uncommented. You also need to add `Listen 443` or `Listen 80 443`. If you use this guide, **check that the all paths are correct** for your case.
 
-Reference: https://github.com/Lone-Coder/win-acme/issues/738
+Reference: https://github.com/PKISharp/win-acme/issues/738
