@@ -1,5 +1,5 @@
 [Wiki Home](https://github.com/PKISharp/win-acme/wiki)
-* [Basic usage](https://github.com/PKISharp/win-acme/wiki/Basic-Usage)
+* [[Basic usage|Basic-Usage]]
     * [Command line arguments](https://github.com/PKISharp/win-acme/wiki/Command-Line-Arguments)
     * [Command line examples](https://github.com/PKISharp/win-acme/wiki/How-to-Run)
     * [IIS 7.5 and Lower](https://github.com/PKISharp/win-acme/wiki/IIS-7.5-and-Lower)
