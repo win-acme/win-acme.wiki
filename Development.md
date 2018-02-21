@@ -7,6 +7,6 @@ Whether you just need to make some modifications for your own environment, or if
 * [[Application logging|Application-Logging]]
 * [[How to compile from source code|How-to-Compile-From-Source-Code]]
 * [[Server plugins|Server-Plugins]]
-* [TODO] Running locally and testing against letsencrypt
+* [[Running locally|Running-Locally]]
 
 
