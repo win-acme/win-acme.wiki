@@ -1,9 +1,9 @@
 # Overview
-There are some [example scripts](https://github.com/Lone-Coder/letsencrypt-win-simple/tree/master/letsencrypt-win-simple/Scripts) bundled with releases (starting with 1.9.7.2) to provide some simple install scripts and also to show the proof-of-concept of using install scripts.
+There are some [example scripts](https://github.com/PKISharp/win-acme/tree/master/letsencrypt-win-simple/Scripts) bundled with releases (starting with 1.9.7.2) to provide some simple install scripts and also to show the proof-of-concept of using install scripts.
 
 # Usage
 
-The simplest way to execute powershell reliably is to run it via a batch script wrapper. We have a sort of meta batch script included as [`PSScript.bat`](https://github.com/Lone-Coder/letsencrypt-win-simple/blob/master/letsencrypt-win-simple/Scripts/PSScript.bat) which simply takes all parameters and executes `powershell -ExecutionPolicy RemoteSigned -File "<Parameters>"` 
+The simplest way to execute powershell reliably is to run it via a batch script wrapper. We have a sort of meta batch script included as [`PSScript.bat`](https://github.com/PKISharp/win-acme/blob/master/letsencrypt-win-simple/Scripts/PSScript.bat) which simply takes all parameters and executes `powershell -ExecutionPolicy RemoteSigned -File "<Parameters>"` 
 
 ### Example:
 `--script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/MyNewScript.ps1 param1 param2 param3"`
@@ -18,7 +18,7 @@ param(
 ```
 
 ### Another Example
-We also have a [bundled batch script](https://github.com/Lone-Coder/letsencrypt-win-simple/blob/master/letsencrypt-win-simple/Scripts/PSRDSCerts.bat) with an example of calling multiple powershell scripts. It hard-codes the powershell scripts, but includes the batch file parameters with all of them. 
+We also have a [bundled batch script](https://github.com/PKISharp/win-acme/blob/master/letsencrypt-win-simple/Scripts/PSRDSCerts.bat) with an example of calling multiple powershell scripts. It hard-codes the powershell scripts, but includes the batch file parameters with all of them. 
 Again, all of this is simply an example of the types of things that are possible with install scripts. 
 
 # Example Scripts
