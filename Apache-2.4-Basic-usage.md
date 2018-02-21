@@ -41,21 +41,21 @@ By running it this way the central certificate store will be updated so --renew 
 ### And finally step 6:
 To use certificates obtained with the help of LEWS with the Apache 2.4 server, you need to make settings in `Apache24\conf\extra\httpd-vhosts.conf` file; you could also make these changes in the `\Apache24\conf\extra\httpd-ssl.conf` file as well instead if you so wish:
 ```
-Define CERTROOT "C:/Users/Username/AppData/Roaming/letsencrypt-win-simple/httpsacme-v01.api.letsencrypt.org"
-Define SITEROOT "C:/web/www"
+Define CERTROOT "C:/ProgramData/letsencrypt-win-simple/httpsacme-v01.api.letsencrypt.org"
+Define SITEROOT "C:/htdocs/www"
 ....
 <VirtualHost *:443>
-    ServerName domain.com
-    DocumentRoot "${SITEROOT}/domain.com"
+    ServerName www.domainname.com
+    DocumentRoot "${SITEROOT}/mywebsiteroot"
 ....
     SSLEngine on
-    SSLCertificateFile "${CERTROOT}/domain.com-chain.pem"
-    SSLCertificateKeyFile "${CERTROOT}/domain.com-key.pem"
+    SSLCertificateFile "${CERTROOT}/www.domainname.com-chain.pem"
+    SSLCertificateKeyFile "${CERTROOT}/www.domainname.com-key.pem"
 </VirtualHost>
 ```
 Obviously replace `domain.com` with your actual domain name or IP address if that's what you signed up with and your siteroot to where your hosting your files at and certroot, just copy whatever is spat out from the cmd prompt when you created the certificate file, in my case it was under the programdata folder in C:\.
 
-**Note:** For XAMPP users, you don't need the `/domain.com` at the end after `"${SITEROOT}"` so it should just read as: `DocumentRoot "${SITEROOT}"` for that one line or else (at least according to my case), would result in an object not found 404 error when you visit your domain page. 
+**Note:** For XAMPP users, you don't need the `/mywebsiteroot` at the end after `"${SITEROOT}"` so it should just read as: `DocumentRoot "${SITEROOT}"` for that one line or else (at least according to my case), would result in an object not found 404 error when you visit your domain page. 
 
 Also, according to apache standards, backslash means escaping characters so if you wanted to use backslash as a way for defining directories, then you're supposed to use another one so it looks like `C:\\XAMPP\\Apache\\somestuff` but apparently the developers have modded it so that it doesn't really matter if you double slash or not or use forward slash instead of a single back slash - they all work the same regardless, at least as of version 3.2.2 of XAMPP...
 
@@ -67,7 +67,7 @@ if "%~1" == "" exit
 if not exist "%2" md "%2" >nul
 set certlist=%3-chain.pem,%3-key.pem
 echo Script running...
-for %%a in (%certlist%) do copy /y "%AppData%\letsencrypt-win-simple\%1\%%a" "%2\" >nul && echo. [INFO] Install %%a to Certificate Store in %2... OK || echo. [WARN] Install certificate %%a fieled!
+for %%a in (%certlist%) do copy /y "%ProgramData%\letsencrypt-win-simple\%1\%%a" "%2\" >nul && echo. [INFO] Install %%a to Certificate Store in %2... OK || echo. [WARN] Install certificate %%a fieled!
 echo. [INFO] Restarting service...
 C:\Apache24\bin\httpd.exe -k restart
 echo. [INFO] Service restarted.
@@ -78,7 +78,7 @@ This script is called with parameters:
 
 For example:
 ```
-letsencrypt.exe --baseuri https://acme-v01.api.letsencrypt.org --plugin manual --manualhost domain.com --webroot "C:\web\www\domain.com" --validationmode http-01 --validation filesystem --script "installcert.cmd" --scriptparameters "httpsacme-v01.api.letsencrypt.org C:\web\cert domain.com"
+letsencrypt.exe --baseuri https://acme-v01.api.letsencrypt.org --plugin manual --manualhost www.domainname.com --webroot "C:\htdocs\www\mywebsiteroot" --validationmode http-01 --validation filesystem --script "installcert.cmd" --scriptparameters "httpsacme-v01.api.letsencrypt.org C:\cert www.domainname.com"
 ```
 
 Also you must specify a new path to the folder with certificates in your `httpd-vhosts.conf`.
