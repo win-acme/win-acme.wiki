@@ -76,7 +76,7 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
   --validationport            [--validationmode http-01 --validation selfhosting] 
                               Port to use for listening to http-01 validation requests. 
                               Defaults to 80. Note that this can only be altered with NAT, 
-                              the external port will **always** be 80 as per ACME specification.
+                              the external port will always be 80 as per ACME specs.
 
   --validationsiteid          [--validationmode http-01 --validation filesystem|iis] 
                               Specify site to use for handling validation requests. 
