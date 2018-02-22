@@ -13,7 +13,7 @@
     * [[Install|Installation-Plugins]]
 * [[Advanced usage|Advanced-Usage]]
     * [[settings.config|Application-Settings]]
-    * [[web.config|web.config]]
+    * [[web_config.xml|web_config.xml]]
     * [[Install script|Install-Script]]
     * [[Example Scripts|Example-Scripts]]
 * [[Issues and workarounds|Issues-and-workarounds]]
