@@ -73,6 +73,10 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
   --webroot                   [--validationmode http-01 --validation filesystem] 
                               A web root for the manual host name for validation.
 
+  --validationport            [--validationmode http-01 --validation selfhosting] 
+                              Port to use for listening to http-01 validation requests. 
+                              Defaults to 80.
+
   --validationsiteid          [--validationmode http-01 --validation filesystem|iis] 
                               Specify site to use for handling validation requests. 
                               Defaults to --siteid.
