@@ -8,3 +8,4 @@ There are some cases when you might want to be a little more careful.
 Some versions of LEWS have required or recommended migration steps, which are listed here. "v1.9.5" in this case means that you can or should read this if you're migrating from a version below 1.9.5 to version 1.9.5 or higher. 
 
 - [[v1.9.5|Migration-to-v1.9.5]]
+- [[v1.9.9|Migration-to-v1.9.9]]
