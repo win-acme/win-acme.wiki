@@ -1,6 +1,6 @@
 ### Overview
 
-The web.config file for this app is used only to serve up the acme challenge file. Since the file doesn't have an extension, IIS won't serve it up by default. There are many different ways to code your web.config file so that it works with your site.
+When using FileSystem validation, `web_config.xml` is used as a template to create a web.config file in the folder that serves ACME challenge file. Since the challenge file doesn't have an extension, IIS won't serve it up by default. There are many different ways to code your web.config file so that it works with your site.
 
 ### Notes:
 
