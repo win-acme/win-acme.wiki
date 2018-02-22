@@ -26,3 +26,4 @@
     * [[How to compile|How-to-Compile-From-Source-Code]]
 * [[Upgrades|Upgrades]]
     * [[v1.9.5|Migration-to-v1.9.5]]
+    * [[v1.9.9|Migration-to-v1.9.9]]
