@@ -39,7 +39,7 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
 
 ```
 ## Arguments for unattended creation of new certificates
-### Target ([guide](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Target-Plugins))
+### Target ([[guide|Target-Plugins]])
 ```
   --plugin                    Specify which target plugin to choose, bypassing the main 
                               menu and triggering unattended mode.
@@ -62,7 +62,7 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
   --manualtargetisiis         [--plugin manual] 
                               Is the target of the manual host an IIS website?
 ```
-### Validation ([guide](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Validation-Plugins))
+### Validation ([[guide|Validation-Plugins]])
 ```
   --validation                Specify which validation plugin to run. If none is 
                               specified, FileSystem validation will be chosen as the 
@@ -109,7 +109,7 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
                               Path to script to remove TXT record. Parameters passed 
                               are the host name and record name.
 ```
-### Store ([guide](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Store-Plugins))
+### Store ([[guide|Store-Plugins]])
 ```
   --keepexisting              While renewing, do not remove the previous certificate.
 
@@ -120,7 +120,7 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
                               Store for a renewal.
 
 ```
-### Installation ([guide](https://github.com/Lone-Coder/letsencrypt-win-simple/wiki/Installation-Plugins))
+### Installation ([[guide|Installation-Plugins]])
 ```
   --installation              Specify which installation plugins to use. This may be a 
                               comma separated list.
