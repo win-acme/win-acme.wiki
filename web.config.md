@@ -34,7 +34,7 @@ The following should work for MVC sites and ASP.NET Core 1.0 sites.
 </configuration>
 ```
 
-Sources: https://github.com/Lone-Coder/letsencrypt-win-simple/issues/37, https://github.com/Lone-Coder/letsencrypt-win-simple/issues/114
+Sources: https://github.com/PKISharp/win-acme/issues/37, https://github.com/Lone-Coder/letsencrypt-win-simple/issues/114
 
 ### URL rewrite support
 
@@ -47,4 +47,4 @@ To add support within sites that use URL Rewrite rules (for example Joomla or Wo
 </rule>
 ```
 
-Source: https://github.com/Lone-Coder/letsencrypt-win-simple/issues/103
+Source: https://github.com/PKISharp/win-acme/issues/103
