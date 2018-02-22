@@ -34,7 +34,7 @@ The following should work for MVC sites and ASP.NET Core 1.0 sites.
 </configuration>
 ```
 
-Sources: https://github.com/PKISharp/win-acme/issues/37, https://github.com/Lone-Coder/letsencrypt-win-simple/issues/114
+Sources: https://github.com/PKISharp/win-acme/issues/37, https://github.com/PKISharp/win-acme/issues/114
 
 ### URL rewrite support
 
