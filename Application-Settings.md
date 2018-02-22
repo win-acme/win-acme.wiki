@@ -1,6 +1,6 @@
 ### Overview
 
-Some of the applications' settings can be updated in the app's settings or configuration file. the file is in the application root and is called `letsencrypt.exe.config`.
+Some of the applications' settings can be updated in the app's settings or configuration file. the file is in the application root and is called `settings.config`. If this file is not present it will be automatically created on first run, copied from `settings_default.config`. This allows you to xcopy new releases without worrying about overwriting your previously customized settings.
 
 ### `FileDateFormat` 
 Default: `'yyyy/M/d h:m:s tt'`
