@@ -12,7 +12,7 @@
     * [[Store|Store-Plugins]]
     * [[Install|Installation-Plugins]]
 * [[Advanced usage|Advanced-Usage]]
-    * [[letsencrypt.exe.config|Application-Settings]]
+    * [[settings.config|Application-Settings]]
     * [[web.config|web.config]]
     * [[Install script|Install-Script]]
     * [[Example Scripts|Example-Scripts]]
