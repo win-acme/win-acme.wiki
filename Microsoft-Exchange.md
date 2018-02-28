@@ -40,7 +40,7 @@ By default, this directory won’t be visible to the outside world. You need to 
 [Download](https://github.com/PKISharp/win-acme/releases) and extract letsencrypt-win-simple client on one of your Exchange servers. Change to that directory and run the following in Command Prompt or PowerShell:
 
 ```
-letsencrypt.exe --san --centralsslstore C:\Central_SSL\
+letsencrypt.exe --centralsslstore C:\Central_SSL\
 ```
 
 Choose M for Manual
