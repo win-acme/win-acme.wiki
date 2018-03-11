@@ -16,7 +16,7 @@ Create or update bindings in IIS
 - Unattended `--installation iis [--installationsiteid x] [-sslport x]`
 
 ## Manual (Script)
-Run external script, as described [here||Install-Script]].
+Run external script, as described [[here|Install-Script]].
 - Unattended `--installation manual --script C:\script.bat --scriptparameters x`
 
 ## Multiple
