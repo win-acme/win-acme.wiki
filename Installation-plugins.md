@@ -23,7 +23,7 @@ Create or update FTP site certificate in IIS
 
 ## Manual (Script)
 Run external script, as described [[here|Install-Script]].
-- Unattended `--installation manual --script C:\script.bat --scriptparameters x`
+- Unattended `--installation manual --script C:\script.bat [--scriptparameters x]`
 
 ## Multiple
 More than one plugin can run by choosing them in order of execution.
