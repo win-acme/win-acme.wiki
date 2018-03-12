@@ -3,7 +3,7 @@
 Some of the applications' settings can be updated in the app's settings or configuration file. the file is in the application root and is called `settings.config`. If this file is not present it will be automatically created on first run, copied from `settings_default.config`. This allows you to xcopy new releases without worrying about overwriting your previously customized settings.
 
 ### `FileDateFormat` 
-Default: `'yyyy/M/d h:m:s tt'`
+Default: `'yyyy/M/d H:m:s tt'`
 
 A string that is used to format the date of the pfx file friendly name. [Documentation](https://msdn.microsoft.com/en-us/library/8kb3ddd4(v=vs.110).aspx) for possibilities is available from Microsoft.
 
@@ -22,10 +22,15 @@ Default: `50`
 
 The number of hosts to display per page.
 
+### `ClientName`
+Default: `win-acme`
+
+The name of the client, which comes back in the scheduled task and the `ConfigurationPath`.
+
 ### `ConfigurationPath`
 Default: `''` (empty)
 
-Change the location where the program stores its (temporary) files. If not specified this resolves to `%programdata%\letsencrypt-win-simple\[BaseUri]`
+Change the location where the program stores its (temporary) files. If not specified this resolves to `%programdata%\[ClientName]\[BaseUri]`
 
 ### `CertificatePath`
 Default: `''` (empty)
@@ -68,6 +73,7 @@ Default: `02:00:00` (2 hours)
 Configures time after which the scheduled task will be terminated if it hangs for whatever reason.
 
 ### `ScheduledTaskRandomDelay`
-Default: `00:00:00` (none)
+Default: `00:00:00`
 
 Configures random time to wait for starting the scheduled task.
+
