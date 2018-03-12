@@ -1,8 +1,8 @@
 Installation plugins are formally coming to v1.9.8, but already exist conceptually in current versions. They are responsible for making the necessary changes to your application(s) after creating or renewing a certificate. Currently there are two of these plugins.
 
-## IIS
-Create or update bindings in IIS 
-- Existing https bindings in *any* site that are linked to the previous certificate are updated to use the new certificate.
+## IIS Web
+Create or update website bindings in IIS 
+- Existing https bindings in *any* site linked to the previous certificate are updated to use the new certificate.
 - Hosts names which are determined to not yet have been covered by any existing binding, will be processed further.
   - All existing https bindings in *target* site whose hostnames match with the new certificate are updated to use the new certificate. This happens even if they are using certificates issued by other authorities. (Note that if you want to prevent this from happening, you can use the `--excludebindings` switch).
   - If no existing https binding can be found, a new binding is created in the target website. It will use port 443 unless a different one is specified with the `--sslport` switch.
@@ -15,13 +15,19 @@ Create or update bindings in IIS
   - The first one will be created from scratch if none of the later options are available.
 - Unattended `--installation iis [--installationsiteid x] [-sslport x]`
 
+## IIS FTP
+Create or update FTP site certificate in IIS 
+- Any existing FTP sites linked to the previous certificate are updated to use the new certificate.
+- The target FTP site will be updated to use the new certificate.
+- Unattended `--installation iisftp [--installationsiteid x]`
+
 ## Manual (Script)
 Run external script, as described [[here|Install-Script]].
 - Unattended `--installation manual --script C:\script.bat --scriptparameters x`
 
 ## Multiple
 More than one plugin can run by choosing them in order of execution.
-- Unattended `--installation iis,manual` or `--installation manual,iis`
+- Unattended `--installation iis,iisftp,manual` or `--installation manual,iis`
 
 ## None
 Do not run any installation steps
