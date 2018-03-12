@@ -3,4 +3,4 @@ Conceptually LEWS works by chaining together four plugins, which can be 'mixed a
 1. A [[target plugin|Target-Plugins]] provides information about (potential) certificates to create.
 2. A [[validation plugin|Validation-Plugins]] provides the ACME server with proof that you own the hostname(s).
 3. A [[store plugin|Store-Plugins]] places the certificate in a location where it's accessible for your application(s).
-4. An [[install plugin|Installation-Plugins]] makes changes to your application(s) to start using the new certificate.
+4. One or more [[install plugins|Installation-Plugins]] make changes to your application(s) to start using the new certificate.
