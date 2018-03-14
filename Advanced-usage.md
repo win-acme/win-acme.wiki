@@ -23,4 +23,4 @@ Versions up to v1.9.5 used `HKEY_CURRENT_USER` instead. `HKEY_CURRENT_USER` keys
 4. Certificate is received, .pfx, .pem, .der, and .json files with keys are stored the `CertificatePath`
 5. Certificate are persisted for use by your application(s) using a [[store plugin|Store-Plugins]].
 5. An [[installation plugin|Installation-Plugins]] configures the application(s)
-6. The result of the nenewal is recorded in `ConfigurationPath` in json format
+6. The result of the renewal is recorded in `ConfigurationPath` in json format
