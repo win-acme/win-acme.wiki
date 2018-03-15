@@ -10,7 +10,7 @@ By default this is only enable for new clean installs, but you can migrate manua
      - Find the matching folder in your `ConfigurationPath`, which defaults to `%programdata%\letsencrypt-win-simple`  
        _E.g. the key `https://acme-v01.api.letsencrypt.org/` matches with the folder `httpsacme-v01.api.letsencrypt.org`_
      - Create a new file named `Renewals` in the matching folder
-     - Copy the content of the registry subkey `Renewals` to that file
+     - Copy the contents of the registry subkey `Renewals` to that file
 - Delete or rename `HKEY_LOCAL_MACHINE\SOFTWARE\letsencrypt-win-simple\` to make sure the program doesn't find it anymore.
 
 
