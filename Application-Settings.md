@@ -58,9 +58,19 @@ Default: `True`
 If set to `True`, it will be possible to export the generated certificates from the certificate store, for example to move them to another server.
 
 ### `Proxy`
-Default: `''` (empty)
+Default: `[System]`
 
-Configures a proxy server to use for communication with the ACME server.
+Configures a proxy server to use for communication with the ACME server. The default setting uses the system proxy.
+
+### `ProxyUsername`
+Default: `` (empty)
+
+Username used to access the proxy server.
+
+### `ProxyPassword`
+Default: `` (empty)
+
+Password used to access the proxy server.
 
 ### `ScheduledTaskStartBoundary`
 Default: `09:00:00` (9:00 am)
