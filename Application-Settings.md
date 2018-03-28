@@ -63,12 +63,12 @@ Default: `[System]`
 Configures a proxy server to use for communication with the ACME server. The default setting uses the system proxy.
 
 ### `ProxyUsername`
-Default: `` (empty)
+Default: `''` (empty)
 
 Username used to access the proxy server.
 
 ### `ProxyPassword`
-Default: `` (empty)
+Default: `''` (empty)
 
 Password used to access the proxy server.
 
