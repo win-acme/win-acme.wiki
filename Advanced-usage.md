@@ -11,7 +11,7 @@ The renewal is set up (default is 55 days) by adding a daily scheduled task that
 - **Binding** : details of sites included
 - Other parameters : as specified when certificate was created.
 
-Versions up to v1.9.5 used `HKEY_CURRENT_USER` instead. `HKEY_CURRENT_USER` keys take precedence, if present. It's recommended to [[migrate|Migration-to-v1.9.5]] those.
+Versions up to v1.9.5 used `HKEY_CURRENT_USER` instead. `HKEY_LOCAL_MACHINE` keys take precedence, if present. It's recommended to [[migrate|Migration-to-v1.9.5]] those.
 
 ### How a LEWS renewal works
 
