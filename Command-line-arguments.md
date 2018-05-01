@@ -49,6 +49,9 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
                               create  the target from. For the iissites plugin this 
                               may be a comma separated list.
 
+  --commonname                [--plugin iissite|iissites|manual] Specify the common name
+                              of the certificate that should be requested for the target.
+
   --excludebindings           [--plugin iissite|iissites] 
                               Exclude bindings from being included in the certificate. 
                               This may be a comma separated  list.
