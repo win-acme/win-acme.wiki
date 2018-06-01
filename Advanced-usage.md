@@ -10,6 +10,7 @@ The renewal is set up (default is 55 days) by adding a daily scheduled task that
 - **Binding** : details of sites included
 - Other parameters : as specified when certificate was created.
 
+#### Note
 - Versions up to v1.9.8 stored renewals in the registry instead, under the key `HKEY_LOCAL_MACHINE\Software\letsencrypt-win-simple\{BASEURI}\Renewals`. If that exists newer versions will also use it to maintain compatibility. It's recommended to [[migrate|Migration-to-v1.9.9]] those.
 - Versions up to v1.9.5 used `HKEY_CURRENT_USER` instead. `HKEY_LOCAL_MACHINE` keys take precedence, if present. It's recommended to [[migrate|Migration-to-v1.9.5]] those.
 
