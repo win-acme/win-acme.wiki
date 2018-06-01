@@ -4,16 +4,16 @@ There are always situations where things don't just work out of the box, so this
 
 ### Renewal storage
 
-The renewal is set up (default is 55 days) by adding a daily scheduled task that calls ```letsencrypt-win-simple --renew```. This checks for a registry key at this location:
+The renewal is set up (default is 55 days) by adding a daily scheduled task that calls ```letsencrypt-win-simple --renew```. This checks for a file called `Renewals` in the `ConfigPath` (which is `%programdata%\win-acme\{BASEURI}` by default). The Renewals file contains all scheduled renewals in json format, with variables such as:
 
-`HKEY_LOCAL_MACHINE\Software\letsencrypt-win-simple\{BASEURI}\Renewals`
 - **Date** : renewal date after which the daily task will renew this certificate
 - **Binding** : details of sites included
 - Other parameters : as specified when certificate was created.
 
-Versions up to v1.9.5 used `HKEY_CURRENT_USER` instead. `HKEY_LOCAL_MACHINE` keys take precedence, if present. It's recommended to [[migrate|Migration-to-v1.9.5]] those.
+- Versions up to v1.9.8 stored renewals in the registry instead, under the key `HKEY_LOCAL_MACHINE\Software\letsencrypt-win-simple\{BASEURI}\Renewals`. If that exists newer versions will also use it to maintain compatibility. It's recommended to [[migrate|Migration-to-v1.9.9]] those.
+- Versions up to v1.9.5 used `HKEY_CURRENT_USER` instead. `HKEY_LOCAL_MACHINE` keys take precedence, if present. It's recommended to [[migrate|Migration-to-v1.9.5]] those.
 
-### How a LEWS renewal works
+### How a WACS renewal works
 
 1. Initiates application with the [[application settings|Application-Settings]].
 2. Find [[target plugin|Target-Plugins]], update the target
