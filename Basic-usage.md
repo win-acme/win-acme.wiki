@@ -2,7 +2,7 @@
 
 - Windows 2008 R2+
 - .NET Framework 4.6+
-- IIS is not required, but if you are using it, note that LEWS works best with IIS 8+. See [[IIS 7.5 and lower|IIS-7.5-and-Lower]] for more details.
+- IIS is not required, but if you are using it, note that WACS works best with IIS 8+. See [[IIS 7.5 and lower|IIS-7.5-and-Lower]] for more details.
 
 ## Installation
 
