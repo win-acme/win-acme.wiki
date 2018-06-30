@@ -1,7 +1,7 @@
 ## Support
 
 - Windows 2008 R2+
-- .NET Framework 4.6+
+- .NET Framework 4.6.1+
 - IIS is not required, but if you are using it, note that WACS works best with IIS 8+. See [[IIS 7.5 and lower|IIS-7.5-and-Lower]] for more details.
 
 ## Installation
