@@ -1,21 +1,13 @@
 # How to generate a SAN Certificate for Exchange 2016, 2013 & 2010
 
-## Limitations
+## Namespace Planning
 
-Before I go any further, I should mention some limitations of Let's Encrypt. The big one is that they don’t support wildcard certificates. They absolutely will not issue a cert for *.domain.com. However, they do support SAN certificates, which is the suggested type of cert for Exchange anyway.
-
-In Exchange 2016, 2013 and 2010 the suggested namespaces you’ll need to wotry about for a basic cert for OWA and Outlook would be:
+In Exchange 2016, 2013 and 2010 the suggested namespaces you’ll need to worry about for a basic cert for OWA and Outlook would be:
 
 - autodiscover.domain.com  
 - mail.domain.com  
 
 For my lab, I want to concentrate on a SAN cert that handles just those two names and nothing else. Let's Encrypt only allows up to 100 SANs on a certificate, so be aware of that limitation if you’re planning a very complicated Exchange deployment.
-
-Let's Encrypt also has some limits on certificates, you can only generate 20 certificates for a given domain per 7 days. A SAN certificate counts as 1 certificate even if you have 100 subdomains of domain.com on it. You may run into this limit if you have issues with generating and installing your certificate.
-
-If your exchange environment isn't live yet, or if you can take an outage, you should run the client with the `--test` argument in addition to the others. That won't count against your limits, but it doesn't generate a trusted certificate. So you will get certificate warnings.
-
-## Namespace Planning
 
 There are a number of articles out there these days that talk about this. I’m a big fan of [Ross Smith IV’s article](http://blogs.technet.com/b/exchange/archive/2015/10/06/namespace-planning-in-exchange-2016.aspx) and also [this article](http://exchangeserverpro.com/exchange-server-2016-client-access-namespace-configuration/) by Paul Cunningham, a Microsoft MVP.
 
@@ -23,6 +15,12 @@ For a lab environment, setting your URLs so that all of them point to mail.domai
 
 For a more detailed tutorial on this, Gareth does a great job with this [article](https://supertekboy.com/2015/09/22/install-exchange-2016-in-your-lab-part-5/).
 Anyway, if you’ve followed my advice, you only need a certificate for mail.domain.com and autodiscover.domain.com. If you’re planning something else, please use the above to make sure those other domains are added as SANs when you create your certificate request. Especially if you’re planning to have regional URLs in the bound model described by Ross Smith IV.
+
+## Limitations
+
+Let's Encrypt also has some limits on certificates, you can only generate 20 certificates for a given domain per 7 days. A SAN certificate counts as 1 certificate even if you have 100 subdomains of domain.com on it. You may run into this limit if you have issues with generating and installing your certificate.
+
+If your exchange environment isn't live yet, or if you can take an outage, you should run the client with the `--test` argument in addition to the others. That won't count against your limits, but it doesn't generate a trusted certificate. So you will get certificate warnings.
 
 ## Running the Client
 
