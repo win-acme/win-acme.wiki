@@ -46,9 +46,9 @@ If you want to add in your own parameters into it you can
 
 ```
 {0} - Name of the renewal
-{1} - The .pfx password as specified in the app.config file
+{1} - The .pfx password as specified in the settings.config file
 {2} - Full path of the .pfx file
-{3} - Certificate Store name (specified in app.config or command line during creation)
+{3} - Certificate Store name (specified in settings.config or command line during creation)
 {4} - FriendlyName of the generated certificate
 {5} - Thumbprint of the generated certificate
 {6} - Central SSL Store path (specified on command line during creation)
