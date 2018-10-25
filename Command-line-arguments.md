@@ -138,7 +138,10 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
                               Defaults to --siteid.
 
   --sslport                   [--installation iis] 
-                              Port to use for creating new HTTPS bindings.
+                              Port to use for creating new HTTPS bindings (default 443).
+
+  --sslipaddress              [--installation iis] 
+                              IP to use for creating new HTTPS bindings (default *).
 
   --script                    [--installation manual] 
                               Path to script to run after retrieving the certificate.
