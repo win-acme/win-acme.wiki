@@ -16,6 +16,7 @@
     * [[web_config.xml|web_config.xml]]
     * [[Install script|Install-Script]]
     * [[Example Scripts|Example-Scripts]]
+    * [[Load balancing|Load-balancing]]
 * [[Issues and workarounds|Issues-and-workarounds]]
     * [[Enhancement voting|Enhancement-Voting]]
     * [[Validation issues|Validation-issues]]
