@@ -1,4 +1,4 @@
-Installation plugins are formally coming to v1.9.8, but already exist conceptually in current versions. They are responsible for making the necessary changes to your application(s) after creating or renewing a certificate. Currently there are two of these plugins.
+Installation are responsible for making the necessary changes to your application(s) after successfully creating or renewing a certificate. Currently there are three of these plugins.
 
 ## IIS Web
 Create or update website bindings in IIS 
