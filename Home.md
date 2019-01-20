@@ -15,7 +15,7 @@ For application specific usage have a look at the following pages:
 
 ## Issues and workarounds
 
-Details on issues other users have found and solved, with workarounds where possible. We'll continue to update this section with info from the [repository issues](https://github.com/PKISharp/win-acme/issues) and [[Common issues|Issues-and-workarounds]].
+Details on issues other users have found and solved, with workarounds where possible. We'll continue to update this section with info from the [repository issues](https://github.com/PKISharp/win-acme/issues) and [[common issues|Issues-and-workarounds]].
 
 ## Development
 
