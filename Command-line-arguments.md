@@ -9,166 +9,263 @@ NOTE: Arguments are saved for each site so the same arguments apply when renewed
 
 NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is only applicable when `--bar` is set to `baz` or `qux`.
 
-## Arguments for basic operation
+## Main
 ```
-  --baseuri                   The address of the ACME server to use. 
-                              (Default: https://acme-v01.api.letsencrypt.org/) 
+   --baseuri
+     Address of the ACMEv2 server to use. The default endpoint
+     can be modified in settings.config.
 
-  --test                      Overrides --baseuri setting to 
-                              https://acme-staging.api.letsencrypt.org/ and enable
-                              other testing behaviours in the program which may help 
-                              with troubleshooting.
+   --import
+     Import scheduled renewals from version 1.9.x in unattended
+     mode.
 
-  --verbose                   Print additional log messages to console for 
-                              troubleshooting.
+   --importbaseuri
+     [--import] When importing scheduled renewals from version
+     1.9.x, this argument can change the address of the ACMEv1
+     server to import from. The default endpoint to import from
+     can be modified in settings.config.
 
-  --help                      Display help screen.
+   --test
+     Enables testing behaviours in the program which may help
+     with troubleshooting. By default this also switches the
+     --baseuri to the ACME test endpoint. The default endpoint
+     for test mode can be modified in settings.config.
 
-  --version                   Display version information.
+   --verbose
+     Print additional log messages to console for
+     troubleshooting and bug reports.
 
-```
+   --help
+     Show information about all available command line options.
 
-## Arguments for renewal
-```
-  --renew                     Check for scheduled renewals.
+   --version
+     Show version information.
 
-  --forcerenewal              Force renewal on all scheduled certificates
-                              when used together with --renew. Otherwise just
-                              bypasses the certificate cache on new certificate
-                              requests.
+   --list
+     List all created renewals in unattended mode.
 
-```
-## Arguments for unattended creation of new certificates
-### Target ([[guide|Target-Plugins]])
-```
-  --plugin                    Specify which target plugin to choose, bypassing the main 
-                              menu and triggering unattended mode.
+   --renew
+     Renew any certificates that are due. This argument is used
+     by the scheduled task. Note that it's not possible to
+     change certificate properties and renew at the same time.
 
-  --siteid                    [--plugin iissite|iissites|iisbinding] 
-                              Specify identifier of the site that the plugin should 
-                              create  the target from. For the iissites plugin this 
-                              may be a comma separated list.
+   --force
+     Force renewal on all scheduled certificates when used
+     together with --renew. Otherwise just bypasses the
+     certificate cache on new certificate requests.
 
-  --commonname                [--plugin iissite|iissites|manual] Specify the common name
-                              of the certificate that should be requested for the target.
+   --friendlyname
+     Friendly name of a new or existing certificate, can be
+     used to set up a new renewal or to target specific one
+     with other commands like --cancel or --renew.
 
-  --excludebindings           [--plugin iissite|iissites] 
-                              Exclude bindings from being included in the certificate. 
-                              This may be a comma separated  list.
+   --cancel
+     Cancel scheduled renewal specified by the friendlyname
+     argument.
 
-  --hidehttps                 Hide sites that have existing HTTPS bindings.
+   --target
+     Specify which target plugin to run, bypassing the main
+     menu and triggering unattended mode.
 
-  --manualhost                [--plugin manual|iisbinding] 
-                              A host name to manually get a certificate for. For the 
-                              manual plugin this may be a comma separated list.
+   --validation
+     Specify which validation plugin to run. If none is
+     specified, SelfHosting validation will be chosen as the
+     default.
 
-  --manualtargetisiis         [--plugin manual] 
-                              Is the target of the manual host an IIS website?
-```
-### Validation ([[guide|Validation-Plugins]])
-```
-  --validation                Specify which validation plugin to run. If none is 
-                              specified, FileSystem validation will be chosen as the 
-                              default.
+   --validationmode
+     Specify which validation mode to use. HTTP-01 is the
+     default.
 
-  --validationmode            Specify which validation mode to run. Defaults to http-01.
+   --store
+     Specify which store plugin to use. CertificateStore is the
+     default.
 
-  --webroot                   [--validationmode http-01 --validation filesystem] 
-                              A web root for the manual host name for validation.
+   --installation
+     Specify which installation plugins to use. IIS is the
+     default. This may be a comma separated list.
 
-  --validationport            [--validationmode http-01 --validation selfhosting] 
-                              Port to use for listening to http-01 validation requests. 
-                              Defaults to 80. Note that this can only be altered with NAT, 
-                              the external port will always be 80 as per ACME specs.
+   --closeonfinish
+     [--test] Close the application when complete, which
+     usually does not happen when test mode is active. Useful
+     to test unattended operation.
 
-  --validationsiteid          [--validationmode http-01 --validation filesystem|iis] 
-                              Specify site to use for handling validation requests. 
-                              Defaults to --siteid.
+   --hidehttps
+     Hide sites that have existing https bindings from
+     interactive mode.
 
-  --warmup                    [--validationmode http-01] 
-                              Warm up websites before attempting HTTP authorization.
+   --notaskscheduler
+     Do not create (or offer to update) the scheduled task.
 
-  --username                  [--validationmode http-01 --validation ftp|webdav] 
-                              Username for FTP(S)/WebDav server.
+   --usedefaulttaskuser
+     Avoid the question about specifying the task scheduler
+     user, as such defaulting to the SYSTEM account.
 
-  --password                  [--validationmode http-01 --validation ftp|webdav] 
-                              Password for FTP(S)/WebDav server.
+   --accepttos
+     Accept the ACME terms of service.
 
-  --azuretenantid             [--validationmode dns-01 --validation azure] 
-                              Tenant ID to login into Microsoft Azure.
-
-  --azureclientid             [--validationmode dns-01 --validation azure] 
-                              Client ID to login into Microsoft Azure.
-
-  --azuresecret               [--validationmode dns-01 --validation azure]
-                              Secret to login into Microsoft Azure.
-
-  --azuresubscriptionid       [--validationmode dns-01 --validation azure]     
-                              Subscription ID to login into Microsoft Azure DNS.
-
-  --azureresourcegroupname    [--validationmode dns-01 --validation azure]     
-                              The name of the resource group within Microsoft Azure DNS.
-
-  --dnscreatescript           [--validationmode dns-01 --validation dnsscript] 
-                              Path to script to create TXT record. Parameters passed 
-                              are the host name, record name and desired content.
-
-  --dnsdeletescript           [--validationmode dns-01 --validation dnsscript] 
-                              Path to script to remove TXT record. Parameters passed 
-                              are the host name and record name.
-```
-### Store ([[guide|Store-Plugins]])
-```
-  --keepexisting              While renewing, do not remove the previous certificate.
-
-  --centralsslstore           When using this setting, certificate files are stored 
-                              to the CCS and IIS bindings are configured to reflect that.
-
-  --certificatestore          This setting can be used to target a specific Certificate 
-                              Store for a renewal.
+   --emailaddress
+     Email address to use by ACME for renewal fail notices.
 
 ```
-### Installation ([[guide|Installation-Plugins]])
+# Installation
+
+## IIS FTP plugin
+``` [--installation iisftp] ```
 ```
-  --installation              Specify which installation plugins to use. This may be a 
-                              comma separated list.
-
-  --installationsiteid        [--installation iis] 
-                              Specify site to install new bindings to. 
-                              Defaults to --siteid.
-
-  --sslport                   [--installation iis] 
-                              Port to use for creating new HTTPS bindings (default 443).
-
-  --sslipaddress              [--installation iis] 
-                              IP to use for creating new HTTPS bindings (default *).
-
-  --script                    [--installation manual] 
-                              Path to script to run after retrieving the certificate.
-
-  --scriptparameters          [--installation manual] 
-                              Parameters for the script to run after retrieving the 
-                              certificate.
+   --ftpsiteid
+     Site id to install certificate to.
 
 ```
-### Other
+## IIS Web plugin
+``` [--installation iis] ``` (default)
 ```
-  --cancel                    Cancels existing scheduled renewal as specified by the 
-                              target parameters.
+   --installationsiteid
+     Specify site to install new bindings to. Defaults to the
+     target if that is an IIS site.
 
-  --closeonfinish             Close the application when complete. Overrules behaviour 
-                              of --test, otherwise not needed.
+   --sslport
+     Port number to use for newly created HTTPS bindings.
+     Defaults to 443.
 
-  --notaskscheduler           Do not create (or offer to update) the scheduled task.
-
-  --usedefaulttaskuser        Avoid the question about specifying the task scheduler 
-                              user, as such defaulting to the SYSTEM account.
+   --sslipaddress
+     IP address to use for newly created HTTPS bindings.
+     Defaults to *.
 
 ```
-
-### First time runs
+## Script plugin
+``` [--installation script] ```
 ```
-  --accepttos                 Accept the ACME terms of service.
+   --script
+     Path to script file to run after retrieving the
+     certificate. This may be a .exe or .bat. Refer to the Wiki
+     for instructions on how to run .ps1 files.
 
-  --emailaddress              Email address to use by ACME for renewal fail notices.
+   --scriptparameters
+     Parameters for the script to run after retrieving the
+     certificate. Refer to the Wiki for further instructions.
+
+```
+# Store
+
+## CCS plugin
+``` [--store centralsslstore] ```
+```
+   --centralsslstore
+     When using this setting, certificate files are stored to
+     the CCS and IIS bindings are configured to reflect that.
+
+   --pfxpassword
+     Password to set for .pfx files exported to the IIS CSS.
+
+```
+## CertificateStore
+``` [--store certificatestore] ``` (default)
+```
+   --certificatestore
+     This setting can be used to save the certificate in a
+     specific store. By default it will go to 'WebHosting'
+     store on modern versions of Windows.
+
+   --keepexisting
+     While renewing, do not remove the previous certificate.
+
+```
+# Target
+
+## IIS Binding plugin
+``` [--target iisbinding] ```
+```
+   --siteid
+     Id of the site where the binding should be found
+     (optional).
+
+   --host
+     Host of the binding to get a certificate for.
+
+```
+## IIS Site(s) plugin
+``` [--target iissite|iissites] ```
+```
+   --siteid
+     Identifier of the site that the plugin should create the
+     target from. For iissites this may be a comma separated
+     list.
+
+   --commonname
+     Specify the common name of the certificate that should be
+     requested for the target. By default this will be the
+     first binding that is enumerated.
+
+   --excludebindings
+     Exclude host names from the certificate. This may be a
+     comma separated list.
+
+```
+## Manual plugin
+``` [--target manual] ```
+```
+   --commonname
+     Specify the common name of the certificate. If not
+     provided the first host name will be used.
+
+   --host
+     A host name to get a certificate for. This may be a comma
+     separated list.
+
+```
+# Validation
+
+## FileSystem plugin
+``` [--validation filesystem] ```
+```
+   --validationsiteid
+     Specify IIS site to use for handling validation requests.
+     This will be used to choose the web root path.
+
+```
+## Common HTTP validation options
+``` [--validation filesystem|ftp|sftp|webdav] ```
+```
+   --webroot
+     Root path of the site that will serve the HTTP validation
+     requests.
+
+   --warmup
+     Warm up website(s) before attempting HTTP validation.
+
+   --manualtargetisiis
+     Copy default web.config to the .well-known directory.
+
+```
+## SelfHosting plugin
+``` [--validationmode http-01 --validation selfhosting] ``` (default)
+```
+   --validationport
+     Port to use for listening to validation requests. Note
+     that the ACME server will always send requests to port 80.
+     This option is only useful in combination with a port
+     forwarding.
+
+```
+## Script
+``` [--validationmode dns-01 --validation script] ```
+```
+   --dnscreatescript
+     Path to script to create TXT record. Parameters passed are
+     "create", host name, record name and desired content.
+
+   --dnsdeletescript
+     Path to script to remove TXT record. Parameters passed are
+     "delete" the host name and record name.
+
+```
+## Credentials
+``` [--validation ftp|sftp|webdav] ```
+```
+   --username
+     User name for WebDav/(s)ftp server
+
+   --password
+     Password for WebDav/(s)ftp server
+
 ```
