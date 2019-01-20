@@ -20,7 +20,6 @@
 * [[Issues and workarounds|Issues-and-workarounds]]
     * [[Enhancement voting|Enhancement-Voting]]
     * [[Validation issues|Validation-issues]]
-    * [[IP-specific bindings|HTTPS-Binding-With-Specific-IP]]
     * [[Microsoft Exchange|Microsoft-Exchange]]
     * [[Microsoft Remote Desktop Server|Microsoft-Remote-Desktop-Server]]
 * [[Development|Development]]
