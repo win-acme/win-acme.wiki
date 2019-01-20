@@ -24,7 +24,7 @@ Create or update FTP site certificate in IIS
 - The target FTP site will be updated to use the new certificate.
 - Unattended `--installation iisftp [--installationsiteid x]`
 
-## Manual (Script)
+## Script
 Run external script, as described [[here|Install-Script]].
 - Unattended `--installation script --script C:\script.bat [--scriptparameters x]`
 
