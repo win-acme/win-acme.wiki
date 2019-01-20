@@ -3,7 +3,7 @@
 ### 1. Run administrator prompt (start, search cmd, right click > run as administrator)
 ### 2. Browse to your win-acme directory and type the following:
 
-`letsencrypt.exe --plugin manual --manualhost www.domainname.com --webroot "C:\htdocs\www\mywebsiteroot"`
+`wacs.exe --target manual --host www.domainname.com --webroot "C:\htdocs\www\mywebsiteroot"`
      
 ### 3. Then you get a lot of thingies that are running(see sample output below)
 ```
@@ -67,7 +67,7 @@ if "%~1" == "" exit
 if not exist "%2" md "%2" >nul
 set certlist=%3-chain.pem,%3-key.pem
 echo Script running...
-for %%a in (%certlist%) do copy /y "%ProgramData%\letsencrypt-win-simple\%1\%%a" "%2\" >nul && echo. [INFO] Install %%a to Certificate Store in %2... OK || echo. [WARN] Install certificate %%a fieled!
+for %%a in (%certlist%) do copy /y "%ProgramData%\win-acme\%1\%%a" "%2\" >nul && echo. [INFO] Install %%a to Certificate Store in %2... OK || echo. [WARN] Install certificate %%a fieled!
 echo. [INFO] Restarting service...
 C:\Apache24\bin\httpd.exe -k restart
 echo. [INFO] Service restarted.
@@ -78,7 +78,7 @@ This script is called with parameters:
 
 For example:
 ```
-letsencrypt.exe --baseuri https://acme-v01.api.letsencrypt.org --plugin manual --manualhost www.domainname.com --webroot "C:\htdocs\www\mywebsiteroot" --validationmode http-01 --validation filesystem --script "installcert.cmd" --scriptparameters "httpsacme-v01.api.letsencrypt.org C:\cert www.domainname.com"
+wacs.exe --baseuri https://acme-v01.api.letsencrypt.org --target manual --host www.domainname.com --webroot "C:\htdocs\www\mywebsiteroot" --validationmode http-01 --validation filesystem --script "installcert.cmd" --scriptparameters "httpsacme-v01.api.letsencrypt.org C:\cert www.domainname.com"
 ```
 
 Also you must specify a new path to the folder with certificates in your `httpd-vhosts.conf`.
