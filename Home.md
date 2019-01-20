@@ -7,7 +7,7 @@ Get the [latest release](https://github.com/PKISharp/win-acme/releases), unzip t
 
 ## Advanced Usage
 
-If it doesn't work straight out of the box, you might need to run with some [[extra options|Advanced-Usage]] or change some [[settings|Application-Settings]].
+If it doesn't work straight out of the box, you might want to read up on the [[concept|Plugins]] behind the program, configure some [[extra options|Advanced-Usage]] or change some [[settings|Application-Settings]].
 
 For application specific usage have a look at the following pages:
 * [[Microsoft Exchange|Microsoft-Exchange]]
@@ -15,7 +15,7 @@ For application specific usage have a look at the following pages:
 
 ## Issues and workarounds
 
-Details on issues other users have found and solved, with workarounds where possible. We'll continue to update this section with info from the [repository issues page](https://github.com/PKISharp/win-acme/issues). [[Common issues|Issues-and-workarounds]].
+Details on issues other users have found and solved, with workarounds where possible. We'll continue to update this section with info from the [repository issues](https://github.com/PKISharp/win-acme/issues) and [[Common issues|Issues-and-workarounds]].
 
 ## Development
 
