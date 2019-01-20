@@ -1,4 +1,4 @@
-A target plugin is responsible for providing information about a (potential) certificate to the rest of the program. Its primary purpose is to determine which hostnames should be included, but can also provide extra information such as a filesystem path or SiteId.
+A target plugin is responsible for providing information about a (potential) certificate to the rest of the program. Its primary purpose is to determine which host names should be included in the SAN list, but can also provide extra information such as the preferred common name or bindings to exclude.
 
 The following target plugins are currently available.
 
