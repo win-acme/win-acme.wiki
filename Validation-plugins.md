@@ -22,6 +22,11 @@ Serve an answer file with specific content on a specific http url (port 80 only)
 - Optionally add web.config to the same path that fixes common configuration issues ([[details|web.config]]).
 - Unattended `[--validationmode http-01] --validation ftp --webroot ftps://x/ --username admin --password ******`
 
+### SFTP
+- Upload file to a SSH FTP server
+- Optionally add web.config to the same path that fixes common configuration issues ([[details|web.config]]).
+- Unattended `[--validationmode http-01] --validation sftp --webroot sftp://x/ --username admin --password ******`
+
 ### WebDav
 - Upload verification file to WebDav path
 - Optionally add web.config to the same path that fixes common configuration issues ([[details|web.config]]).
@@ -45,13 +50,6 @@ Add a specified TXT record to the hosts' DNS.
      1. Hostname that's being validated
      2. Name of the TXT record to delete
 - Unattended `--validationmode dns-01 --dnscreatescript C:\create-dns.bat --dnsdeletescript C:\delete-dns.bat --validation dnsscript`
-
-## TLS-SNI-01 validation
-**TLS-SNI-01 is deprecated due to security concerns and cannot be used anymore for new registrations and certificates.** It added a specific self-signed certificate binding (port 443 only). This required Windows 2012 or higher. 
-
-### IIS
-- Use IIS as endpoint
-- Unattended `--validation iis --validationmode tls-sni-01 [--validationsiteid x]`
 
 ## PROOFOFPOSSESSION-01 validation
 Provide direct cryptographic evidence that you have access to a previously signed private key. Unsupported as of yet.
