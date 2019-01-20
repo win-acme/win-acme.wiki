@@ -1,36 +1,31 @@
-A validation plugin is responsible for providing the ACME server with proof that you own the hostnames that you want to create a certificate for. The [ACME v1 protocol](https://tools.ietf.org/html/draft-ietf-acme-acme-08) has different challenge types, most of whom are supported by Let's Encrypt and LEWS.
+A validation plugin is responsible for providing the ACME server with proof that you own the hostnames that you want to create a certificate for. The [ACME v2 protocol](https://tools.ietf.org/html/draft-ietf-acme-acme-18) has different challenge types, most of whom are supported by Let's Encrypt and LEWS.
 
 ## HTTP-01 validation
 Serve an answer file with specific content on a specific http url (port 80 only). Plugins that implement this are listed in order of reliability.
 
-### Self-hosting (recommended)
+### Self-hosting (recommended, default)
 - Self-host verification files
-- Unattended `[--validationmode http-01] --validation selfhosting`
-
-### IIS
-- Create temporary application in IIS
-- Avoids all common configuration issues
-- Unattended `[--validationmode http-01] --validation iis [--validationsiteid x]`
+- Unattended `[--validation selfhosting]`
 
 ### File system
 - Save file on local (network) path
 - Optionally add web.config that fixes some common configuration issues ([[details|web.config]]).
-- Unattended `[--validationmode http-01] [--validation filesystem] [--validationsiteid x] [--webroot c:\httpdocs\]`
+- Unattended `--validation filesystem [--validationsiteid x] [--webroot c:\httpdocs\]`
 
 ### FTP(S)
 - Upload file to a (secure) FTP server
 - Optionally add web.config to the same path that fixes common configuration issues ([[details|web.config]]).
-- Unattended `[--validationmode http-01] --validation ftp --webroot ftps://x/ --username admin --password ******`
+- Unattended `--validation ftp --webroot ftps://x/ --username admin --password ******`
 
 ### SFTP
 - Upload file to a SSH FTP server
 - Optionally add web.config to the same path that fixes common configuration issues ([[details|web.config]]).
-- Unattended `[--validationmode http-01] --validation sftp --webroot sftp://x/ --username admin --password ******`
+- Unattended `--validation sftp --webroot sftp://x/ --username admin --password ******`
 
 ### WebDav
 - Upload verification file to WebDav path
 - Optionally add web.config to the same path that fixes common configuration issues ([[details|web.config]]).
-- Unattended `[--validationmode http-01] --validation webdav --webroot \\x --username user --password ******`
+- Unattended `--validation webdav --webroot \\x --username user --password ******`
 
 ## DNS-01 validation
 Add a specified TXT record to the hosts' DNS.
@@ -39,9 +34,11 @@ Add a specified TXT record to the hosts' DNS.
 
 ### acme-dns
 Use an [[acme-dns|https://github.com/joohoi/acme-dns]] server to handle the validation records. The plugin will ask you to choose an endpoint to use. For testing the `https://auth.acme-dns.io/` endpoint is useful, but it is a security concern. As the readme of that project clearly states: "You are encouraged to run your own acme-dns instance."
+- Unattended: not supported.
 
 ### Manual
 The client will show the record that is supposed to be created on screen and it will have to be created manually by whatever means necessary. Obviously not good for unattended operation but it might be a stop gap.
+- Unattended: not supported.
 
 ### Script
 Run external program/script to create and update records.
