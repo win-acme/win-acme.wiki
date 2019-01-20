@@ -20,16 +20,13 @@ You then need to give this Service Principal access to change DNS entries. In th
 * Select _LetsEncrypt_ (or whatever you called your Service Principal above)
 * Click _Save_
 
-## Setting up letsencrypt-win-simple
-* Run Let's Encrypt, and choose which site you want to secure.
+## Setting up win-acme
+* Run `wacs.exe`, and choose which site you want to secure.
 * At the section 'How you you like to validate this certificate' choose _Azure DNS_
 * For **Tenant ID**: in the Azure Portal: Azure Active Directory -> Properties -> Directory ID.
 * For **Client ID**: in the Azure Portal: Azure Active Directory -> App registrations -> LetsEncrypt (or whatever you called your Service Principal before), and find the Application ID.
 * For the **Secret**: enter the password you created before.
 * For the **DNS Subscription ID**: in the Azure Portal: DNS zones -> your.dns.zone.net -> Subscription ID
 * For the **DNS Resource Group Name**: the name of the Resource Group your DNS zone is in (you can find this in Azure Portal: DNS zones -> your.dns.zone.net -> Resource Group
-
-
-
 
 (most of this comes from https://docs.microsoft.com/en-us/azure/dns/dns-sdk)
