@@ -29,3 +29,4 @@
 * [[Upgrades|Upgrades]]
     * [[v1.9.5|Migration-to-v1.9.5]]
     * [[v1.9.9|Migration-to-v1.9.9]]
+    * [[v2.0.0|Migration-to-v2.0.0]]
