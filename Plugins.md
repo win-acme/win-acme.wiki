@@ -1,4 +1,4 @@
-Conceptually LEWS works by chaining together four plugins, which can be 'mixed and matched' to support many use cases.
+Conceptually WACS works by chaining together four plugins, which can be 'mixed and matched' to support many use cases.
 
 1. A [[target plugin|Target-Plugins]] provides information about (potential) certificates to create.
 2. A [[validation plugin|Validation-Plugins]] provides the ACME server with proof that you own the hostname(s).
