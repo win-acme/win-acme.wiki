@@ -12,7 +12,10 @@ Create or update website bindings in IIS
       - *.c.com
       - *.com
       - Default (emtpy) binding
-  - The first one will be created from scratch if none of the later options are available.
+  - If the certificate contains a wildcard domain, the order of preference will be:
+      - *.a.b.c.com
+      - x.a.b.c.com
+  - The first preferred option be created from scratch if none of the later options are available.
 - Unattended `--installation iis [--installationsiteid x] [-sslport x]`
 
 ## IIS FTP
@@ -23,7 +26,7 @@ Create or update FTP site certificate in IIS
 
 ## Manual (Script)
 Run external script, as described [[here|Install-Script]].
-- Unattended `--installation manual --script C:\script.bat [--scriptparameters x]`
+- Unattended `--installation script --script C:\script.bat [--scriptparameters x]`
 
 ## Multiple
 More than one plugin can run by choosing them in order of execution.
