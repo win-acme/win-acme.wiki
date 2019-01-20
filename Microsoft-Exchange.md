@@ -37,11 +37,11 @@ Assumptions made in this example
 
 ### Unattended, without Central SSL
 
-`letsencrypt.exe --plugin manual --manualhost mail.example.com,webmail.example.com,autodiscover.example.com --validation selfhosting --installation iis,manual --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1"`
+`wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --installation iis,manual --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1"`
 
 ### Unattended, with Central SSL
 
-`letsencrypt.exe --plugin manual --manualhost mail.example.com,webmail.example.com,autodiscover.example.com --validation selfhosting --centralsslstore C:\Central_SSL\ --installation iis,manual --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1 "mail.example.com" C:\Central_SSL\"`
+`wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --store centralssl --centralsslstore C:\Central_SSL\ --installation iis,manual --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1 "mail.example.com" C:\Central_SSL\"`
 
 ### Interactive
 
