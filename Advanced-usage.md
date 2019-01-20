@@ -4,7 +4,7 @@ There are always situations where things don't just work out of the box, so this
 
 ### Renewal storage
 
-The renewal is set up (default is 55 days) by adding a daily scheduled task that calls ```letsencrypt-win-simple --renew```. This checks for a file called `Renewals` in the `ConfigPath` (which is `%programdata%\win-acme\{BASEURI}` by default). The Renewals file contains all scheduled renewals in json format, with variables such as:
+The renewal is set up (default is 55 days) by adding a daily scheduled task that calls ```wacs.exe --renew --baseuri {baseuri}```. This checks for a file called `Renewals` in the `ConfigPath` (which is `%programdata%\win-acme\{BASEURI}` by default). The Renewals file contains all scheduled renewals in json format, with variables such as:
 
 - **Date** : renewal date after which the daily task will renew this certificate
 - **Binding** : details of sites included
