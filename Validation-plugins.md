@@ -33,15 +33,15 @@ Add a specified TXT record to the hosts' DNS.
 ###
 
 ### acme-dns
-Use an [[acme-dns|https://github.com/joohoi/acme-dns]] server to handle the validation records. The plugin will ask you to choose an endpoint to use. For testing the `https://auth.acme-dns.io/` endpoint is useful, but it is a security concern. As the readme of that project clearly states: "You are encouraged to run your own acme-dns instance."
+- Use an [[acme-dns|https://github.com/joohoi/acme-dns]] server to handle the validation records. The plugin will ask you to choose an endpoint to use. For testing the `https://auth.acme-dns.io/` endpoint is useful, but it is a security concern. As the readme of that project clearly states: "You are encouraged to run your own acme-dns instance."
 - Unattended: not supported.
 
 ### Manual
-The client will show the record that is supposed to be created on screen and it will have to be created manually by whatever means necessary. Obviously not good for unattended operation but it might be a stop gap.
+- The client will show the record that is supposed to be created on screen and it will have to be created manually by whatever means necessary. Obviously not good for unattended operation but it might be a stop gap.
 - Unattended: not supported.
 
 ### Script
-Run external program/script to create and update records.
+- Run external program/script to create and update records.
 - One create script should be provided that accepts four parameters.
      1. `create` (fixed value)
      2. Hostname that's being validated
@@ -54,15 +54,15 @@ Run external program/script to create and update records.
 - Unattended `--validationmode dns-01 --dnscreatescript C:\create-dns.bat --dnsdeletescript C:\delete-dns.bat --validation dnsscript`
 
 ### Azure
-Create the record in Azure. Since version 2.0 this plugin has been split off into a seperate download.
+- Create the record in Azure. Since version 2.0 this plugin has been split off into a seperate download.
 - Documented separately [[here|Azure-DNS-validation]].
 - Unattended `--validation azure --validationmode dns-01 --azuretenantid x --azureclientid x --azuresecret ****** --azuresubscriptionid x --azureresourcegroupname x`
 
 ## TLS-ALPN-01 validation
-Not supported as of yet.
+- Not supported as of yet.
 
 ## TLS-SNI-01 validation
-Not supported anymore due to security issues.
+- Not supported anymore due to security issues.
 
 ## PROOFOFPOSSESSION-01 validation
-Provide direct cryptographic evidence that you have access to a previously signed private key. Unsupported as of yet.
+- Provide direct cryptographic evidence that you have access to a previously signed private key. Unsupported as of yet.
