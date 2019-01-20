@@ -3,17 +3,12 @@
 Some of the applications' settings can be updated in the app's settings or configuration file. the file is in the application root and is called `settings.config`. If this file is not present it will be automatically created on first run, copied from `settings_default.config`. This allows you to xcopy new releases without worrying about overwriting your previously customized settings.
 
 ### `FileDateFormat` 
-Default: `'yyyy/M/d H:m:s tt'`
+Default: `'yyyy/M/d H:mm:ss'`
 
 A string that is used to format the date of the pfx file friendly name. [Documentation](https://msdn.microsoft.com/en-us/library/8kb3ddd4(v=vs.110).aspx) for possibilities is available from Microsoft.
 
-### `PFXPassword`
-Default: `''` (empty)
-
-The password to sign all PFX files with.
-
 ### `RSAKeyBits`
-Default: `2048`
+Default: `3072`
 
 The key size to sign the certificate with. Minimum is 1024.
 
@@ -35,14 +30,14 @@ Change the location where the program stores its (temporary) files. If not speci
 ### `CertificatePath`
 Default: `''` (empty)
 
-The path where certificates and request files are stored. If not specified or invalid, this defaults to the `ConfigurationPath`. All directories and subdirectories in the specified path are created unless they already exist. If you are using a [[Central SSL Store|Store-Plugins#centralssl]], this can **not** be set to the same path.
+The path where certificates and request files are stored. If not specified or invalid, this defaults to `(ConfigurationPath)\Certificates`. All directories and subdirectories in the specified path are created unless they already exist. If you are using a [[Central SSL Store|Store-Plugins#centralssl]], this can **not** be set to the same path.
 
 ### `RenewalDays`
 Default: `55`
 
 The number of days to renew a certificate after. Let's Encrypt certificates are currently for a max of 90 days so it is advised to not increase the days much. If you increase the days, please note that you will have less time to fix any issues if the certificate doesn't renew correctly.
 
-### `CertificateStore`
+### `DefaultCertificateStore`
 Default: `''` (empty)
 
 The certificate store to save the certificates in. If left empty, certificates will be installed either in the `WebHosting` store, or if that is not available, the `My` store (better known as `Personal`).
@@ -53,7 +48,7 @@ Default: `True`
 If set to `True`, it will cleanup the folder structure and files it creates under the site for authorization.
 
 ### `PrivateKeyExportable`
-Default: `True`
+Default: `False`
 
 If set to `True`, it will be possible to export the generated certificates from the certificate store, for example to move them to another server.
 
@@ -86,4 +81,31 @@ Configures time after which the scheduled task will be terminated if it hangs fo
 Default: `00:00:00`
 
 Configures random time to wait for starting the scheduled task.
+
+### `EncryptConfig`
+Default: `True`
+
+Uses Microsoft Data Protection API to encrypt sensitive parts of the configuration, e.g. passwords. This may be disabled to share the configuration across a cluster of machines.
+
+### `SavePrivateKeyPem`
+Default: `False`
+
+This option can be enabled to save the private key for the certificates as a `.pem` file in the `CertificatePath`. Useful for Apache users but a security risk, so disabled by default.
+
+### `DefaultBaseUri`
+Default: `https://acme-v02.api.letsencrypt.org/`
+
+Default ACMEv2 endpoint to use when none is specified with the command line.
+
+### `DefaultBaseUriTest`
+Default: `https://acme-staging-v02.api.letsencrypt.org/`
+
+Default ACMEv2 endpoint to use when none is specified with the command line and the `--test` switch is activated.
+
+### `DefaultBaseUriImport`
+Default: `https://acme-v01.api.letsencrypt.org/`
+
+Default ACMEv1 endpoint to import renewal settings from.
+
+
 
