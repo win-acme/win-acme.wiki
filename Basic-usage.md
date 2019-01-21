@@ -20,8 +20,9 @@
 2. Choose a [[target plugin|Target-Plugins]] that will be used to determine for which domain(s) the certificate should be issued. This can for example be based on all the bindings for an IIS site, or manual input.
 3. A registration with the ACME server is created, if it doesn't already exist.
 4. The program talks the ACME server to validate your ownership of the domain(s) that you which to issue for. In simple mode we rely on `http-01` validation, which means that the ACME server requests a file like `http://www.example.com/.well-known/acme-challenge/[random]` and your server will be expected to respond with another random string. This program runs its own internal http listener on port 80 to answer those challenge requests. Getting validation right is often the most tricky part of getting a Let's Encrypt certificate. If there are problems please check out some [[common issues|Validation-issues]] or use the advanced mode to try another validation method.
-5. Upon validating the domains, the certificate is requested and saved to a (Central) Certificate Store using a [[store plugin|Store-Plugins]]. If you're not sure what to do with this information, the defaults should be fine.
-5. The program tries to update or create bindings in IIS using the new certificate.
+5. After validating the domains, a certificate request is prepared by a [[CSR plugin|CSR-Plugins]].
+6. The certificate request is submitted to the ACME server and the signed response saved to a (Central) Certificate Store using a [[store plugin|Store-Plugins]]. If you're not sure what to do with this information, the defaults should be fine.
+7. The program tries to update or create bindings in IIS using the new certificate.
 
 ### Interactive (advanced)
 
@@ -31,8 +32,9 @@
 4. Choose one or more [[installation plugins|Installation-Plugins]] that will be after the certificate has been requested.
 5. A registration with the ACME server is created, if it doesn't already exist.
 6. The program talks the ACME server to validate your ownership of the domain(s) that you which to issue for.
-7. Upon validating the domains, the certificate is requested and saved to a (Central) Certificate Store using a [[store plugin|Store-Plugins]].
-8. The program runs the requested installation steps.
+7. After validating the domains, a certificate request is prepared by a [[CSR plugin|CSR-Plugins]].
+8. The certificate request is submitted to the ACME server and the signed response saved to a (Central) Certificate Store using a [[store plugin|Store-Plugins]].
+9. The program runs the requested installation steps.
 
 ### Unattended
 
