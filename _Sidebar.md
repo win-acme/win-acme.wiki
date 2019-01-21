@@ -9,6 +9,7 @@
         * [[About SAN certificates|Create-a-SAN-certificate]]
     * [[Validation|Validation-Plugins]]
         * [[Azure DNS Validation|Azure-DNS-validation]]
+    * [[CSR|CSR-Plugins]]
     * [[Storage|Store-Plugins]]
     * [[Installation|Installation-Plugins]]
 * [[Advanced usage|Advanced-Usage]]
