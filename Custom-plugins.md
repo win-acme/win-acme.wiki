@@ -3,7 +3,7 @@
 ## General architecture
 A plugin generally exists of at least three classes
 - The plugin itself that executes the logic to its job, usually implementing a specific interface
-- The options class (inheriting from `PluginOptions`) that holds all the information required to execute the plugin in the context of a specific renewal
+- The options class (inheriting from `PluginOptions`) that holds all the information required to execute the plugin in the context of a specific renewal. It should be decorated with [Plugin("{GUID}")] as a unique identifier.
 - The options factory class (implementing `IPluginOptionsFactory`) that gathers the options from the command line and/or from interaction with the user
 
 Often two more classes are added
@@ -23,6 +23,13 @@ Purpose: validate a single identifier included in the target. Starting points to
 - `VPlugin`: `Validation<VOptions, Http01ChallengeValidationDetails>`
 - `VOptions`: `ValidationPluginOptions<VPlugin>`
 - `VOptionsFactory`: `ValidationPluginOptionsFactory<VPlugin, VOptions>`
+
+## CSR
+Purpose: generate CSR.
+
+- `CPlugin`: `CsrPlugin<CPlugin, COptions>`
+- `COptions`: `CsrPluginOptions<CPlugin>`
+- `COptionsFactory`: `CsrPluginOptionsFactory<CPlugin, COptions>`
 
 ## Store
 Purpose: place the requested certificate somewhere it can be used by applications.
