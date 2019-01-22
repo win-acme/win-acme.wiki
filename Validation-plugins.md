@@ -53,6 +53,8 @@ Add a specified TXT record to the hosts' DNS.
      3. Name of the TXT record to delete
 - Unattended `--validationmode dns-01 --dnscreatescript C:\create-dns.bat --dnsdeletescript C:\delete-dns.bat --validation dnsscript`
 
+A lot of good example scripts are available from the [POSH-ACME](https://github.com/rmbolger/Posh-ACME/tree/master/Posh-ACME/DnsPlugins) project.
+
 ### Azure
 - Create the record in Azure. Since version 2.0 this plugin has been split off into a seperate download.
 - Documented separately [[here|Azure-DNS-validation]].
