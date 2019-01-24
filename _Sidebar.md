@@ -1,6 +1,6 @@
 [Wiki Home](https://github.com/PKISharp/win-acme/wiki)
 * [[Basic usage|Basic-Usage]]
-    * [[Command line arguments|Command-Line-Arguments]]
+    * [[Command line|Command-Line]]
     * [[Command line examples|How-to-Run]]
     * [[IIS 7.5 and Lower|IIS-7.5-and-Lower]]
     * [[Apache 2.4|Apache-2.4-Basic-usage]]
