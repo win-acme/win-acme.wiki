@@ -76,6 +76,9 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
      Specify which validation mode to use. HTTP-01 is the
      default.
 
+   --csr
+     Specify which csr plugin to use. RSA is the default.
+
    --store
      Specify which store plugin to use. CertificateStore is the
      default.
@@ -105,6 +108,14 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
 
    --emailaddress
      Email address to use by ACME for renewal fail notices.
+
+```
+# CSR
+
+## Common
+```
+   --ocsp-must-staple
+     Enable OCSP Must Staple extension on certificate.
 
 ```
 # Installation
@@ -147,8 +158,8 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
 ```
 # Store
 
-## CCS plugin
-``` [--store centralsslstore] ```
+## Central Certificate Store plugin
+``` [--store centralssl] ```
 ```
    --centralsslstore
      When using this setting, certificate files are stored to
@@ -158,7 +169,7 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
      Password to set for .pfx files exported to the IIS CSS.
 
 ```
-## CertificateStore
+## Certificate Store plugin
 ``` [--store certificatestore] ``` (default)
 ```
    --certificatestore
@@ -238,7 +249,7 @@ NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is o
 
 ```
 ## SelfHosting plugin
-``` [--validationmode http-01 --validation selfhosting] ``` (default)
+``` [--validation selfhosting] ``` (default)
 ```
    --validationport
      Port to use for listening to validation requests. Note
