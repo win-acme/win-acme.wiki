@@ -38,7 +38,7 @@
 
 ### Unattended
 
-Everything that can be done interactively, can also be done unattended by settings the right [[command line arguments|Command-Line-Arguments]].
+Everything that can be done interactively, can also be done unattended by settings the right [[command line arguments|Command-Line]].
 
 ### Renewal
 
