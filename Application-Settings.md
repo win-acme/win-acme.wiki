@@ -107,5 +107,44 @@ Default: `https://acme-v01.api.letsencrypt.org/`
 
 Default ACMEv1 endpoint to import renewal settings from.
 
+### `SmtpServer`
+Default: `''` (empty)
+
+SMTP server to use for sending email notifications. Required to receive renewal failure notifications.
+
+### `SmtpPort`
+Default: `25`
+
+SMTP server port number.
+
+### `SmtpUser`
+Default: `''` (empty)
+
+User name for the SMTP server, in case of authenticated SMTP.
+
+### `SmtpPassword`
+Default: `''` (empty)
+
+Password for the SMTP server, in case of authenticated SMTP.
+
+### `SmtpSecure`
+Default: `False` (empty)
+
+Change to `True` to enable SMTPS.
+
+### `SmtpSenderName`
+Default: ``
+
+Display name to use as the sender of notification emails. Defaults to the `ClientName` setting when empty.
+
+### `SmtpSenderAddress`
+Default: `''` (empty)
+
+Email address to use as the sender of notification emails. Required to receive renewal failure notifications.
+
+### `SmtpReceiverAddress`
+Default: `''` (empty)
+
+Email address to receive notification emails. Required to receive renewal failure notifications.
 
 
