@@ -1,5 +1,5 @@
 # Overview
-There are some [example scripts](https://github.com/PKISharp/win-acme/tree/master/letsencrypt-win-simple/Scripts) bundled with releases (starting with 1.9.7.2) to provide some simple install scripts and also to show the proof-of-concept of using install scripts.
+There are some [example scripts](https://github.com/PKISharp/win-acme/tree/master/dist/Scripts) bundled with releases (starting with 1.9.7.2) to provide some simple install scripts and also to show the proof-of-concept of using install scripts.
 
 # Usage
 
