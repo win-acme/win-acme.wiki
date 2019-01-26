@@ -7,7 +7,7 @@ You can run an install script directly from the client after the certificate is 
 You just need to append 1 or 2 arguments to the client when you run it in unattended mode.
 
 ```
-  --installation manual   Trigger script installer plugin 
+  --installation script   Trigger script installer plugin 
 
   --script                Full path to the script for installation
 
@@ -25,13 +25,13 @@ You just need to append 1 or 2 arguments to the client when you run it in unatte
 Let's put it all together now
 
 ```
-letsencrypt.exe --manualhost domain.com --webroot C:\sites\domain.com\ --script C:\scripts\certinstall.bat --scriptparameters "{0} {2}"
+wacs.exe --manualhost domain.com --webroot C:\sites\domain.com\ --script C:\scripts\certinstall.bat --scriptparameters "{0} {2}"
 ```
 
 The parameters passed to your script would look like this
 
 ```
-domain.com C:\Users\leuser\AppData\Roaming\letsencrypt-win-simple\httpsacme-v01.api.letsencrypt.org\domain.com-all.pfx
+example.com C:\Users\leuser\AppData\Roaming\win-acme\acme-v02.api.letsencrypt.org\example.com-all.pfx
 ```
 
 If you need to put double quotes around your parameters you just have to escape them `"{0} \"{2}\""`
@@ -45,11 +45,11 @@ If you want to add in your own parameters into it you can
 ### Available Script Parameters
 
 ```
-{0} - Name of the renewal
+{0} - Common name
 {1} - The .pfx password as specified in the settings.config file
 {2} - Full path of the .pfx file
-{3} - Certificate Store name (specified in settings.config or command line during creation)
+{3} - Certificate Store name (when using other plugin the value will be `[None]`)
 {4} - FriendlyName of the generated certificate
 {5} - Thumbprint of the generated certificate
-{6} - Central SSL Store path (specified on command line during creation)
+{6} - Path to .pfx file in the `CertificatePath`
 ```
