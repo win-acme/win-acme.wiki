@@ -3,7 +3,7 @@
 There are three main use cases, interactive, unattended and scheduled.
 
 ## Interactive 
-Interactive mode can be launched by just starting the .exe and following the instructions on the screen. There are some [[Command Line Arguments|Command-Line-Arguments]] which might be helpful for your purposes, such as `--centralsslstore`, `--hidehttps` and `--warmup`.
+Interactive mode can be launched by just starting the .exe and following the instructions on the screen. There are some [[Command Line Arguments|Command-Line]] which might be helpful for your purposes, such as `--centralsslstore` and `--hidehttps`.
 
 ## Unattended
 The other main way is to use unattended mode, which is triggered by the `--target` switch. Target refers to the target generator plugin, of which the most common ones are as follows.
