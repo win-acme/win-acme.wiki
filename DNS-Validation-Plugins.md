@@ -36,4 +36,4 @@ These plugins are offered as separate downloads, which have to be unpacked into 
 
 ### Dreamhost
 - Update record for [Dreamhost](https://www.dreamhost.com/)
-- Unattended `--validation dreamhost --validationmode dns-01 --apikey xxx
+- Unattended `--validation dreamhost --validationmode dns-01 --apikey xxx`
