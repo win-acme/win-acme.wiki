@@ -18,7 +18,7 @@
     * [[Installation|Installation-Plugins]]
 * [[Issues and workarounds|Issues-and-workarounds]]
     * [[Validation issues|Validation-issues]]
-    * [[IIS 7.5 and Lower|IIS-7.5-and-lower]]
+    * [[IIS 7.5 and lower|IIS-7.5-and-lower]]
     * [[Apache 2.4|Apache-2.4-Basic-usage]]
     * [[Microsoft Exchange|Microsoft-Exchange]]
     * [[Microsoft RDS|Microsoft-Remote-Desktop-Server]]
