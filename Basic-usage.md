@@ -1,7 +1,7 @@
 ## Support
 
 - Windows 2008 R2 or higher (though Windows 2008 has been reported to work)
-- .NET Framework 4.7.2 or higher
+- .NET Framework 4.7.2 or higher (note for [Exchange](https://docs.microsoft.com/en-us/exchange/plan-and-deploy/supportability-matrix?view=exchserver-2019) admins)
 - IIS is not required, but it works best with IIS 8.0+. See [[IIS 7.5 and lower|IIS-7.5-and-Lower]] for more details.
 
 ## Installation
