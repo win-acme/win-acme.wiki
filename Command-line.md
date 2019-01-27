@@ -1,13 +1,10 @@
 ## Overview
-Here are all of the command line arguments the program accepts.
+Here are all of the command line arguments the program accepts. To see some use cases, head to the [[examples|How-to-Run]] 
 
-To see some use cases, head to [[How to Run|How-to-Run]]
-
-To see how to use a custom install script see [[here|Install-Script]].
-
-NOTE: Arguments are saved for each site so the same arguments apply when renewed. If you don't want an argument to apply to multiple sites, then run the program multiple times.
-
-NOTE: Arguments document as such: `--foo [--bar baz|qux]` mean that `--foo` is only applicable when `--bar` is set to `baz` or `qux`.
+Notes
+- The arguments are saved for each renewal so the same arguments apply when they are renewed at a later stage. If you don't want an argument to apply to multiple sites, run the program multiple times.
+- Some parameters such as a `--renew` only do their own thing. A common misconception is that renewal parameters can be changed during a renewal. If you want to make changes to your renewal, e.g. the way your certificate is validated or installed, then you have to do that before renewing. 
+- Arguments documented as such: `--foo [--bar baz|qux]` mean that `--foo` is only applicable when `--bar` is set to `baz` or `qux`.
 
 ## Main
 ```
