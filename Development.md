@@ -5,8 +5,7 @@ Whether you just need to make some modifications for your own environment, or if
 ## Pages
 
 * [[Application logging|Application-Logging]]
-* [[How to compile from source code|How-to-Compile-From-Source-Code]]
-* [[Custom plugins|Custom-plugins]]
-* [[Running locally|Running-Locally]]
+* [[How to build|How-to-Compile-From-Source-Code]]
+* [[Plugin architecture|Custom-plugins]]
 
 
