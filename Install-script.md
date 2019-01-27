@@ -20,7 +20,7 @@ You just need to append 1 or 2 arguments to the client when you run it in unatte
 --script C:\Scripts\Install_LetsEncrypt.bat
 ```
 
-`--scriptparameters ` accepts a string to format the available parameters. If you don't specify it, no parameters are sent to your script. The string would look like this `"{0} {2}"` if you wanted the first parameter and the third (it's zero based).
+`--scriptparameters` accepts a string to format the available parameters. If you don't specify it, no parameters are sent to your script. The string would look like this `"{0} {2}"` if you wanted the first parameter and the third (it's zero based).
 
 Let's put it all together now
 
