@@ -1,8 +1,6 @@
-# How to generate a certificate for Exchange 2016, 2013 & 2010
-
 ## Namespace planning
 
-In Exchange 2016, 2013 and 2010 the suggested namespaces you’ll need to worry about for a basic cert for OWA and Outlook would be:
+In Exchange the suggested namespaces you’ll need to worry about for a basic cert for OWA and Outlook would be:
 
 - autodiscover.domain.com  
 - mail.domain.com  
@@ -15,14 +13,7 @@ For a lab environment, setting your URLs so that all of them point to mail.domai
 
 For a more detailed tutorial on this, Gareth does a great job with this [article](https://supertekboy.com/2015/09/22/install-exchange-2016-in-your-lab-part-5/). Anyway, if you’ve followed my advice, you only need a certificate for mail.domain.com and autodiscover.domain.com. If you’re planning something else, please use the above to make sure those other domains are added as SANs when you create your certificate request. Especially if you’re planning to have regional URLs in the bound model described by Ross Smith IV.
 
-## Limitations
-
-Let's Encrypt also has some limits on certificates, you can only generate 20 certificates for a given domain per 7 days. A SAN certificate counts as 1 certificate even if you have 100 subdomains of domain.com on it. You may run into this limit if you have issues with generating and installing your certificate.
-
-If your exchange environment isn't live yet, or if you can take an outage, you should run the client with the `--test` argument in addition to the others. That won't count against your limits, but it doesn't generate a trusted certificate. So you will get certificate warnings.
-
 ## Running the client
-
 Choose the domains that you want to generate the certificate for. Note that these have to be FQDNs. That means no internal server names or domain suffixes. You can specify a maximum of 100 domains in a certificate.
 
 Assumptions made in this example
@@ -74,6 +65,8 @@ Assumptions made in this example
 To make sure all is working properly, I’d encourage you to use the [Microsoft's Remote Connectivity Analyzer](https://testconnectivity.microsoft.com/). The Autodiscover and ActiveSync Autodiscover tests are really useful for testing this out. With Outlook 2016 requiring the use of [Autodiscover to connect to Exchange](http://blogs.technet.com/b/exchange/archive/2015/11/19/outlook-2016-what-exchange-admins-need-to-know.aspx), verifying that this works properly is an important step is making sure your environment is setup correctly.
 
 ## References
-Assign Certificates to exchange services: https://technet.microsoft.com/en-us/library/dd351257%28v=exchg.160%29.aspx
-Import Certificates into exchange: https://technet.microsoft.com/en-us/library/bb124424(v=exchg.160).aspx
-Add MIME Type: https://support.microsoft.com/en-us/kb/326965
+[Assign certificates to Exchange services](https://technet.microsoft.com/en-us/library/dd351257%28v=exchg.160%29.aspx)
+
+[Import certificates into Exchange](https://technet.microsoft.com/en-us/library/bb124424(v=exchg.160).aspx)
+
+[Add MIME Type](https://support.microsoft.com/en-us/kb/326965) 
