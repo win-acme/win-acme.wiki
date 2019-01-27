@@ -5,7 +5,7 @@
 * [[Advanced usage|Advanced-Usage]]
     * [[settings.config|Application-Settings]]
     * [[Install script|Install-Script]]
-    * * [[Example scripts|Example-Scripts]]
+      * [[Example scripts|Example-Scripts]]
     * [[Load balancing|Load-balancing]]
 * [[Underlying concepts|Plugins]]
     * [[Target selection|Target-Plugins]]
