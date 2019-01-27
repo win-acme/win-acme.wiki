@@ -49,3 +49,7 @@ Your website might use IP Address and Domain Restrictions to provide extra secur
 #### URL Rewrite 
 If you are using [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) the validation request might get caught up in that, so you have to make exceptions for the `/.well-known/acme-challenge/` path.
 
+## DNS-01 validation issues
+
+#### Name server synchronisation
+Let's Encrypt may query all of your name servers, so you they will have to be in sync before submitting the challenge. When building a custom script, make sure it pauses long enough for that to happen.
