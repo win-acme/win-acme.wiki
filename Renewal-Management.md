@@ -11,7 +11,7 @@ The renewal files consist of three parts:
 - History, e.g. a record of each successful and failed attempt to get a certificate for this renewal.
 
 ## Creating
-- Creating a renewal can be done interactively from the main menu. The option `N` uses the easiest defaults for IIS users and the option `M` offers advanced options, for example for Apache, Exchange, wild card certificates, etc. 
+- Creating a renewal can be done interactively from the main menu. The option `N` uses the easiest defaults for IIS users and the option `M` offers advanced options, for example for Apache, Exchange, wildcard certificates, etc. 
 - Any certificate that can be created from the main menu, can also be created from the [[command line|Command-line]]. The command line even offers some options that the menu does not, check out the documentation about [[plugins|Plugins]] to read all about it.
 - It's also possible to add .json files to the folder yourself, either manually or using some clever tooling or scripting, to create a light-weight integration between your own management tools and win-acme.
 
