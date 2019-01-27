@@ -1,6 +1,6 @@
-# How to generate a SAN Certificate for Exchange 2016, 2013 & 2010
+# How to generate a certificate for Exchange 2016, 2013 & 2010
 
-## Namespace Planning
+## Namespace planning
 
 In Exchange 2016, 2013 and 2010 the suggested namespaces you’ll need to worry about for a basic cert for OWA and Outlook would be:
 
@@ -13,8 +13,7 @@ There are a number of articles out there these days that talk about this. I’m 
 
 For a lab environment, setting your URLs so that all of them point to mail.domain.com with the additional autodiscover.domain.com names will make your life much easier. Just having only two SANs will make your certificate requests and DNS settings less complex.
 
-For a more detailed tutorial on this, Gareth does a great job with this [article](https://supertekboy.com/2015/09/22/install-exchange-2016-in-your-lab-part-5/).
-Anyway, if you’ve followed my advice, you only need a certificate for mail.domain.com and autodiscover.domain.com. If you’re planning something else, please use the above to make sure those other domains are added as SANs when you create your certificate request. Especially if you’re planning to have regional URLs in the bound model described by Ross Smith IV.
+For a more detailed tutorial on this, Gareth does a great job with this [article](https://supertekboy.com/2015/09/22/install-exchange-2016-in-your-lab-part-5/). Anyway, if you’ve followed my advice, you only need a certificate for mail.domain.com and autodiscover.domain.com. If you’re planning something else, please use the above to make sure those other domains are added as SANs when you create your certificate request. Especially if you’re planning to have regional URLs in the bound model described by Ross Smith IV.
 
 ## Limitations
 
@@ -22,29 +21,42 @@ Let's Encrypt also has some limits on certificates, you can only generate 20 cer
 
 If your exchange environment isn't live yet, or if you can take an outage, you should run the client with the `--test` argument in addition to the others. That won't count against your limits, but it doesn't generate a trusted certificate. So you will get certificate warnings.
 
-## Running the Client
+## Running the client
 
-Choose the domains that you want to generate the certificate for. Note that these have to be FQDNs, accessible through the public DNS system on port 80. That means no internal server names or domain suffixes. You can specify a maximum of 100 domains in a certificate.
+Choose the domains that you want to generate the certificate for. Note that these have to be FQDNs. That means no internal server names or domain suffixes. You can specify a maximum of 100 domains in a certificate.
 
 Assumptions made in this example
 - We want to generate the certificate for three domains
    - mail.example.com
    - webmail.example.com
    - autodiscover.example.com
-- mail.example.com will be the primary domain, hence we put it first
+- mail.example.com will be the common name, hence we put it first
 - OWA is running in the Default Web Site of IIS with SiteId 1.
 - We want to enable the certificate for SMTP and IMAP
 
 ### Unattended, without Central SSL
 
-`wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --installation iis,manual --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1"`
+`wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --certificatestore My --installation iis,manual --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1"`
 
 ### Unattended, with Central SSL
 
-`wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --store centralssl --centralsslstore C:\Central_SSL\ --installation iis,manual --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1 "mail.example.com" C:\Central_SSL\"`
+`wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --store centralssl --centralsslstore C:\Central_SSL\ --installation iis,script --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1 "mail.example.com" {6}"`
 
 ### Interactive
 
+#### Without Central Certificate Store
+- Set DefaultCertificateStore in settings.config to `My`, i.e. the full section should read
+
+```
+<setting name="DefaultCertificateStore" serializeAs="String">
+  <value>My</value>
+</setting>
+```
+
+#### With Central Certificate Store
+- Start the program with parameters `--store centralssl --centralsslstore C:\Central_SSL\`
+
+#### Common steps
 - Create certificate with advanced options
 - Manually input host names
 - [http-01] Self-host verification files
