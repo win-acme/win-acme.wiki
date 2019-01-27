@@ -1,6 +1,6 @@
 ## Overview
 
-The program sets up one scheduled task on the server to run daily at 9am.
+The program sets up one scheduled task on the server to run daily at 9:00 in the morning, running under the `SYSTEM` account.
 
 The action on the task is `wacs.exe --renew --baseuri "https://acme-v02.api.letsencrypt.org/"`
 
