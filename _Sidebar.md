@@ -11,6 +11,8 @@
 * [[Underlying concepts|Plugins]]
     * [[Target selection|Target-Plugins]]
     * [[Validation|Validation-Plugins]]
+      * [[HTTP|HTTP-Validation-Plugins]]
+      * [[DNS|DNS-Validation-Plugins]]
     * [[CSR|CSR-Plugins]]
     * [[Storage|Store-Plugins]]
     * [[Installation|Installation-Plugins]]
