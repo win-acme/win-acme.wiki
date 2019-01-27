@@ -25,7 +25,7 @@ You just need to append 1 or 2 arguments to the client when you run it in unatte
 Let's put it all together now
 
 ```
-wacs.exe --manualhost domain.com --webroot C:\sites\domain.com\ --script C:\scripts\certinstall.bat --scriptparameters "{0} {2}"
+wacs.exe --host domain.com --webroot C:\sites\domain.com\ --script C:\scripts\certinstall.bat --scriptparameters "{0} {2}"
 ```
 
 The parameters passed to your script would look like this
