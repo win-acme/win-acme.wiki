@@ -21,7 +21,7 @@
     * [[IIS 7.5 and Lower|IIS-7.5-and-lower]]
     * [[Apache 2.4|Apache-2.4-Basic-usage]]
     * [[Microsoft Exchange|Microsoft-Exchange]]
-    * [[Microsoft Remote Desktop Server|Microsoft-Remote-Desktop-Server]]
+    * [[Microsoft RDS|Microsoft-Remote-Desktop-Server]]
 * [[Development|Development]]
     * [[Enhancement voting|Enhancement-Voting]]
     * [[Application logging|Application-Logging]]
