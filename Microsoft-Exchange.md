@@ -34,11 +34,13 @@ Assumptions made in this example
 - OWA is running in the Default Web Site of IIS with SiteId 1.
 - We want to enable the certificate for SMTP and IMAP
 
-### Unattended, without Central SSL
+### Unattended
+
+#### Without Central Certificate Store
 
 `wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --certificatestore My --installation iis,manual --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1"`
 
-### Unattended, with Central SSL
+#### With Central Certificate Store
 
 `wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --store centralssl --centralsslstore C:\Central_SSL\ --installation iis,script --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1 "mail.example.com" {6}"`
 
