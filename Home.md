@@ -3,7 +3,7 @@ A simple ACME client for Windows - for use with Let's Encrypt.
 
 ## Basic usage
 
-Get the [latest release](https://github.com/PKISharp/win-acme/releases), unzip to a permanent location and run it from the command line. [[More...|Basic-Usage]]
+Get the latest `win-acme-v2.x.x.x.zip` from the [releases](https://github.com/PKISharp/win-acme/releases) page, unpack it to a location on your hard disk and run `wacs.exe`. [[More...|Basic-Usage]]
 
 ## Advanced Usage
 
