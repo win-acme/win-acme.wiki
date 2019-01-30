@@ -4,7 +4,7 @@ You can run an install script directly from the client after the certificate is 
 
 ### How to Use
 
-You just need to append 1 or 2 arguments to the client when you run it in unattended mode.
+You just need to append 2 or 3 arguments to the client when you run it in unattended mode.
 
 ```
   --installation script   Trigger script installer plugin 
@@ -45,11 +45,12 @@ If you want to add in your own parameters into it you can
 ### Available Script Parameters
 
 ```
-{0} - Common name
-{1} - The .pfx password as specified in the settings.config file
+{0} - Common name (primary domain name)
+{1} - The .pfx password (generated randomly for each renewal)
 {2} - Full path of the .pfx file
-{3} - Certificate Store name (when using other plugin the value will be `[None]`)
-{4} - FriendlyName of the generated certificate
+{3} - Certificate Store name (may be `[None]`)
+{4} - Friendly name of the generated certificate
 {5} - Thumbprint of the generated certificate
-{6} - Path to .pfx file in the `CertificatePath`
+{6} - Certificate Path
+{7} - Id of the renewal
 ```
