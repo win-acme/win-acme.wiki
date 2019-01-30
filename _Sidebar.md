@@ -12,7 +12,7 @@
       * [[HTTP|HTTP-Validation-Plugins]]
       * [[DNS|DNS-Validation-Plugins]]
     * [[CSR|CSR-Plugins]]
-    * [[Storage|Store-Plugins]]
+    * [[Store|Store-Plugins]]
     * [[Installation|Installation-Plugins]]
       * [[Install scripts|Install-Script]]
       * [[Example scripts|Example-Scripts]]
