@@ -1,5 +1,6 @@
 [Wiki Home](https://github.com/PKISharp/win-acme/wiki)
 * [[Basic usage|Basic-Usage]]
+    * [[Scheduled task|Task-Scheduler]]
     * [[Command line|Command-Line]]
     * [[Command line examples|How-to-Run]]
     * [[Managing renewals|Renewal-Management]]
