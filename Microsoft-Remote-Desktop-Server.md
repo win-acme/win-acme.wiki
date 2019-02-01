@@ -6,4 +6,4 @@ Assuming you've a simple all in one Remote Desktop Server setup you've to import
 
 ### Unattended, without Central SSL (Tested on Windows Server 2008 R2)
 
-`letsencrypt.exe --plugin iissite --siteid 1  --installation iis,manual --script "Scripts\PSRDSCerts.bat" --scriptparameters "{5}"`
+`wacs.exe --target iissite --siteid 1  --installation iis,script --script "Scripts\PSRDSCerts.bat" --scriptparameters "{5}"`
