@@ -24,25 +24,19 @@ You just need to append 2 or 3 arguments to the client when you run it in unatte
 
 Let's put it all together now
 
-```
-wacs.exe --host domain.com --webroot C:\sites\domain.com\ --installation script --script C:\scripts\certinstall.bat --scriptparameters "{0} {2}"
-```
+`wacs.exe --host domain.com --webroot C:\sites\domain.com\ --installation script --script C:\scripts\certinstall.bat --scriptparameters "{0} {2}"`
 
 The parameters passed to your script would look like this
 
-```
-example.com C:\Users\leuser\AppData\Roaming\win-acme\acme-v02.api.letsencrypt.org\example.com-all.pfx
-```
+`example.com C:\Users\leuser\AppData\Roaming\win-acme\acme-v02.api.letsencrypt.org\example.com-all.pfx`
 
 If you need to put double quotes around your parameters you just have to escape them `"{0} \"{2}\""`
 
 If you want to add in your own parameters into it you can
 
-```
-"myparam1 {0} myparam2 myparam3 {1} myparam4:{2}"
-```
+`"myparam1 {0} myparam2 myparam3 {1} myparam4:{2}"`
 
-### Available Script Parameters
+### Available script parameters
 
 ```
 {0} - Common name (primary domain name)
