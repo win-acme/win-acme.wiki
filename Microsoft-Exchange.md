@@ -33,18 +33,21 @@ Assumptions made in this example
 
 #### With Central Certificate Store
 
-`wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --store centralssl --centralsslstore C:\Central_SSL\ --installation iis,script --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1 "mail.example.com" {6}"`
+`wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --store centralssl --centralsslstore "C:\Central SSL" --installation iis,script --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1 {7} \"{6}\" {1} \"{4}\""`
 
 ### Interactive
 
 #### Without Central Certificate Store
-- Set DefaultCertificateStore in settings.config to `My`, i.e. the full section should read
 
-```
-<setting name="DefaultCertificateStore" serializeAs="String">
-  <value>My</value>
-</setting>
-```
+- Make sure that the certificate that you create will go to the "My" store. That can be accomplished in two ways
+  - Start the program with parameter `--certificatestore My` or
+  - Set DefaultCertificateStore in settings.config to `My`, i.e. the full section should read
+
+   ```
+   <setting name="DefaultCertificateStore" serializeAs="String">
+     <value>My</value>
+   </setting>
+   ```
 
 #### With Central Certificate Store
 - Start the program with parameters `--store centralssl --centralsslstore C:\Central_SSL\`
