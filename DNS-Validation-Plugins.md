@@ -21,6 +21,7 @@ Add a specified TXT record to the hosts' DNS.
      1. `delete` (fixed value)
      2. Hostname that's being validated
      3. Name of the TXT record to delete
+     4. Content of the TXT record to create
 - Unattended `--validationmode dns-01 --dnscreatescript C:\create-dns.bat --dnsdeletescript C:\delete-dns.bat --validation dnsscript`
 
 A lot of good example scripts are available from the [POSH-ACME](https://github.com/rmbolger/Posh-ACME/tree/master/Posh-ACME/DnsPlugins) project.
