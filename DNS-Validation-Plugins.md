@@ -28,7 +28,9 @@ A lot of good example scripts are available from the [POSH-ACME](https://github.
 
 # Bundled plugins
 
-These plugins are offered as separate downloads, which have to be unpacked into the main program folder to able to use these.
+These plugins are offered as separate downloads, which have to be unpacked into the main program folder to able to use these. Note that after unpacking you will have to unblock them to be able to use them. You can do that from the Windows File Explorer by using the right mouse button and then checking the "Unblock" box on the General tab.
+
+![image](https://user-images.githubusercontent.com/11052380/52658411-3c9b7200-2efb-11e9-8e1b-8421295336fe.png)
 
 ### Azure
 - Create the record in Azure.
