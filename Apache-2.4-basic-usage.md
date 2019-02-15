@@ -1,11 +1,12 @@
-# To create a certificate using win-acme for Apache servers, follow these steps:
+#### To create a certificate using win-acme for Apache servers, follow these steps:
 
-### 1. Run administrator prompt (start, search cmd, right click > run as administrator)
-### 2. Browse to your win-acme directory and type the following:
+- Edit `settings.config` in the program directory to enable the `SavePrivateKeyPem` option. This is disabled by default to protect the key from falling into the wrong hands, but required for Apache.
+- Run administrator prompt (start, search cmd, right click > run as administrator)
+- Browse to your win-acme directory and type the following:
 
 `wacs.exe --target manual --host www.domainname.com --webroot "C:\htdocs\www\mywebsiteroot"`
      
-### 3. Then you get a lot of thingies that are running(see sample output below)
+#### Then you get a lot of thingies that are running (see sample output below)
 ```
  [INFO] Windows Acme Simple (WACS)
  [INFO] Software version 198.4.6605.15190 (RELEASE)
@@ -32,16 +33,11 @@
  [INFO] Adding renewal for www.domainname.com
  [INFO] Next renewal scheduled at 2018/4/8 9:25:10 AM 
 ```
+### Configuring Apache
 
-### 4. When it asks you if you wish to replace the existing task type yes.
-### 5. Answer no on the other two questions.
-
-By running it this way the central certificate store will be updated so --renew will know all the domains and can do it's thing
-
-### And finally step 6:
-To use certificates obtained with the help of LEWS with the Apache 2.4 server, you need to make settings in `Apache24\conf\extra\httpd-vhosts.conf` file; you could also make these changes in the `\Apache24\conf\extra\httpd-ssl.conf` file as well instead if you so wish:
+To use certificates obtained with the help of WACS with the Apache 2.4 server, you need to make settings in `Apache24\conf\extra\httpd-vhosts.conf` file; you could also make these changes in the `\Apache24\conf\extra\httpd-ssl.conf` file as well instead if you so wish:
 ```
-Define CERTROOT "C:/ProgramData/letsencrypt-win-simple/httpsacme-v01.api.letsencrypt.org"
+Define CERTROOT "C:/ProgramData/win-acme/acme-v02.api.letsencrypt.org"
 Define SITEROOT "C:/htdocs/www"
 ....
 <VirtualHost *:443>
@@ -57,7 +53,7 @@ Obviously replace `www.domainname.com` with your actual domain name or IP addres
 
 **Note:** For XAMPP users, you don't need the `/mywebsiteroot` at the end after `"${SITEROOT}"` so it should just read as: `DocumentRoot "${SITEROOT}"` for that one line or else (at least according to my case), would result in an object not found 404 error when you visit your domain page. 
 
-Also, according to apache standards, backslash means escaping characters so if you wanted to use backslash as a way for defining directories, then you're supposed to use another one so it looks like `C:\\XAMPP\\Apache\\somestuff` but apparently the developers have modded it so that it doesn't really matter if you double slash or not or use forward slash instead of a single back slash - they all work the same regardless, at least as of version 3.2.2 of XAMPP...
+Also, according to Apache standards, backslash means escaping characters so if you wanted to use backslash as a way for defining directories, then you're supposed to use another one so it looks like `C:\\XAMPP\\Apache\\somestuff` but apparently the developers have modded it so that it doesn't really matter if you double slash or not or use forward slash instead of a single back slash - they all work the same regardless, at least as of version 3.2.2 of XAMPP...
 
 ### Addendum
 If you want to use your own folder to store certificates, you can use this cmd script is for copying (for example, with name `installcert.cmd`):
