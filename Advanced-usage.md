@@ -25,4 +25,4 @@ This describes the basic steps of an advanced mode request. It touches on concep
 
 ### Unattended
 
-By providing the right [[command line arguments|Command-Line]] you can do everything that is possible in interactive mode, and more. Specifically control over CSR and Store plugins is only available with command line options.
+By providing the right [[command line arguments|Command-Line]] you can do everything that is possible in interactive mode, and more.
