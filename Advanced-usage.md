@@ -14,8 +14,8 @@ This describes the basic steps of an advanced mode request. It touches on concep
 1. Choose `M` in the main menu to create a new certificate in advanced mode
 2. Choose a [[target plugin|Target-Plugins]] that will be used to determine for which domain(s) the certificate should be issued. This can for example be based on the bindings for an IIS site, or manual input.
 3. Choose a [[validation plugin|Validation-Plugins]] that will be used to prove ownership of the domain(s) to the ACME server. Here you will find the full range of handlers that the program has to offer for [[HTTP-Validation-Plugins|HTTP-01]] and [[DNS-Validation-Plugins|DNS-01]]. 
-4. [[CSR plugin|CSR-Plugins]] is selected based on the [[command line|Command-line]].
-5. [[Store plugin|Store-Plugins]] is selected based on the [[command line|Command-line]].
+4. [[CSR plugin|CSR-Plugins]] can be selected to choose between RSA and EC keys.
+5. [[Store plugin|Store-Plugins]] can be selected to choose how to store the certificate.
 6. Choose one or more [[installation plugins|Installation-Plugins]] that will be run after the certificate has been requested. The standard IIS option from simple mode is of course available, but also the powerful [[script|Install-script]] installer.
 7. A registration with the ACME server is created, if it doesn't already exist. You will be asked to agree to the terms of service and to provide an email address that the server administrators can use to contact you.
 6. The program talks the ACME server to validate your ownership of the domain(s) that you which to issue for.
