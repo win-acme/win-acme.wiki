@@ -155,6 +155,13 @@ Here are all of the command line arguments the program accepts. To see some use 
 ```
 # Store
 
+## Apache plugin
+``` [--store apache] ```
+```
+   --apachecertificatepath
+     .pem files are exported to this folder
+
+```
 ## Central Certificate Store plugin
 ``` [--store centralssl] ```
 ```
