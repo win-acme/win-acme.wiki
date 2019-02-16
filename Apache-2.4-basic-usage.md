@@ -1,10 +1,10 @@
 #### To create a certificate using win-acme for Apache servers, follow these steps:
 
-- Edit `settings.config` in the program directory to enable the `SavePrivateKeyPem` option. This is disabled by default to protect the key from falling into the wrong hands, but required for Apache.
+- Edit `settings.config` in the program directory set the `DefaultApachePath` option, that determines where the .pem files will be saved.
 - Run administrator prompt (start, search cmd, right click > run as administrator)
 - Browse to your win-acme directory and type the following:
 
-`wacs.exe --target manual --host www.domainname.com --webroot "C:\htdocs\www\mywebsiteroot"`
+`wacs.exe --target manual --host www.domainname.com --validation filesystem --webroot "C:\htdocs\www\mywebsiteroot" --store apache`
      
 #### Then you get a lot of thingies that are running (see sample output below)
 ```
@@ -37,7 +37,7 @@
 
 To use certificates obtained with the help of WACS with the Apache 2.4 server, you need to make settings in `Apache24\conf\extra\httpd-vhosts.conf` file; you could also make these changes in the `\Apache24\conf\extra\httpd-ssl.conf` file as well instead if you so wish:
 ```
-Define CERTROOT "C:/ProgramData/win-acme/acme-v02.api.letsencrypt.org"
+Define CERTROOT "C:/apache-certs"
 Define SITEROOT "C:/htdocs/www"
 ....
 <VirtualHost *:443>
@@ -74,7 +74,7 @@ This script is called with parameters:
 
 For example:
 ```
-wacs.exe --baseuri https://acme-v01.api.letsencrypt.org --target manual --host www.domainname.com --webroot "C:\htdocs\www\mywebsiteroot" --validationmode http-01 --validation filesystem --script "installcert.cmd" --scriptparameters "httpsacme-v01.api.letsencrypt.org C:\cert www.domainname.com"
+wacs.exe --target manual --host www.domainname.com --webroot "C:\htdocs\www\mywebsiteroot" --validation filesystem --script "installcert.cmd" --scriptparameters "httpsacme-v01.api.letsencrypt.org C:\cert www.domainname.com"
 ```
 
 Also you must specify a new path to the folder with certificates in your `httpd-vhosts.conf`.
