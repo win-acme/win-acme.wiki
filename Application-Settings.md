@@ -52,10 +52,10 @@ Default: `''` (empty)
 
 When using `--store centralssl` this password is used by default for the pfx files, saving you the effort from providing it manually. Filling this out makes the `--pfxpassword` parameter unnecessary in most cases. Renewals created with the default password will automatically change to any future default value, meaning this is also a good practice for maintainability.
 
-### `DefaultApachePath`
+### `DefaultPemFilesPath`
 Default: `''` (empty)
 
-When using `--store apache` this path is used by default, saving you the effort from providing it manually. Filling this out makes the `--apachecertificatepath` parameter unnecessary in most cases. Renewals created with the default path will automatically change to any future default value, meaning this is also a good practice for maintainability.
+When using `--store pemfiles` this path is used by default, saving you the effort from providing it manually. Filling this out makes the `--pemfilespath` parameter unnecessary in most cases. Renewals created with the default path will automatically change to any future default value, meaning this is also a good practice for maintainability.
 
 ### `CleanupFolders`
 Default: `True`
