@@ -47,5 +47,5 @@ If you want to add in your own parameters into it you can
 {7} or {RenewalId}         - Id of the renewal
 
 {3} or {6} or {StorePath}  - Path or store name used by the store plugin
-{StoreType}                - Name of the store plugin, i.e. CentralSsl, CertificateStore or PemFiles
+{StoreType}                - Name of the plugin (CentralSsl, CertificateStore or PemFiles)
 ```
