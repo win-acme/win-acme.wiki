@@ -7,7 +7,6 @@ Here are all of the command line arguments the program accepts. To see some use 
 - Arguments documented as such: `--foo [--bar baz|qux]` mean that `--foo` is only applicable when `--bar` is set to `baz` or `qux`.
 
 ## Main
-## Main
 ```
    --baseuri
      Address of the ACMEv2 server to use. The default endpoint
