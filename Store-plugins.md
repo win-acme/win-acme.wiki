@@ -6,5 +6,5 @@ Default plugin, saves certificates to the Windows Certificate store. The store t
 ## CentralSsl
 Designed for the [Central Certificate Store](https://blogs.msdn.microsoft.com/kaushal/2012/10/11/central-certificate-store-ccs-with-iis-8-windows-server-2012/) introduced in Windows 2012. Creates a separate copy of the `.pfx` file for each hostname and places it in the path provided by the `--centralsslstore` parameter, or the `DefaultCentralSslStore` setting in the config file. Using this store also triggers any created or updated IIS bindings to get the `CentralSSL` flag. 
 
-## Apache
-Designed for [[Apache|Apache-2.4-basic-usage]]. Exports a `.pem` file for the certificate and private key and places them in the path provided by the `--apachecertificatepath` parameter, or the `DefaultApachePath` setting in the config file. 
+## PemFiles
+Designed for [[Apache|Apache-2.4-basic-usage]], nginx and other web servers. Exports a `.pem` file for the certificate and private key and places them in the path provided by the `--pempath` parameter, or the `DefaultPemFilesPath` setting in the config file. 
