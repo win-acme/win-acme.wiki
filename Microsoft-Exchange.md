@@ -29,11 +29,11 @@ Assumptions made in this example
 
 #### Without Central Certificate Store
 
-`wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --certificatestore My --installation iis,script --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1 {7} \"{6}\" {1} \"{4}\""`
+`wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --certificatestore My --installation iis,script --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {CertThumbprint} IIS,SMTP,IMAP 1 {RenewalId} \"{StorePath}\" {CachePassword} \"{CertFriendlyName}\""`
 
 #### With Central Certificate Store
 
-`wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --store centralssl --centralsslstore "C:\Central SSL" --installation iis,script --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1 {7} \"{6}\" {1} \"{4}\""`
+`wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --store centralssl --centralsslstore "C:\Central SSL" --installation iis,script --installationsiteid 1 --script "./Scripts/PSScript.bat" --scriptparameters "./Scripts/ImportExchange.ps1 {CertThumbprint} IIS,SMTP,IMAP 1 {RenewalId} \"{StorePath}\" {CachePassword} \"{CertFriendlyName}\""`
 
 ### Interactive
 
@@ -50,7 +50,7 @@ Assumptions made in this example
 - Would you like to add another installer step? (y/n): N
 - Choose site to create new bindings: Default Web Site (or where ever OWA is at)
 - Enter the path to the script that you want to run after renewal: `./Scripts/PSScript.bat`
-- Enter the parameter format string for the script: `./Scripts/ImportExchange.ps1 {5} IIS,SMTP,IMAP 1 {7} "{6}" {1} "{4}"`
+- Enter the parameter format string for the script: `./Scripts/ImportExchange.ps1 {CertThumbprint} IIS,SMTP,IMAP 1 {RenewalId} \"{StorePath}\" {CachePassword} \"{CertFriendlyName}\"`
 
 ## Verification
 To make sure all is working properly, I’d encourage you to use the [Microsoft's Remote Connectivity Analyzer](https://testconnectivity.microsoft.com/). The Autodiscover and ActiveSync Autodiscover tests are really useful for testing this out. With Outlook 2016 requiring the use of [Autodiscover to connect to Exchange](http://blogs.technet.com/b/exchange/archive/2015/11/19/outlook-2016-what-exchange-admins-need-to-know.aspx), verifying that this works properly is an important step is making sure your environment is setup correctly.
