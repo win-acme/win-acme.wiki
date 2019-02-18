@@ -20,31 +20,32 @@ You just need to append 2 or 3 arguments to the client when you run it in unatte
 --script C:\Scripts\Install_LetsEncrypt.bat
 ```
 
-`--scriptparameters` accepts a string to format the available parameters. If you don't specify it, no parameters are sent to your script. The string would look like this `"{0} {2}"` if you wanted the first parameter and the third (it's zero based).
+`--scriptparameters` accepts a string to format the available parameters. If you don't specify it, no parameters are sent to your script. 
 
 Let's put it all together now
 
-`wacs.exe --host domain.com --webroot C:\sites\domain.com\ --installation script --script C:\scripts\certinstall.bat --scriptparameters "{0} {2}"`
+`wacs.exe --host domain.com --webroot C:\sites\domain.com\ --installation script --script C:\scripts\certinstall.bat --scriptparameters "{CertCommonName} {CacheFile}"`
 
 The parameters passed to your script would look like this
 
-`example.com C:\Users\leuser\AppData\Roaming\win-acme\acme-v02.api.letsencrypt.org\example.com-all.pfx`
+`example.com C:\ProgramData\win-acme\acme-v02.api.letsencrypt.org\Certificates\1234596-cache.pfx`
 
 If you need to put double quotes around your parameters you just have to escape them `"{0} \"{2}\""`
 
 If you want to add in your own parameters into it you can
 
-`"myparam1 {0} myparam2 myparam3 {1} myparam4:{2}"`
+`"myparam1 {CertCommonName} myparam2 --myparam3:{CertThumbprint}"`
 
 ### Available script parameters
 
 ```
-{0} - Common name (primary domain name)
-{1} - The .pfx password (generated randomly for each renewal)
-{2} - Full path of the .pfx file
-{3} - Certificate Store name (may be `[None]`)
-{4} - Friendly name of the generated certificate
-{5} - Thumbprint of the generated certificate
-{6} - Certificate Path
-{7} - Id of the renewal
+{0} or {CertCommonName}    - Common name (primary domain name)
+{1} or {CachePassword}     - The .pfx password (generated randomly for each renewal)
+{2} or {CacheFile}         - Full path of the cached.pfx file
+{4} or {CertFriendlyName}  - Friendly name of the generated certificate
+{5} or {CertThumbprint}    - Thumbprint of the generated certificate
+{7} or {RenewalId}         - Id of the renewal
+
+{3} or {6} or {StorePath}  - Path or store name used by the store plugin
+{StoreType}                - Name of the store plugin, i.e. CentralSsl, CertificateStore or PemFiles
 ```
