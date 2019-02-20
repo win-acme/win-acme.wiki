@@ -1,7 +1,7 @@
-Validation is an important aspect of the ACME and Let's Encrypt. There are many subtle ways that it can fail. This page is meant for people who run into problems to help figure out what the issue might be.
+Validation is an important aspect of the ACME and Let's Encrypt, but there are many subtle ways that it can fail. This page is meant for people who run into problems to help figure out what the issue might be.
 
 ## Testing 
-Run wacs.exe with the `--test` and `--verbose` parameters to watch your validation unfold in 'slow motion'. This will run against the Let's Encrypt staging server so you don't risk running into any rate limits.
+Run `wacs.exe` with the `--test` and `--verbose` parameters to watch your validation unfold in 'slow motion'. This will run against the Let's Encrypt staging server so you don't risk running into any rate limits.
 
 ## General issues 
 ### DNSSEC
