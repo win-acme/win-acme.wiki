@@ -156,9 +156,9 @@ Here are all of the command line arguments the program accepts. To see some use 
 # Store
 
 ## PEM files plugin
-``` [--store pem] ```
+``` [--store pemfiles] ```
 ```
-   --pempath
+   --pemfilespath
      .pem files are exported to this folder
 
 ```
@@ -265,13 +265,27 @@ Here are all of the command line arguments the program accepts. To see some use 
 ## Script
 ``` [--validationmode dns-01 --validation script] ```
 ```
+   --dnsscript
+     Path to script that creates and deletes validation
+     records, depending on its parameters. If this parameter is
+     provided then --dnscreatescript and --dnsdeletescript are
+     ignored.
+
    --dnscreatescript
-     Path to script to create TXT record. Parameters passed are
-     "create", host name, record name and desired content.
+     Path to script that creates the validation TXT record.
+
+   --dnscreatescriptarguments
+     Default parameters passed to the script are create
+     {Identifier} {RecordName} {Token}, but that can be
+     customized using this argument.
 
    --dnsdeletescript
-     Path to script to remove TXT record. Parameters passed are
-     "delete" the host name and record name.
+     Path to script to remove TXT record.
+
+   --dnsdeletescriptarguments
+     Default parameters passed to the script are delete
+     {Identifier} {RecordName} {Token}, but that can be
+     customized using this argument.
 
 ```
 ## Credentials
