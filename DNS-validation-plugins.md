@@ -11,20 +11,23 @@ Add a specified TXT record to the hosts' DNS.
 - Unattended: not supported.
 
 ### Script
-- Run external program/script to create and update records.
-- One create script should be provided that accepts four parameters.
-     1. `create` (fixed value)
-     2. Hostname that's being validated
-     3. Name of the TXT record to create
-     4. Content of the TXT record to create
-- One delete script should be provided that accepts three parameters.
-     1. `delete` (fixed value)
-     2. Hostname that's being validated
-     3. Name of the TXT record to delete
-     4. Content of the TXT record to create
-- Unattended `--validationmode dns-01 --dnscreatescript C:\create-dns.bat --dnsdeletescript C:\delete-dns.bat --validation dnsscript`
+- Run script to create and update records
+- A script to create the DNS record must be provided with `--dnscreatescript`
+     - The arguments passed to the script will be `create {Identifier} {RecordName} {Token}` by default, with
+          1. `create` fixed valued
+          2. `{Identifier}` - host name that's being validated
+          2. `{RecordName}` - full name of the TXT record that is being expected
+          3. `{Token}` - content of the TXT record
+     - The order and format of these arguments may be customized from the interface or the `--dnscreatescriptarguments` parameter
+- Optionally, another script may be provided to delete the record after validation
+     - This may be the same file on disk, in which case it can be provided as `--dnsscript` rather than repeating yourself with `--dnscreatescript` and `--dnsdeletescript`
+     - The order and format of the delete arguments may also be customized.
+- Examples
+     - `--validationmode dns-01 --validation script --dnsscript C:\dnshandler.bat`
+     - `--validationmode dns-01 --validation script --dnscreatescript C:\dnscreate.bat`
+     - `--validationmode dns-01 --validation script --dnscreatescript C:\dnscreate.bat --dnsdeletescript C:\dnsdelete.bat`
 
-A lot of good example scripts are available from the [POSH-ACME](https://github.com/rmbolger/Posh-ACME/tree/master/Posh-ACME/DnsPlugins) project.
+A lot of good example scripts are available from the [POSH-ACME](https://github.com/rmbolger/Posh-ACME/tree/master/Posh-ACME/DnsPlugins) project. The page about [[installation scripts|Install-script]] contains instructions on how to run Powershell scripts from a .bat file.
 
 # Bundled plugins
 
