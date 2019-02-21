@@ -21,7 +21,8 @@ Add a specified TXT record to the hosts' DNS.
      - The order and format of these arguments may be customized from the interface or the `--dnscreatescriptarguments` parameter
 - Optionally, another script may be provided to delete the record after validation
      - This may be the same file on disk, in which case it can be provided as `--dnsscript` rather than repeating yourself with `--dnscreatescript` and `--dnsdeletescript`
-     - The order and format of the delete arguments may also be customized.
+     - The arguments passed to the script will be `delete {Identifier} {RecordName} {Token}` by default
+     - The order and format of the delete arguments may also be customized from the interface or the `--dnsdeletescriptarguments` parameter
 - Examples
      - `--validationmode dns-01 --validation script --dnsscript C:\dnshandler.bat`
      - `--validationmode dns-01 --validation script --dnscreatescript C:\dnscreate.bat`
