@@ -30,9 +30,9 @@ Add a specified TXT record to the hosts' DNS.
 
 A lot of good example scripts are available from the [POSH-ACME](https://github.com/rmbolger/Posh-ACME/tree/master/Posh-ACME/DnsPlugins) project. The page about [[installation scripts|Install-script]] contains instructions on how to run Powershell scripts from a .bat file.
 
-# Bundled plugins
+# Separately downloadable plugins
 
-These plugins are offered as separate downloads, which have to be unpacked into the main program folder to able to use these. Note that after unpacking you will have to unblock them to be able to use them. You can do that from the Windows File Explorer by using the right mouse button and then checking the "Unblock" box on the General tab.
+The following plugins are offered as separate downloads, which have to be unpacked into the main program folder to able to use them. Note that after unpacking you will have to unblock them for the .NET CRL to trust them. You can do that from the Windows File Explorer by using the right mouse button and then checking the `Unblock` box on the General tab.
 
 ![image](https://user-images.githubusercontent.com/11052380/52658411-3c9b7200-2efb-11e9-8e1b-8421295336fe.png)
 
