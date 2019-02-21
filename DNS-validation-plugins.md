@@ -14,7 +14,7 @@ Add a specified TXT record to the hosts' DNS.
 - Run script to create and update records
 - A script to create the DNS record must be provided with `--dnscreatescript`
      - The arguments passed to the script will be `create {Identifier} {RecordName} {Token}` by default, with
-          1. `create` fixed valued
+          1. `create` fixed value
           2. `{Identifier}` - host name that's being validated
           2. `{RecordName}` - full name of the TXT record that is being expected
           3. `{Token}` - content of the TXT record
