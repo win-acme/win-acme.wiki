@@ -30,11 +30,17 @@ The parameters passed to your script would look like this
 
 `'example.com' 'C:\ProgramData\win-acme\acme-v02.api.letsencrypt.org\Certificates\1234596-cache.pfx'`
 
-If you need to put double quotes around your parameters you just have to escape them `"\"{CertCommonName}\" \"{CertThumbprint}\""`. Note that for Powershell scripts, string parameters have to be delimited by **single** quotes, i.e. `"'{CertCommonName}' '{CertThumbprint}'"`
+If you need to put double quotes around your parameters you just have to escape them with a slash, for example:
 
-If you want to add in your own parameters into it you can
+`--scriptparameters "\"{CertCommonName}\" \"{CertThumbprint}\""`
 
-`"myparam1 {CertCommonName} myparam2 --myparam3:{CertThumbprint}"`
+Note that for **Powershell** scripts, string parameters have to be delimited by **single** quotes, for example:
+
+`--scriptparameters "'{CertCommonName}' '{CertThumbprint}'"`
+
+If you want to add your own static parameters or use named parameters rather than positional ones, you are of course free to mix text between the variables, for example:
+
+`--scriptparameters "constant --myparam2:{CertCommonName} --myparam3({CertThumbprint}) --silent --force"`
 
 ### Available script parameters
 
