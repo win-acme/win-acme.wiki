@@ -17,20 +17,20 @@ You just need to append 2 or 3 arguments to the client when you run it in unatte
 `--script` is needed to use a script. You just need to put in the location of the script you want to run.
 
 ```
---script C:\Scripts\Install_LetsEncrypt.bat
+--script C:\Scripts\certinstall.ps1
 ```
 
 `--scriptparameters` accepts a string to format the available parameters. If you don't specify it, no parameters are sent to your script. 
 
 Let's put it all together now
 
-`wacs.exe --host domain.com --webroot C:\sites\domain.com\ --installation script --script C:\scripts\certinstall.bat --scriptparameters "{CertCommonName} {CacheFile}"`
+`wacs.exe --host domain.com --webroot C:\sites\domain.com\ --installation script --script C:\scripts\certinstall.ps1 --scriptparameters "'{CertCommonName}' '{CacheFile}'"`
 
 The parameters passed to your script would look like this
 
-`example.com C:\ProgramData\win-acme\acme-v02.api.letsencrypt.org\Certificates\1234596-cache.pfx`
+`'example.com' 'C:\ProgramData\win-acme\acme-v02.api.letsencrypt.org\Certificates\1234596-cache.pfx'`
 
-If you need to put double quotes around your parameters you just have to escape them `"{0} \"{2}\""`
+If you need to put double quotes around your parameters you just have to escape them `"\"{CertCommonName}\" \"{CertThumbprint}\""`. Note that for Powershell scripts, string parameters have to be delimited by **single** quotes, i.e. `"'{CertCommonName}' '{CertThumbprint}'"`
 
 If you want to add in your own parameters into it you can
 
