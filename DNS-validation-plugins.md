@@ -24,9 +24,9 @@ Add a specified TXT record to the hosts' DNS.
      - The arguments passed to the script will be `delete {Identifier} {RecordName} {Token}` by default
      - The order and format of arguments may be customized with the `--dnsdeletescriptarguments` argument or from the interface
 - Examples
-     - `--validationmode dns-01 --validation script --dnsscript C:\dnshandler.bat`
-     - `--validationmode dns-01 --validation script --dnscreatescript C:\dnscreate.bat`
-     - `--validationmode dns-01 --validation script --dnscreatescript C:\dnscreate.bat --dnsdeletescript C:\dnsdelete.bat`
+     - `--validationmode dns-01 --validation dnsscript --dnsscript C:\dnshandler.bat`
+     - `--validationmode dns-01 --validation dnsscript --dnscreatescript C:\dnscreate.bat`
+     - `--validationmode dns-01 --validation dnsscript --dnscreatescript C:\dnscreate.bat --dnsdeletescript C:\dnsdelete.bat`
 
 A lot of good example scripts are available from the [POSH-ACME](https://github.com/rmbolger/Posh-ACME/tree/master/Posh-ACME/DnsPlugins) project. The page about [[installation scripts|Install-script]] contains instructions on how to run Powershell scripts from a .bat file.
 
