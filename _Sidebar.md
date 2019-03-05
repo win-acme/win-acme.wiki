@@ -6,7 +6,7 @@
     * [[Command line|Command-Line]]
     * [[Command line examples|How-to-Run]]
     * [[settings.config|Application-Settings]]
-    * [[Advanced logging|Advanced-logging]]
+    * [[Extra logging|Advanced-logging]]
 * [[Underlying concepts|Plugins]]
     * [[Target selection|Target-Plugins]]
     * [[Validation|Validation-Plugins]]
