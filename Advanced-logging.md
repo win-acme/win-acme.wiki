@@ -5,7 +5,7 @@ The program users [Serilog](https://serilog.net/) for logging which is a powerfu
 - Download `Serilog.Sinks.File.dll` and `Serilog.Sinks.RollingFile.dll` from NuGet. These DLLs can be found [here](https://www.nuget.org/packages/Serilog.Sinks.File) and [here](https://www.nuget.org/packages/Serilog.Sinks.RollingFile), respectively.
 - Add the following lines to `wacs.exe.config`
 
-```<add key="serilog:minimum-level" value="Debug" />
+```XML
 <add key="serilog:using:RollingFile" value="Serilog.Sinks.RollingFile" />
 <add key="serilog:write-to:RollingFile.pathFormat" value="wacs-{Date}.log" />
 <add key="serilog:write-to:RollingFile.retainedFileCountLimit" value="30" />
@@ -16,9 +16,20 @@ The program users [Serilog](https://serilog.net/) for logging which is a powerfu
 - Download `Serilog.Sinks.PeriodicBatching.dll` and `Serilog.Sinks.Seq.dll` from NuGet. These DLLs can be found [here](https://www.nuget.org/packages/Serilog.Sinks.PeriodicBatching) and [here](https://www.nuget.org/packages/Serilog.Sinks.Seq), respectively.
 - Add the following lines to `wacs.exe.config`
 
-```<add key="serilog:using:Seq" value="Serilog.Sinks.Seq" />
+```XML
+<add key="serilog:using:Seq" value="Serilog.Sinks.Seq" />
 <add key="serilog:write-to:Seq.serverUrl" value="http://localhost:5341" />
 ````
+
+# Changing the Log Level
+
+You can change the log level by adding the following setting:
+
+```XML
+<add key="serilog:minimum-level" value="Verbose" />
+```
+
+Additional information on leg levels can be found [here](https://github.com/serilog/serilog/wiki/Configuration-Basics).
 
 # Other sinks
 
