@@ -50,7 +50,7 @@ Assumptions made in this example
 - Would you like to add another installer step? (y/n): N
 - Choose site to create new bindings: Default Web Site (or where ever OWA is at)
 - Enter the path to the script that you want to run after renewal: `./Scripts/PSScript.bat`
-- Enter the parameter format string for the script: `./Scripts/ImportExchange.ps1 {CertThumbprint} IIS,SMTP,IMAP 1 \"{CacheFile}\" {CachePassword} \"{CertFriendlyName}\"`
+- Enter the parameter format string for the script: `./Scripts/ImportExchange.ps1 {CertThumbprint} IIS,SMTP,IMAP 1 "{CacheFile}" {CachePassword} "{CertFriendlyName}"`
 
 ## Verification
 To make sure all is working properly, I’d encourage you to use the [Microsoft's Remote Connectivity Analyzer](https://testconnectivity.microsoft.com/). The Autodiscover and ActiveSync Autodiscover tests are really useful for testing this out. With Outlook 2016 requiring the use of [Autodiscover to connect to Exchange](http://blogs.technet.com/b/exchange/archive/2015/11/19/outlook-2016-what-exchange-admins-need-to-know.aspx), verifying that this works properly is an important step is making sure your environment is setup correctly.
