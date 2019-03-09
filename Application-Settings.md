@@ -102,11 +102,6 @@ Default: `True`
 
 Uses Microsoft Data Protection API to encrypt sensitive parts of the configuration, e.g. passwords. This may be disabled to share the configuration across a cluster of machines.
 
-### `SavePrivateKeyPem`
-Default: `False`
-
-This option can be enabled to save the private key for the certificates as a `.pem` file in the `CertificatePath`. Useful for Apache users but a security risk, so disabled by default.
-
 ### `DefaultBaseUri`
 Default: `https://acme-v02.api.letsencrypt.org/`
 
@@ -161,5 +156,21 @@ Email address to use as the sender of notification emails. Required to receive r
 Default: `''` (empty)
 
 Email address to receive notification emails. Required to receive renewal failure notifications.
+
+### `EmailOnSuccess`
+Default: `False`
+
+Send an email notification when a certificate has been successfully renewed, as opposed to the default behavior that only send failure notifications. Only works if at least `SmtpServer`, `SmtpSenderAddress`and `SmtpReceiverAddress` have been configured.
+
+### `DeleteStaleCacheFiles`
+Default: `False`
+
+Automatically delete files older than 120 days from the `CertificatePath` folder. Running with default settings, these should only be long-expired certificates, generated for abandoned renewals. However we do advise caution.
+
+### `DnsServer`
+Default: `''` (empty)
+
+When using DNS validation the program runs some preliminary checks to test if the validation record has been properly created. By default it will query one of the authoritative name servers registered for the domain. This setting can be used to choose a different name server instead.
+
 
 
