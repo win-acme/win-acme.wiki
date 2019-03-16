@@ -13,7 +13,7 @@
 
 ## How it works 
 
-1. Choose `N` in the main menu to create a new certificate.
+1. Choose `M` in the main menu to create a new certificate.
 2. Choose how you want to determine the domain name(s) for which the certificate should be issued. This can for example be based on the bindings of an IIS site, or manual input.
 3. A registration with the ACME server is created, if it doesn't already exist. You will be asked to agree to the terms of service and to provide an email address that the server administrators can use to contact you.
 4. The program talks the ACME server to validate your ownership of the domain(s) that you which to create a certificate for. By default that the ACME server does that by sending a couple of requests like `http://www.example.com/.well-known/acme-challenge/[random]` and we will be expected to respond with another random string. We run our own listener on port 80 - side by side with IIS - to answer those challenges. Getting validation right is often the most tricky part of getting an ACME certificate. If there are problems please check out some [[common issues|Validation-issues]].
