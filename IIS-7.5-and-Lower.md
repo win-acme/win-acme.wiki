@@ -7,7 +7,7 @@ If you want to have SSL for multiple sites with multiple domains with IIS 7.5 or
 2. If they are sub domains of the same root, a wildcard certificate can be an options.
 3. Upgrade to IIS 8+
 
-### Configuring Binding IP Address
+### Configuring the IP Address Binding
 When win-acme creates the binding for a new certificate, it will bind the wildcard ("*") IP address. In other words, all IP addresses will be bound to the new certificate for HTTPS.
 
 If you have multiple IP addresses and want to bind different certificates to each, you must manually change the IP address for the SSL binding after installing a new certificate with win-acme. Thereafter, when renewing the certificate, win-acme will preserve the IP address of the binding.
