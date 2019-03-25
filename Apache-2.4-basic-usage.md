@@ -1,10 +1,10 @@
 #### To create a certificate using win-acme for Apache servers, follow these steps:
 
-- Edit `settings.config` in the program directory set the `DefaultApachePath` option, that determines where the .pem files will be saved.
+- Edit `settings.config` in the program directory set the `DefaultPemFilesPath` option, that determines where the .pem files will be saved.
 - Run administrator prompt (start, search cmd, right click > run as administrator)
 - Browse to your win-acme directory and type the following:
 
-`wacs.exe --target manual --host www.domainname.com --validation filesystem --webroot "C:\htdocs\www\mywebsiteroot" --store apache`
+`wacs.exe --target manual --host www.domainname.com --validation filesystem --webroot "C:\htdocs\www\mywebsiteroot" --store pemfiles`
      
 #### Then you get a lot of thingies that are running (see sample output below)
 ```
