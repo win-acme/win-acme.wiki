@@ -8,7 +8,7 @@ If you want to have SSL for multiple sites with multiple domains with IIS 7.5 or
 3. Upgrade to IIS 8+
 
 ### Configuring the IP Address Binding
-When win-acme creates the binding for a new certificate, it will bind the wildcard ("*") IP address. In other words, all IP addresses will be bound to the new certificate for HTTPS.
+When win-acme creates the binding for a new certificate, it will bind the wildcard (`*`) IP address by default. In other words, all IP addresses will be bound to the new certificate for HTTPS. This can be customized with the `--sslipaddress` switch from the command line.
 
 If you have multiple IP addresses and want to bind different certificates to each, you must manually change the IP address for the SSL binding after installing a new certificate with win-acme. Thereafter, when renewing the certificate, win-acme will preserve the IP address of the binding.
 
