@@ -1,4 +1,4 @@
-Installation are responsible for making the necessary changes to your application(s) after successfully creating or renewing a certificate. Currently there are three of these plugins.
+Installation plugins are responsible for making the necessary changes to your application(s) after successfully creating or renewing a certificate. Currently there are three of these plugins.
 
 ## IIS Web
 Create or update website bindings in IIS 
