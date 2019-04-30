@@ -41,8 +41,8 @@ The following plugins are offered as separate downloads, which have to be unpack
 - Documented separately [[here|Azure-DNS-validation]].
 - Unattended `--validation azure --validationmode dns-01 --azuretenantid x --azureclientid x --azuresecret *** --azuresubscriptionid x --azureresourcegroupname x`
 
-### Route 53
-- Create the record in Amazon Route53.
+### Route53
+- Create the record in Amazon Route53
 - Requires credentials for user with the following permissions: `route53:GetChange`, `route53:ListHostedZones` and `route53:ChangeResourceRecordSets` 
 - Unattended `--validation route53 --validationmode dns-01 --route53accesskeyid x --route53secretaccesskey ***`
 
