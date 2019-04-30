@@ -39,8 +39,13 @@ The following plugins are offered as separate downloads, which have to be unpack
 ### Azure
 - Create the record in Azure.
 - Documented separately [[here|Azure-DNS-validation]].
-- Unattended `--validation azure --validationmode dns-01 --azuretenantid x --azureclientid x --azuresecret ****** --azuresubscriptionid x --azureresourcegroupname x`
+- Unattended `--validation azure --validationmode dns-01 --azuretenantid x --azureclientid x --azuresecret *** --azuresubscriptionid x --azureresourcegroupname x`
+
+### Route 53
+- Create the record in Amazon Route53.
+- Requires credentials for user with the following permissions: `route53:GetChange`, `route53:ListHostedZones` and `route53:ChangeResourceRecordSets` 
+- Unattended `--validation route53 --validationmode dns-01 --route53accesskeyid x --route53secretaccesskey ***`
 
 ### Dreamhost
 - Update record for [Dreamhost](https://www.dreamhost.com/)
-- Unattended `--validation dreamhost --validationmode dns-01 --apikey xxx`
+- Unattended `--validation dreamhost --validationmode dns-01 --apikey x`
