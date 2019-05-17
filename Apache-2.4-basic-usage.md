@@ -21,13 +21,13 @@
  [INFO] Answer should now be browsable at http://www.domainname.com/.well-known/acme-challenge/6u6NbnLxhDMbj6u1yjMg35AOvxNe1WQl7DP8-QCps_w
  [INFO] Authorization result: valid
  [INFO] Requesting certificate www.domainname.com 2018/2/12 5:25:05 PM
- [INFO] Saving certificate to C:\ProgramData\letsencrypt-win-simple\httpsacme-v01.api.letsencrypt.org
+ [INFO] Saving certificate to C:\ProgramData\win-acme\acme-v02.api.letsencrypt.org\Certificates
  [INFO] Installing certificate in the certificate store
  [INFO] Adding certificate www.domainname.com 2018/2/12 5:25:05 PM to store My
  [INFO] Adding Task Scheduler entry with the following settings
  [INFO] - win-acme renew (acme-v02.api.letsencrypt.org)
  [INFO] - Path C:\Program Files (x86)\win-acme
- [INFO] - Command wacs.exe --renew --baseuri "https://acme-v01.api.letsencrypt.org"
+ [INFO] - Command wacs.exe --renew --baseuri "https://acme-v02.api.letsencrypt.org/"
  [INFO] - Start at 09:00:00
  [INFO] - Time limit 02:00:00
  [INFO] Adding renewal for www.domainname.com
