@@ -83,6 +83,12 @@ Also you must specify a new path to the folder with certificates in your `httpd-
 
 Reference: https://github.com/PKISharp/win-acme/issues/738
 
+## Verifying the generated Scheduled Task for renewal
+* open the windows "Task Scheduler"
+* click on "Task Scheduler Library"
+* look for a task with a name similar to "win-acme renew"
+* double-click the task, and select "History" to see recent actions
+
 ### Renew Manually
 You can manually renew by simply executing:
 ```
