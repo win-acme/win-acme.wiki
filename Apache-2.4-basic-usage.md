@@ -86,5 +86,5 @@ Reference: https://github.com/PKISharp/win-acme/issues/738
 ### Renew Manually
 You can manually renew by simply executing:
 ```
-wacs --renew --baseuri "https://acme-v02.api.letsencrypt.org/"
+wacs.exe --renew --baseuri "https://acme-v02.api.letsencrypt.org/"
 ```
