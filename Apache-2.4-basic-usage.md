@@ -87,7 +87,9 @@ Reference: https://github.com/PKISharp/win-acme/issues/738
 * open the windows "Task Scheduler"
 * click on "Task Scheduler Library"
 * look for a task with a name similar to "win-acme renew"
-* double-click the task, and select "History" to see recent actions
+* double-click the task
+  * select "History" to see recent actions
+  * select "Triggers" to edit the scheduled time 
 
 ### Renew Manually
 You can manually renew by simply executing:
