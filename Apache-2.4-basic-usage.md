@@ -11,7 +11,7 @@
  [INFO] Windows Acme Simple (WACS)
  [INFO] Software version 198.4.6605.15190 (RELEASE)
  [INFO] IIS not detected
- [INFO] ACME Server https://acme-v01.api.letsencrypt.org
+ [INFO] ACME Server https://acme-v02.api.letsencrypt.org
  [INFO] Please report issues at https://github.com/PKISharp/win-acme
 
  [INFO] Running in Unattended mode
