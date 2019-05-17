@@ -92,7 +92,7 @@ Reference: https://github.com/PKISharp/win-acme/issues/738
   * select "Triggers" to edit the scheduled time 
 
 ### Renew Manually
-You can manually renew by simply executing:
+You can manually renew by simply executing at the commandline:
 ```
 wacs.exe --renew --baseuri "https://acme-v02.api.letsencrypt.org/"
 ```
