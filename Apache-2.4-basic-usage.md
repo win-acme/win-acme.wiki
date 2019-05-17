@@ -82,3 +82,9 @@ Also you must specify a new path to the folder with certificates in your `httpd-
 **NOTE:** Do not forget to uncomment `LoadModule ssl_module modules/mod_ssl.so` in `Apache24\conf\httpd.conf` file if it's not already uncommented. You also need to add `Listen 443` or `Listen 80 443`. If you use this guide, **check that the all paths are correct** for your case.
 
 Reference: https://github.com/PKISharp/win-acme/issues/738
+
+### Renew Manually
+You can manually renew by simply executing:
+```
+wacs --renew --baseuri "https://acme-v02.api.letsencrypt.org/"
+```
