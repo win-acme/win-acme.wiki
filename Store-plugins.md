@@ -1,7 +1,7 @@
 Store plugins are responsible for storing issued certificates in their permanent location(s). 
 
 ## CertificateStore
-Default plugin, saves certificates to the Windows Certificate store. The store that should be used can be configured in [[settings.config|https://github.com/PKISharp/win-acme/wiki/Application-Settings]]. By default no store is configured, which triggers the following behaviour. If the `WebHosting` store exists (Windows 2012+ with IIS) then it's used. Otherwise the machine-level `My` store (better known as Personal) is used. The global default can be modified using `settings.config` or overridden for a specific renewal with the `--certificatestore` command line parameter.
+Default plugin, saves certificates to the Windows Certificate store. The store that should be used can be configured in [[settings.config|https://github.com/PKISharp/win-acme/wiki/Application-Settings]]. By default no store is configured, which triggers the following behaviour: If the `WebHosting` store exists (Windows 2012+ with IIS) then it's used. Otherwise the machine-level `My` store (better known as Personal) is used. The global default can be modified using `settings.config`. The default can be overridden for a specific new certificate with the `--certificatestore` command line parameter. On renewal, --certificatestore is ignored and the setting saved in the JSON parameter 'StoreName' is used, or if not set at creation time, the [[settings.config|https://github.com/PKISharp/win-acme/wiki/Application-Settings]] or default behaviour is used.
 
 `--store certificatestore [--certificatestore My] [--keepexisting]`
 
