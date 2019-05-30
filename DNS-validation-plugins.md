@@ -43,8 +43,12 @@ The following plugins are offered as separate downloads, which have to be unpack
 
 ### Route53
 - Create the record in Amazon Route53
-- Requires credentials for user with the following permissions: `route53:GetChange`, `route53:ListHostedZones` and `route53:ChangeResourceRecordSets` 
-- Unattended `--validation route53 --validationmode dns-01 --route53accesskeyid x --route53secretaccesskey ***`
+- Requires permissions `route53:GetChange`, `route53:ListHostedZones` and `route53:ChangeResourceRecordSets`
+- Can authenticate in two ways:
+  - User credential
+      - Unattended `--validation route53 --validationmode dns-01 --route53accesskeyid x --route53secretaccesskey ***`
+  - IAM role
+      - Unattended `--validation route53 --validationmode dns-01 --route53iamrole x`
 
 ### Dreamhost
 - Update record for [Dreamhost](https://www.dreamhost.com/)
