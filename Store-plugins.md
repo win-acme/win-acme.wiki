@@ -17,3 +17,7 @@ Designed for the [Central Certificate Store](https://blogs.msdn.microsoft.com/ka
 Designed for [[Apache|Apache-2.4-basic-usage]], nginx and other web servers. Exports a `.pem` file for the certificate and private key and places them in the path provided by the `--pemfilespath` parameter, or the `DefaultPemFilesPath` setting in the config file. 
 
 `--store pemfiles [--pemfilespath C:\Certificates\]`
+
+## Multiple
+More than one plugin can run by choosing them in order of execution.
+- Unattended `--store certificatestore,pemfiles`
