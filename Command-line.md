@@ -83,7 +83,7 @@ Here are all of the command line arguments the program accepts. To see some use 
 
    --store
      Specify which store plugin to use. CertificateStore is the
-     default.
+     default. This may be a comma separated list.
 
    --installation
      Specify which installation plugins to use. IIS is the
