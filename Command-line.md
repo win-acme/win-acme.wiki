@@ -38,9 +38,6 @@ Here are all of the command line arguments the program accepts. To see some use 
    --version
      Show version information.
 
-   --list
-     List all created renewals in unattended mode.
-
    --renew
      Renew any certificates that are due. This argument is used
      by the scheduled task. Note that it's not possible to
@@ -51,14 +48,22 @@ Here are all of the command line arguments the program accepts. To see some use 
      together with --renew. Otherwise just bypasses the
      certificate cache on new certificate requests.
 
-   --friendlyname
-     Friendly name of a new or existing certificate, can be
-     used to set up a new renewal or to target specific one
-     with other commands like --cancel or --renew.
-
    --cancel
      Cancel scheduled renewal specified by the friendlyname
      argument.
+
+   --list
+     List all created renewals in unattended mode.
+
+   --id
+     Id of a new or existing renewal, can be used to set up a
+     new renewal or to target specific one with other commands
+     like --cancel or --renew.
+
+   --friendlyname
+     Friendly name of a new or existing renewal, can be used to
+     set up a new renewal or to target specific one with other
+     commands like --cancel or --renew.
 
    --target
      Specify which target plugin to run, bypassing the main
@@ -262,8 +267,15 @@ Here are all of the command line arguments the program accepts. To see some use 
      forwarding.
 
 ```
+## AcmeDns
+``` [--validationmode dns-01 --validation acme-dns] ```
+```
+   --acmednsserver
+     Root URI of the acme-dns service
+
+```
 ## Script
-``` [--validationmode dns-01 --validation dnsscript] ```
+``` [--validationmode dns-01 --validation script] ```
 ```
    --dnsscript
      Path to script that creates and deletes validation
