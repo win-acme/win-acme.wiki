@@ -3,6 +3,6 @@ A validation plugin is responsible for providing the ACME server with proof that
 For wildcard identifiers, only DNS validation is possible at the moment.
 
 Other challenge types are not supported for various reasons:
-- TLS-ALPN-01: under investigation
+- TLS-ALPN-01: under investigation (see [#990](https://github.com/PKISharp/win-acme/issues/990))
 - TLS-SNI-01/-02 validation: deprecated and all but removed
 - PROOFOFPOSSESSION-01 validation: unknown
