@@ -55,3 +55,7 @@ If you want to add your own static parameters or use named parameters rather tha
 {3} or {6} or {StorePath}  - Path or store name used by the store plugin
 {StoreType}                - Name of the plugin (CentralSsl, CertificateStore or PemFiles)
 ```
+
+### Note for users of Windows Server 2008
+
+Windows Server 2008 ships with Powershell 2.0 which seems to have issues with starting from WACS. Installing the latest version of Powershell mitigates the issue.
