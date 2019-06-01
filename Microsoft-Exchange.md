@@ -36,11 +36,6 @@ Assumptions made in this example
 `wacs.exe --target manual --host mail.example.com,webmail.example.com,autodiscover.example.com --store centralssl --centralsslstore "C:\Central SSL" --installation iis,script --installationsiteid 1 --script "./Scripts/ImportExchange.ps1" --scriptparameters "'{CertThumbprint}' 'IIS,SMTP,IMAP' 1 '{CacheFile}' '{CachePassword}' '{CertFriendlyName}'"`
 
 ### Interactive
-
-#### With Central Certificate Store
-- Start the program with parameters `--store centralssl --centralsslstore C:\Central_SSL\`
-
-#### Common steps
 - Create certificate with advanced options
 - Manually input host names
 - [http-01] Self-host verification files
