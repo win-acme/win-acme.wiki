@@ -1,4 +1,4 @@
-Version 2.0.0 is **not** an xcopy update. Many small breaking changes have been made. See the [release notes](https://github.com/PKISharp/win-acme/releases/tag/v2.0.0.177) for details. This guide explains how to import the renewals, but you might to take other steps depending on how you use the tool.
+Version 2.0.0 is **not** an xcopy update. Many small breaking changes have been made. See the [release notes](https://github.com/PKISharp/win-acme/releases/tag/v2.0.0.177) for details. This guide explains how to import the renewals, but you might need to take other steps depending on how you use the tool.
 
 When using an old version of LEWS or WACS (1.9.7 or older), it's recommended to upgrade to the latest 1.9.x version and forcing a renewal of all certificates before attempting to upgrade to 2.0.0. The reason for this is that new versions of the 1.9.x series automatically apply some compatibility steps, which may not have been fully tested for the built-in converter to 2.0.0.
 
