@@ -1,10 +1,29 @@
-#### To create a certificate using win-acme for Apache servers, follow these steps:
+#### Getting .pem files
 
-- Edit `settings.config` in the program directory set the `DefaultPemFilesPath` option, that determines where the .pem files will be saved.
-- Run administrator prompt (start, search cmd, right click > run as administrator)
-- Browse to your win-acme directory and type the following:
+To get the certificate in the correct format for Apache (i.e. `.pem` files), you have to active the PemFiles [store plugin](https://github.com/PKISharp/win-acme/wiki/Store-plugins#pemfiles) for each of your renewals. For **new** renewals this can be done either from the command line with `--store pemfiles` or from the main menu with the `M` option, where it will be posed as a question ("How would you like to store this certificate?"). 
 
-`wacs.exe --target manual --host www.domainname.com --validation filesystem --webroot "C:\htdocs\www\mywebsiteroot" --store pemfiles`
+Existing renewals that are set up without the PemFiles store plugin (which unfortunately includes those [imported](https://github.com/PKISharp/win-acme/wiki/Migration-to-v2.0.0) from 1.9.x) cannot be modified with a command line switch or settings change. You will have to re-create them one by one, or manually modify the `.json` files on disk.
+
+#### To create a certificate using win-acme for Apache servers, follow these steps 
+
+#### Interactive
+
+- Choose `M` - Create new certificate (full options)
+- Choose `4` - Manually input host names
+- Input the domain name(s)
+- Choose or accept the friendly name
+- Pick a validation method. Most common would be `5` - Save file on local or network path
+- Pick your key type
+- Now the critical part: at "How would you like to store this certificate?" pick `3` - Write .pem files to folder (Apache, nginx, etc.)
+- And so on...
+
+#### Unattended 
+
+`wacs.exe --target manual --host www.example.com --validation filesystem --webroot "C:\htdocs\www\mywebsiteroot" --store pemfiles --pemfilespath C:\PEM`
+
+####
+
+If you don't want to have to specify the path for the `.pem` files each time, you can edit `settings.config` in the program directory and set the `DefaultPemFilesPath` option.
      
 #### Then you get a lot of thingies that are running (see sample output below)
 ```
