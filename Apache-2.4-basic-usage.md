@@ -21,7 +21,7 @@ Existing renewals that are set up without the PemFiles store plugin (which unfor
 
 `wacs.exe --target manual --host www.example.com --validation filesystem --webroot "C:\htdocs\www\mywebsiteroot" --store pemfiles --pemfilespath C:\PEM`
 
-####
+#### Tip
 
 If you don't want to have to specify the path for the `.pem` files each time, you can edit `settings.config` in the program directory and set the `DefaultPemFilesPath` option.
      
