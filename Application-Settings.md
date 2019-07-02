@@ -70,7 +70,7 @@ If set to `True`, it will be possible to export the generated certificates from 
 ### `Proxy`
 Default: `[System]`
 
-Configures a proxy server to use for communication with the ACME server. The default setting uses the system proxy.
+Configures a proxy server to use for communication with the ACME server. The default setting uses the system proxy.  Passing an empty string will bypass the system proxy.
 
 ### `ProxyUsername`
 Default: `''` (empty)
