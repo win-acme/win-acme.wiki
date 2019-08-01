@@ -10,6 +10,7 @@ Default plugin, generates 3072 bits RSA key pairs. The number of bits can be con
 
 Generates ECDSA keys based on the `secp384r1` curve. The curve to use can be configured in `settings.config` but currently only SEC named curves are supported and Let's Encrypt also has limitations.
 
-## OCSP Must Staple
+## Common features
 
-All CSR plugins support the OCSP Must Staple extension, which can be triggered with the command line option `--ocsp-must-staple`
+- The `OCSP Must Staple` extension can be added to any CSR with the command line option `--ocsp-must-staple`
+- The option `--reuse-privatekey` can be used to keep using the same private key across different renewals
