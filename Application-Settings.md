@@ -170,7 +170,16 @@ Automatically delete files older than 120 days from the `CertificatePath` folder
 ### `DnsServer`
 Default: `''` (empty)
 
-When using DNS validation the program runs some preliminary checks to test if the validation record has been properly created. By default it will query one of the authoritative name servers registered for the domain. This setting can be used to choose a different name server instead.
+When using DNS validation the program runs some preliminary checks to test if the validation record has been properly created. It will query one of the authoritative name servers registered for the domain and will use your systems DNS servers to find them. This setting can be used to choose a different name server to find the authoritative ones instead, e.g. if you are inside of an Active Directory Domain and need to use an outside perspective.
 
+### `CertificateCacheDays`
+Default: `1` (empty)
+
+When renewing or re-creating a previously requested certificate that has the exact same set of domain names, the program will used a cached version for this many days, to prevent users from running into [rate limits](https://letsencrypt.org/docs/rate-limits/) while experimenting. Set this to a high value if you regularly re-request the same certificates, e.g. for a Continuous Deployment scenario.
+
+### `LogPath`
+Default: `` (empty)
+
+The path where log files for the past 31 days are stored. If not specified or invalid, this defaults to `(ConfigurationPath)\Log`.
 
 
