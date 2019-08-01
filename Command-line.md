@@ -111,6 +111,10 @@ Here are all of the command line arguments the program accepts. To see some use 
    --emailaddress
      Email address to use by ACME for renewal fail notices.
 
+   --encrypt
+     Rewrites all renewal information using current
+     EncryptConfig setting
+
 ```
 # CSR
 
@@ -118,6 +122,9 @@ Here are all of the command line arguments the program accepts. To see some use 
 ```
    --ocsp-must-staple
      Enable OCSP Must Staple extension on certificate.
+
+   --reuse-privatekey
+     Reuse the same private key for each renewal.
 
 ```
 # Installation
@@ -192,6 +199,18 @@ Here are all of the command line arguments the program accepts. To see some use 
 ```
 # Target
 
+## CSR plugin
+``` [--target csr] ```
+```
+   --csrfile
+     Specify the location of a CSR file to make a certificate
+     for
+
+   --pkfile
+     Specify the location of the private key corresponding to
+     the CSR
+
+```
 ## IIS Binding plugin
 ``` [--target iisbinding] ```
 ```
