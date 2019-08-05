@@ -137,7 +137,7 @@ Here are all of the command line arguments the program accepts. To see some use 
 
 ```
 ## IIS Web plugin
-``` [--installation iis] ``` (default)
+``` [--installation iis] ```
 ```
    --installationsiteid
      Specify site to install new bindings to. Defaults to the
