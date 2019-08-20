@@ -294,7 +294,7 @@ Here are all of the command line arguments the program accepts. To see some use 
 
 ```
 ## Script
-``` [--validationmode dns-01 --validation script] ```
+``` [--validationmode dns-01 --validation DnsScript] ```
 ```
    --dnsscript
      Path to script that creates and deletes validation
